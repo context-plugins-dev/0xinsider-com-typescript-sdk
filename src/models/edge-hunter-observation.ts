@@ -67,8 +67,8 @@ export type EdgeHunterObservation = {
    * including a market a default place also evaluates; it never appears on a default response.
    */
   admittedBy: AdmittedBy;
-  /** Always true. This row must not be routed to an order executor. @default "True" */
-  observationOnly?: "True";
+  /** Always true. This row must not be routed to an order executor. @default true */
+  observationOnly?: true;
   /**
    * Nullable provider-backed piled-outcome display label. When provider group context is
    * unavailable, it may remain a bare Yes/No/Over/Under; do not use it alone as participant
@@ -179,7 +179,7 @@ const edgeHunterObservationProperties: s.Shape<EdgeHunterObservation> = {
   observedAt: s.dateTime(),
   cohort: cohortSchema,
   admittedBy: admittedBySchema,
-  observationOnly: s.defaulted(s.literal("True"), "True"),
+  observationOnly: s.defaulted(s.literal(true), true),
   piledSide: s.nullable(s.string()),
   piledOutcomeIndex: piledOutcomeIndexSchema,
   backedPrice: s.float64(),

@@ -5,14 +5,11 @@ import {
   type CategorySkillModelReadiness,
 } from "./category-skill-model-readiness.js";
 import {
-  categorySkillV20XinsiderComTradersApiInternalSchema,
-  categorySkillV20XinsiderComTradersApiSchema,
-  type CategorySkillV20XinsiderComTradersApi,
-} from "./category-skill-v20-xinsider-com-traders-api.js";
-import {
-  dataQuality10XinsiderComTradersApiSchema,
-  type DataQuality10XinsiderComTradersApi,
-} from "./data-quality10-xinsider-com-traders-api.js";
+  categorySkillV2InternalSchema,
+  categorySkillV2Schema,
+  type CategorySkillV2,
+} from "./category-skill-v2.js";
+import { dataQualityTraderSchema, type DataQualityTrader } from "./data-quality-trader.js";
 import { gradeSchema, type Grade } from "./grade.js";
 import { pnlInternalSchema, pnlSchema, type Pnl } from "./pnl.js";
 import { quantMetricsSchema, type QuantMetrics } from "./quant-metrics.js";
@@ -22,10 +19,14 @@ import {
   type Strategy0XinsiderComTradersApi,
 } from "./strategy0-xinsider-com-traders-api.js";
 import {
-  streakTier0XinsiderComTradersApiSchema,
-  type StreakTier0XinsiderComTradersApi,
-} from "./streak-tier0-xinsider-com-traders-api.js";
-import { traderTrust2InternalSchema, traderTrust2Schema, type TraderTrust2 } from "./trader-trust2.js";
+  streakTierLeaderboardEntrySchema,
+  type StreakTierLeaderboardEntry,
+} from "./streak-tier-leaderboard-entry.js";
+import {
+  traderTrustTraderInternalSchema,
+  traderTrustTraderSchema,
+  type TraderTrustTrader,
+} from "./trader-trust-trader.js";
 
 export type Trader0XinsiderComTradersApi = {
   /** Prefixed ID (trd_...). */
@@ -37,7 +38,7 @@ export type Trader0XinsiderComTradersApi = {
    * Hot-streak tier (trailing-7d cross-sectional percentile); a separate axis from the all-time
    * grade. Omitted when there is no recent activity.
    */
-  streakTier?: StreakTier0XinsiderComTradersApi;
+  streakTier?: StreakTierLeaderboardEntry;
   score?: number;
   /** Optional forecast score on the documented display scale. Null when unavailable. */
   forecastScore?: number;
@@ -108,16 +109,16 @@ export type Trader0XinsiderComTradersApi = {
    * that says so, pnl.unrealized is absent, and the body is answered fresh (meta.cached false) and
    * is not kept for later callers.
    */
-  dataQuality: DataQuality10XinsiderComTradersApi;
+  dataQuality: DataQualityTrader;
   /** Field-level trust metadata. Present only when expand=trust or expand[]=trust is requested. */
-  trust?: TraderTrust2;
+  trust?: TraderTrustTrader;
   /**
    * Current evidence for observed and known categories (expand=categories or expand[]=categories).
    * Omitted unless expanded. Includes insufficient, stale, unknown and degraded rows; absence of a
    * category is not proof of skill. The global grade is unchanged. Sports and esports only
    * (#28827): a category outside them is omitted, as on GET /api/v1/trader/{address}/categories.
    */
-  categoryRecords?: CategorySkillV20XinsiderComTradersApi[];
+  categoryRecords?: CategorySkillV2[];
   /**
    * Model-wide readiness, read in the same database snapshot as category_records. Individual
    * category rows retain their own status.
@@ -132,7 +133,7 @@ const trader0XinsiderComTradersApiProperties: s.Shape<Trader0XinsiderComTradersA
   address: s.string(),
   username: s.optional(s.string()),
   grade: s.optional(s.lazy(() => gradeSchema)),
-  streakTier: s.optional(s.lazy(() => streakTier0XinsiderComTradersApiSchema)),
+  streakTier: s.optional(s.lazy(() => streakTierLeaderboardEntrySchema)),
   score: s.optional(s.float64()),
   forecastScore: s.optional(s.float64()),
   forecastEvidence: s.optional(s.float64()),
@@ -145,9 +146,9 @@ const trader0XinsiderComTradersApiProperties: s.Shape<Trader0XinsiderComTradersA
   lastActive: s.optional(s.dateTime()),
   syncedAt: s.optional(s.dateTime()),
   syncStatus: s.optional(s.string()),
-  dataQuality: dataQuality10XinsiderComTradersApiSchema,
-  trust: s.optional(s.lazy(() => traderTrust2InternalSchema)),
-  categoryRecords: s.optional(s.array(s.lazy(() => categorySkillV20XinsiderComTradersApiInternalSchema))),
+  dataQuality: dataQualityTraderSchema,
+  trust: s.optional(s.lazy(() => traderTrustTraderInternalSchema)),
+  categoryRecords: s.optional(s.array(s.lazy(() => categorySkillV2InternalSchema))),
   categorySkillModel: s.optional(s.lazy(() => categorySkillModelReadinessSchema)),
   _keysMap: {
     streakTier: "streak_tier",
@@ -176,8 +177,8 @@ export const trader0XinsiderComTradersApiSchema: Schema<Trader0XinsiderComTrader
       forecastEvidence: s.optional(s.float64().check(s.gte(0), s.lte(1))),
       pnl: pnlSchema,
       stats: statsSchema,
-      trust: s.optional(s.lazy(() => traderTrust2Schema)),
-      categoryRecords: s.optional(s.array(s.lazy(() => categorySkillV20XinsiderComTradersApiSchema))),
+      trust: s.optional(s.lazy(() => traderTrustTraderSchema)),
+      categoryRecords: s.optional(s.array(s.lazy(() => categorySkillV2Schema))),
     },
     { additionalProperties: s.json() },
   ),

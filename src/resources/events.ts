@@ -12,9 +12,15 @@ import {
   apiV1EventsFeedSinceResponseInternalSchema,
   type ApiV1EventsFeedSinceResponse,
 } from "../models/api-v1-events-feed-since-response.js";
+import {
+  expandGetEventReplaySinceSchema,
+  type ExpandGetEventReplaySince,
+} from "../models/expand-get-event-replay-since.js";
 import { expandSchema, type Expand } from "../models/expand.js";
-import { expand1Schema, type Expand1 } from "../models/expand1.js";
-import { minGrade1Schema, type MinGrade1 } from "../models/min-grade1.js";
+import {
+  minGradeGetEventReplaySinceSchema,
+  type MinGradeGetEventReplaySince,
+} from "../models/min-grade-get-event-replay-since.js";
 import { minSizeInternalSchema, minSizeSchema, type MinSize } from "../models/unions/min-size.js";
 import { xQueryValidationSchema, type XQueryValidation } from "../models/xquery-validation.js";
 import type { Servers } from "../servers.js";
@@ -71,7 +77,11 @@ export class Events {
           { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 50) },
           { name: "trader", value: request.trader, schema: s.optional(s.string()) },
           { name: "condition_id", value: request.conditionId, schema: s.optional(s.string()) },
-          { name: "min_grade", value: request.minGrade, schema: s.optional(s.lazy(() => minGrade1Schema)) },
+          {
+            name: "min_grade",
+            value: request.minGrade,
+            schema: s.optional(s.lazy(() => minGradeGetEventReplaySinceSchema)),
+          },
           {
             name: "min_size",
             value: request.minSize,
@@ -80,7 +90,7 @@ export class Events {
           {
             name: "expand[]",
             value: request.expand,
-            schema: s.optional(s.array(s.lazy(() => expand1Schema))),
+            schema: s.optional(s.array(s.lazy(() => expandGetEventReplaySinceSchema))),
           },
           {
             name: "expand",
@@ -141,7 +151,7 @@ export namespace Events {
      * Only trades by wallets at this grade or better (S best), read from the wallet's newest
      * ranking at request time; a wallet with no grade never passes. Bound to the cursor.
      */
-    minGrade?: MinGrade1;
+    minGrade?: MinGradeGetEventReplaySince;
     /**
      * Only trades of at least this USD amount. Decimal and scientific query spellings normalize
      * exactly to cents, rounding half away from zero; maximum 1e15 USD. Pass the dataset
@@ -149,7 +159,7 @@ export namespace Events {
      */
     minSize?: MinSize;
     /** Backward-compatible alias for expand. Repeatable: trade. */
-    expand?: Expand1[];
+    expand?: ExpandGetEventReplaySince[];
     /**
      * Repeatable. trade adds the public trade read to every event (the object GET
      * /api/v1/whale-trades/{id} returns for it), from one query per page, so a page of 100 events
@@ -171,9 +181,9 @@ export namespace Events {
       limit: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 50),
       trader: s.optional(s.string()),
       conditionId: s.optional(s.string()),
-      minGrade: s.optional(s.lazy(() => minGrade1Schema)),
+      minGrade: s.optional(s.lazy(() => minGradeGetEventReplaySinceSchema)),
       minSize: s.optional(s.lazy(() => minSizeSchema)),
-      expand: s.optional(s.array(s.lazy(() => expand1Schema))),
+      expand: s.optional(s.array(s.lazy(() => expandGetEventReplaySinceSchema))),
       expandQuery: s.optional(s.array(s.lazy(() => expandSchema))),
       xQueryValidation: s.optional(s.lazy(() => xQueryValidationSchema)),
     }),

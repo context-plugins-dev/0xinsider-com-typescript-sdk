@@ -6,10 +6,10 @@ import {
   type EdgeHunterRankedSignal,
 } from "./edge-hunter-ranked-signal.js";
 import {
-  edgeHunterSelection1InternalSchema,
-  edgeHunterSelection1Schema,
-  type EdgeHunterSelection1,
-} from "./edge-hunter-selection1.js";
+  edgeHunterSelectionVariantKmgtjuInternalSchema,
+  edgeHunterSelectionVariantKmgtjuSchema,
+  type EdgeHunterSelectionVariantKmgtju,
+} from "./edge-hunter-selection-variant-kmgtju.js";
 import { responseMetaInternalSchema, responseMetaSchema, type ResponseMeta } from "./response-meta.js";
 
 /**
@@ -29,7 +29,7 @@ export type EdgeHunterSignalsResponse = {
   /**
    * Normalized axes requested with a selector or category; omitted on an unselected default read.
    */
-  selection?: EdgeHunterSelection1;
+  selection?: EdgeHunterSelectionVariantKmgtju;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -42,7 +42,7 @@ const edgeHunterSignalsResponseProperties: s.Shape<EdgeHunterSignalsResponse> = 
   nextCursor: s.optional(s.string()),
   total: s.optional(s.int()),
   meta: responseMetaInternalSchema,
-  selection: s.optional(s.lazy(() => edgeHunterSelection1InternalSchema)),
+  selection: s.optional(s.lazy(() => edgeHunterSelectionVariantKmgtjuInternalSchema)),
   _keysMap: {
     hasMore: "has_more",
     nextCursor: "next_cursor",
@@ -60,7 +60,7 @@ export const edgeHunterSignalsResponseSchema: Schema<EdgeHunterSignalsResponse> 
       ...edgeHunterSignalsResponseProperties,
       data: s.array(s.lazy(() => edgeHunterRankedSignalSchema)),
       meta: responseMetaSchema,
-      selection: s.optional(s.lazy(() => edgeHunterSelection1Schema)),
+      selection: s.optional(s.lazy(() => edgeHunterSelectionVariantKmgtjuSchema)),
     },
     { additionalProperties: s.json() },
   ),

@@ -1,13 +1,7 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import {
-  dataQualityGroup0XinsiderComTradersApiSchema,
-  type DataQualityGroup0XinsiderComTradersApi,
-} from "./data-quality-group0-xinsider-com-traders-api.js";
-import {
-  status10XinsiderComTradersApiSchema,
-  type Status10XinsiderComTradersApi,
-} from "./status10-xinsider-com-traders-api.js";
+import { dataQualityGroupSchema, type DataQualityGroup } from "./data-quality-group.js";
+import { statusDataQualitySchema, type StatusDataQuality } from "./status-data-quality.js";
 
 /**
  * Compact data age and coverage for a response body, always present on the operations that publish
@@ -22,7 +16,7 @@ export type DataQuality0XinsiderComTradersApi = {
    * fresh when every group is fresh, unavailable when every group is unavailable, and partial in
    * every other case.
    */
-  status: Status10XinsiderComTradersApi;
+  status: StatusDataQuality;
   /**
    * The oldest as_of among the groups that carry one: the age of the weakest clock this body rests
    * on. Omitted when no group carries a clock.
@@ -32,7 +26,7 @@ export type DataQuality0XinsiderComTradersApi = {
    * One entry per field group. Entries may be added in later releases, so match on group rather
    * than on position or length.
    */
-  fieldGroups: DataQualityGroup0XinsiderComTradersApi[];
+  fieldGroups: DataQualityGroup[];
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -40,9 +34,9 @@ export type DataQuality0XinsiderComTradersApi = {
 export const dataQuality0XinsiderComTradersApiSchema: Schema<DataQuality0XinsiderComTradersApi> =
   s.object<DataQuality0XinsiderComTradersApi>(
     {
-      status: status10XinsiderComTradersApiSchema,
+      status: statusDataQualitySchema,
       asOf: s.optional(s.dateTime()),
-      fieldGroups: s.array(s.lazy(() => dataQualityGroup0XinsiderComTradersApiSchema)),
+      fieldGroups: s.array(s.lazy(() => dataQualityGroupSchema)),
       _keysMap: {
         asOf: "as_of",
         fieldGroups: "field_groups",

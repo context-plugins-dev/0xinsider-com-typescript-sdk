@@ -1,7 +1,10 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { coverageSchema, type Coverage } from "./coverage.js";
-import { format1Schema, type Format1 } from "./format1.js";
+import {
+  formatTraderExportArtifactManifestSchema,
+  type FormatTraderExportArtifactManifest,
+} from "./format-trader-export-artifact-manifest.js";
 import { schemaVersionSchema, type SchemaVersion } from "./schema-version.js";
 import { traderExportGenerationSchema, type TraderExportGeneration } from "./trader-export-generation.js";
 
@@ -9,7 +12,7 @@ export type TraderExportArtifactManifest = {
   /** Version of the artifact manifest contract. */
   manifestVersion: string;
   /** Serialization used for the decompressed content. */
-  format: Format1;
+  format: FormatTraderExportArtifactManifest;
   /** Stable schema identifier for the selected serialization. */
   schemaVersion: SchemaVersion;
   /**
@@ -36,7 +39,7 @@ export type TraderExportArtifactManifest = {
 
 const traderExportArtifactManifestProperties: s.Shape<TraderExportArtifactManifest> = {
   manifestVersion: s.string(),
-  format: format1Schema,
+  format: formatTraderExportArtifactManifestSchema,
   schemaVersion: schemaVersionSchema,
   coverage: coverageSchema,
   generation: traderExportGenerationSchema,

@@ -15,8 +15,8 @@ export type AgentRegistration = {
    * data.
    */
   apiKey: string;
-  /** Always false: this key never reaches live data. @default "False" */
-  livemode?: "False";
+  /** Always false: this key never reaches live data. @default false */
+  livemode?: false;
   /** @default "sandbox" */
   environment?: "sandbox";
   createdAt: Date;
@@ -32,7 +32,7 @@ export type AgentRegistration = {
 
 const agentRegistrationProperties: s.Shape<AgentRegistration> = {
   apiKey: s.string(),
-  livemode: s.defaulted(s.literal("False"), "False"),
+  livemode: s.defaulted(s.literal(false), false),
   environment: s.defaulted(s.literal("sandbox"), "sandbox"),
   createdAt: s.dateTime(),
   sandbox: sandboxInternalSchema,

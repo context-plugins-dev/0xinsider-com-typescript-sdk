@@ -8,11 +8,11 @@ Accessor: `client.games` · Source: `src/resources/games.ts` · 2 operations · 
 
 ### getGame
 
-- **Signature**: `getGame(request: Games.GetGameRequest, options?: RequestOptions): ApiPromise<ApiV1GamesResponse1, Games.GetGameError>`
+- **Signature**: `getGame(request: Games.GetGameRequest, options?: RequestOptions): ApiPromise<ApiV1GamesResponseGetGame, Games.GetGameError>`
 - **Wire**: `GET /api/v1/games/{event_slug}`
 - **Auth**: any of `bearerAuth`, `oauth2` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ApiV1GamesResponse1`
+- **Returns**: `ApiV1GamesResponseGetGame`
 - **Error**: `XinsiderCom0Error` with `kind: "api"`, an instance of `Games.GetGameError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error304"` [304] no body · `"apiErrorModel"` [401] `ApiErrorModel` · `"apiErrorModel2"` [402] `ApiErrorModel` · `"apiErrorModel3"` [403] `ApiErrorModel` · `"apiErrorModel4"` [404] `ApiErrorModel` · `"apiErrorModel5"` [408] `ApiErrorModel` · `"apiErrorModel6"` [423] `ApiErrorModel` · `"apiErrorModel7"` [429] `ApiErrorModel` · `"apiErrorModel8"` [500] `ApiErrorModel` · `"apiErrorModel9"` [503] `ApiErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -27,7 +27,7 @@ Accessor: `client.games` · Source: `src/resources/games.ts` · 2 operations · 
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `XQueryValidation` | `xQueryValidationSchema` | `src/models/xquery-validation.ts` |
-| `ApiV1GamesResponse1` | `apiV1GamesResponse1Schema` | `src/models/api-v1-games-response1.ts` |
+| `ApiV1GamesResponseGetGame` | `apiV1GamesResponseGetGameSchema` | `src/models/api-v1-games-response-get-game.ts` |
 | `ApiErrorModel` | `apiErrorModelSchema` | `src/models/api-error-model.ts` |
 
 ### listGames

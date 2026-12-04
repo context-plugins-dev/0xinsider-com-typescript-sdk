@@ -1,6 +1,9 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { category2Schema, type Category2 } from "./category2.js";
+import {
+  categoryEdgeHunterRankedSignalSchema,
+  type CategoryEdgeHunterRankedSignal,
+} from "./category-edge-hunter-ranked-signal.js";
 import {
   edgeHunterCategorySkillInternalSchema,
   edgeHunterCategorySkillSchema,
@@ -8,7 +11,10 @@ import {
 } from "./edge-hunter-category-skill.js";
 import { edgeHunterMarketContextSchema, type EdgeHunterMarketContext } from "./edge-hunter-market-context.js";
 import { netSideSchema, type NetSide } from "./net-side.js";
-import { topGrade2Schema, type TopGrade2 } from "./top-grade2.js";
+import {
+  topGradeEdgeHunterRankedSignalSchema,
+  type TopGradeEdgeHunterRankedSignal,
+} from "./top-grade-edge-hunter-ranked-signal.js";
 
 /**
  * One ranked pre-game sports market where graded sharp money is piled on one side, with
@@ -54,7 +60,7 @@ export type EdgeHunterRankedSignal = {
    * Canonical sport bucket (e.g. Basketball, Tennis); null when the raw category has no canonical
    * mapping.
    */
-  category: Category2 | null;
+  category: CategoryEdgeHunterRankedSignal | null;
   /** Raw provider category as stored (e.g. NBA, EPL). */
   rawCategory: string | null;
   title: string | null;
@@ -97,7 +103,7 @@ export type EdgeHunterRankedSignal = {
   /** Piled-side graded holder count (s_count + a_count + b_count). */
   gradedHolders: number;
   /** Best grade present on the piled side; null when none. */
-  topGrade: TopGrade2 | null;
+  topGrade: TopGradeEdgeHunterRankedSignal | null;
   /**
    * Canonical sharp-money score (yes_usd - no_usd)/(yes_usd + no_usd) in [-1, 1] (piled-yes
    * positive, piled-no negative). Deprecated (#16310): `side_share` is the canonical spelling and
@@ -168,7 +174,7 @@ const edgeHunterRankedSignalProperties: s.Shape<EdgeHunterRankedSignal> = {
   conditionId: s.string(),
   signalCreatedAt: s.dateTime(),
   tokenId: s.nullable(s.string()),
-  category: s.nullable(s.lazy(() => category2Schema)),
+  category: s.nullable(s.lazy(() => categoryEdgeHunterRankedSignalSchema)),
   rawCategory: s.nullable(s.string()),
   title: s.nullable(s.string()),
   eventSlug: s.nullable(s.string()),
@@ -181,7 +187,7 @@ const edgeHunterRankedSignalProperties: s.Shape<EdgeHunterRankedSignal> = {
   aCount: s.int(),
   bCount: s.int(),
   gradedHolders: s.int(),
-  topGrade: s.nullable(s.lazy(() => topGrade2Schema)),
+  topGrade: s.nullable(s.lazy(() => topGradeEdgeHunterRankedSignalSchema)),
   smartScore: s.nullable(s.float64()),
   volume: s.nullable(s.float64()),
   netSide: s.nullable(s.lazy(() => netSideSchema)),

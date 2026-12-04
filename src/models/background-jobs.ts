@@ -1,9 +1,6 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import {
-  status10XinsiderComSystemApiSchema,
-  type Status10XinsiderComSystemApi,
-} from "./status10-xinsider-com-system-api.js";
+import { statusBackgroundJobsSchema, type StatusBackgroundJobs } from "./status-background-jobs.js";
 
 /**
  * Public-safe aggregate status for expected background job successful-completion heartbeats. Does
@@ -11,7 +8,7 @@ import {
  * IDs.
  */
 export type BackgroundJobs = {
-  status: Status10XinsiderComSystemApi;
+  status: StatusBackgroundJobs;
   checked: boolean;
   total: number;
   healthy: number;
@@ -30,7 +27,7 @@ export type BackgroundJobs = {
 };
 
 const backgroundJobsProperties: s.Shape<BackgroundJobs> = {
-  status: status10XinsiderComSystemApiSchema,
+  status: statusBackgroundJobsSchema,
   checked: s.boolean(),
   total: s.int(),
   healthy: s.int(),

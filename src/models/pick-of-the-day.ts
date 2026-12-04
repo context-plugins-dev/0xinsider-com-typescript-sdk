@@ -7,10 +7,10 @@ import {
 } from "./outcome0-xinsider-com-pick-of-the-day-api.js";
 import { pickHolderInternalSchema, pickHolderSchema, type PickHolder } from "./pick-holder.js";
 import {
-  pickLeadBacker1InternalSchema,
-  pickLeadBacker1Schema,
-  type PickLeadBacker1,
-} from "./pick-lead-backer1.js";
+  pickLeadBackerPickOfTheDayInternalSchema,
+  pickLeadBackerPickOfTheDaySchema,
+  type PickLeadBackerPickOfTheDay,
+} from "./pick-lead-backer-pick-of-the-day.js";
 import {
   pickSportsContextInternalSchema,
   pickSportsContextSchema,
@@ -20,7 +20,10 @@ import {
   platform0XinsiderComPickOfTheDayApiSchema,
   type Platform0XinsiderComPickOfTheDayApi,
 } from "./platform0-xinsider-com-pick-of-the-day-api.js";
-import { potdEntryAuthorization2Schema, type PotdEntryAuthorization2 } from "./potd-entry-authorization2.js";
+import {
+  potdEntryAuthorizationPickOfTheDaySchema,
+  type PotdEntryAuthorizationPickOfTheDay,
+} from "./potd-entry-authorization-pick-of-the-day.js";
 import {
   proofPendingPickSlotInternalSchema,
   proofPendingPickSlotSchema,
@@ -306,7 +309,7 @@ export type PickOfTheDay = {
    * Optional full-response entry authorization. Missing or expired authorization cannot authorize
    * an automated entry.
    */
-  entryAuthorization?: PotdEntryAuthorization2;
+  entryAuthorization?: PotdEntryAuthorizationPickOfTheDay;
   /**
    * Unauthorized unresolved published or scheduled ranks. Contains no game, provider identity,
    * price, or identifying clock. Pro may upgrade to Max to open these ranks.
@@ -334,7 +337,7 @@ export type PickOfTheDay = {
    * Optional full-only lead wallet publication facts. Omitted on legacy picks or when the recorded
    * evidence is unavailable.
    */
-  leadBacker?: PickLeadBacker1;
+  leadBacker?: PickLeadBackerPickOfTheDay;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -396,14 +399,14 @@ const pickOfTheDayProperties: s.Shape<PickOfTheDay> = {
   sportsContext: s.optional(s.lazy(() => pickSportsContextInternalSchema)),
   disclaimer: s.optional(s.string()),
   proofPendingPicks: s.optional(s.array(s.lazy(() => proofPendingPickSlotInternalSchema))),
-  entryAuthorization: s.optional(s.lazy(() => potdEntryAuthorization2Schema)),
+  entryAuthorization: s.optional(s.lazy(() => potdEntryAuthorizationPickOfTheDaySchema)),
   lockedPicks: s.optional(s.array(s.lazy(() => lockedPickInternalSchema))),
   message: s.optional(s.string()),
   pickId: s.optional(s.string()),
   publicationOrder: s.optional(s.int()),
   isFreeSelection: s.optional(s.boolean()),
   supersedesPickId: s.nullable(s.string()),
-  leadBacker: s.optional(s.lazy(() => pickLeadBacker1InternalSchema)),
+  leadBacker: s.optional(s.lazy(() => pickLeadBackerPickOfTheDayInternalSchema)),
   _keysMap: {
     pickDate: "pick_date",
     pickRank: "pick_rank",
@@ -480,7 +483,7 @@ export const pickOfTheDaySchema: Schema<PickOfTheDay> = s.lazySchema(() =>
       lockedPicks: s.optional(s.array(s.lazy(() => lockedPickSchema))),
       pickId: s.optional(s.string().check(s.pattern("^[1-9][0-9]*$"))),
       supersedesPickId: s.nullable(s.string().check(s.pattern("^[1-9][0-9]*$"))),
-      leadBacker: s.optional(s.lazy(() => pickLeadBacker1Schema)),
+      leadBacker: s.optional(s.lazy(() => pickLeadBackerPickOfTheDaySchema)),
     },
     { additionalProperties: s.json() },
   ),

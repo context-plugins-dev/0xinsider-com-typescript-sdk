@@ -1,8 +1,8 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { grade1Schema, type Grade1 } from "./grade1.js";
+import { gradeTraderGradeAtSchema, type GradeTraderGradeAt } from "./grade-trader-grade-at.js";
 import { observationSchema, type Observation } from "./observation.js";
-import { status9Schema, type Status9 } from "./status9.js";
+import { statusTraderGradeAtSchema, type StatusTraderGradeAt } from "./status-trader-grade-at.js";
 
 export type TraderGradeAt = {
   /** Prefixed trader id (trd_<wallet>). */
@@ -15,9 +15,9 @@ export type TraderGradeAt = {
    * graded has a proven grade; ungraded is a proven null grade; unknown has no valid historical
    * observation.
    */
-  status: Status9;
+  status: StatusTraderGradeAt;
   /** Grade only when status is graded; null otherwise. */
-  grade: Grade1 | null;
+  grade: GradeTraderGradeAt | null;
   /**
    * First proven visibility instant for this trader. Null when no observation exists. Earlier times
    * remain unknown.
@@ -34,8 +34,8 @@ export const traderGradeAtSchema: Schema<TraderGradeAt> = s.object<TraderGradeAt
     id: s.string(),
     address: s.string(),
     asOf: s.dateTime(),
-    status: status9Schema,
-    grade: s.nullable(s.lazy(() => grade1Schema)),
+    status: statusTraderGradeAtSchema,
+    grade: s.nullable(s.lazy(() => gradeTraderGradeAtSchema)),
     availableFrom: s.nullable(s.dateTime()),
     observation: s.nullable(s.lazy(() => observationSchema)),
     _keysMap: {

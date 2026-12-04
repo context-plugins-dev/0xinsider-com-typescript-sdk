@@ -1,16 +1,13 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import {
-  status30XinsiderComTradersApiSchema,
-  type Status30XinsiderComTradersApi,
-} from "./status30-xinsider-com-traders-api.js";
+import { statusLiveSchema, type StatusLive } from "./status-live.js";
 
 /**
  * Model-wide readiness, read in the same database snapshot as category_records. Individual category
  * rows retain their own status.
  */
 export type CategorySkillModelReadiness = {
-  status: Status30XinsiderComTradersApi;
+  status: StatusLive;
   modelVersion: string;
   taxonomyVersion: string;
   observationStartedAt: Date;
@@ -23,7 +20,7 @@ export type CategorySkillModelReadiness = {
 export const categorySkillModelReadinessSchema: Schema<CategorySkillModelReadiness> =
   s.object<CategorySkillModelReadiness>(
     {
-      status: status30XinsiderComTradersApiSchema,
+      status: statusLiveSchema,
       modelVersion: s.string(),
       taxonomyVersion: s.string(),
       observationStartedAt: s.dateTime(),

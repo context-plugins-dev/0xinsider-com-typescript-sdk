@@ -1,10 +1,10 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
-  gameMarketPrices2InternalSchema,
-  gameMarketPrices2Schema,
-  type GameMarketPrices2,
-} from "./game-market-prices2.js";
+  gameMarketPricesGameMarketInternalSchema,
+  gameMarketPricesGameMarketSchema,
+  type GameMarketPricesGameMarket,
+} from "./game-market-prices-game-market.js";
 import {
   side0XinsiderComGamesApiSchema,
   type Side0XinsiderComGamesApi,
@@ -44,7 +44,7 @@ export type GameMarket = {
    * Default provider moneyline state. Omitted when this market has no classified moneyline
    * projection; incomplete and invalid projections remain explicit.
    */
-  prices?: GameMarketPrices2;
+  prices?: GameMarketPricesGameMarket;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -59,7 +59,7 @@ const gameMarketProperties: s.Shape<GameMarket> = {
   outcomeYes: s.optional(s.string()),
   outcomeNo: s.optional(s.string()),
   outcomeTokenIds: s.optional(s.array(s.string())),
-  prices: s.optional(s.lazy(() => gameMarketPrices2InternalSchema)),
+  prices: s.optional(s.lazy(() => gameMarketPricesGameMarketInternalSchema)),
   _keysMap: {
     conditionId: "condition_id",
     sportsMarketType: "sports_market_type",
@@ -77,7 +77,7 @@ export const gameMarketSchema: Schema<GameMarket> = s.lazySchema(() =>
   s.object<GameMarket>(
     {
       ...gameMarketProperties,
-      prices: s.optional(s.lazy(() => gameMarketPrices2Schema)),
+      prices: s.optional(s.lazy(() => gameMarketPricesGameMarketSchema)),
     },
     { additionalProperties: s.json() },
   ),

@@ -1,17 +1,14 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { sourceCoverageSchema, type SourceCoverage } from "./source-coverage.js";
-import {
-  status20XinsiderComMarketsApiSchema,
-  type Status20XinsiderComMarketsApi,
-} from "./status20-xinsider-com-markets-api.js";
+import { statusLiveSchema, type StatusLive } from "./status-live.js";
 
 /**
  * Category evidence over the full uncapped piled-side S/A/B holder allocation. It never changes
  * signal membership, ordering, routing, or sizing.
  */
 export type EdgeHunterCategorySkill = {
-  status: Status20XinsiderComMarketsApi;
+  status: StatusLive;
   modelVersion: string;
   taxonomyVersion: string | null;
   /** @default "polymarket" */
@@ -38,7 +35,7 @@ export type EdgeHunterCategorySkill = {
 };
 
 const edgeHunterCategorySkillProperties: s.Shape<EdgeHunterCategorySkill> = {
-  status: status20XinsiderComMarketsApiSchema,
+  status: statusLiveSchema,
   modelVersion: s.string(),
   taxonomyVersion: s.nullable(s.string()),
   platform: s.defaulted(s.literal("polymarket"), "polymarket"),

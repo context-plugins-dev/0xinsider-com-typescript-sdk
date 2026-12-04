@@ -1,9 +1,6 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import {
-  status10XinsiderComReportsApiSchema,
-  type Status10XinsiderComReportsApi,
-} from "./status10-xinsider-com-reports-api.js";
+import { statusSnapshotStateSchema, type StatusSnapshotState } from "./status-snapshot-state.js";
 import { storageSchema, type Storage } from "./storage.js";
 
 export type SnapshotState = {
@@ -24,7 +21,7 @@ export type SnapshotState = {
    * final_after, and is then frozen. Before 2026-09-22 a closed range read final from the calendar
    * alone, even for a body built before the range ended (#16225).
    */
-  status: Status10XinsiderComReportsApi;
+  status: StatusSnapshotState;
   generatedAt: Date;
   /**
    * For a rolling body, the UTC date on which a final body can first be built (the date of
@@ -55,7 +52,7 @@ export const snapshotStateSchema: Schema<SnapshotState> = s.object<SnapshotState
   {
     version: s.int(),
     storage: storageSchema,
-    status: status10XinsiderComReportsApiSchema,
+    status: statusSnapshotStateSchema,
     generatedAt: s.dateTime(),
     mutableUntil: s.nullable(s.dateOnly()),
     periodClosed: s.boolean(),

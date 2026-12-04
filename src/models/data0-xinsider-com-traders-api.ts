@@ -3,10 +3,7 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { artifactInternalSchema, artifactSchema, type Artifact } from "./artifact.js";
 import { formatSchema, type Format } from "./format.js";
 import { nextActionSchema, type NextAction } from "./next-action.js";
-import {
-  status120XinsiderComTradersApiSchema,
-  type Status120XinsiderComTradersApi,
-} from "./status120-xinsider-com-traders-api.js";
+import { statusDataSchema, type StatusData } from "./status-data.js";
 
 export type Data0XinsiderComTradersApi = {
   jobId: number;
@@ -26,7 +23,7 @@ export type Data0XinsiderComTradersApi = {
    * with error 'export expired before completion'. failed, cancelled and expired rows stay readable
    * for 48 hours, then the job answers 404.
    */
-  status: Status120XinsiderComTradersApi;
+  status: StatusData;
   format: Format;
   /**
    * Trade rows the file holds: trades in the wallet's sports and esports markets, counted in the
@@ -101,7 +98,7 @@ export type Data0XinsiderComTradersApi = {
 
 const data0XinsiderComTradersApiProperties: s.Shape<Data0XinsiderComTradersApi> = {
   jobId: s.int(),
-  status: status120XinsiderComTradersApiSchema,
+  status: statusDataSchema,
   format: formatSchema,
   totalTrades: s.nullable(s.int()),
   processedTrades: s.nullable(s.int()),

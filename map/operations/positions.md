@@ -29,7 +29,7 @@ Accessor: `client.positions` · Source: `src/resources/positions.ts` · 1 operat
 | `wallet` | `query` | — | `string[]` | no | — |
 | `walletQuery` | `query` | `wallet[]` | `string[]` | no | — |
 | `minGrade` | `query` | `min_grade` | `MinGrade` | no | — |
-| `side` | `query` | — | `Side2` | no | — |
+| `side` | `query` | — | `SideListPositions` | no | — |
 | `xQueryValidation` | `header` | `X-Query-Validation` | `XQueryValidation` | no | — |
 | `ifNoneMatch` | `header` | `If-None-Match` | `string` | no | — |
 
@@ -37,7 +37,7 @@ Accessor: `client.positions` · Source: `src/resources/positions.ts` · 1 operat
 | --- | --- | --- |
 | `Consistency` | `consistencySchema` | `src/models/consistency.ts` |
 | `MinGrade` | `minGradeSchema` | `src/models/min-grade.ts` |
-| `Side2` | `side2Schema` | `src/models/side2.ts` |
+| `SideListPositions` | `sideListPositionsSchema` | `src/models/side-list-positions.ts` |
 | `XQueryValidation` | `xQueryValidationSchema` | `src/models/xquery-validation.ts` |
 | `ApiV1PositionsResponse` | `apiV1PositionsResponseSchema` | `src/models/api-v1-positions-response.ts` |
 | `ApiErrorModel` | `apiErrorModelSchema` | `src/models/api-error-model.ts` |

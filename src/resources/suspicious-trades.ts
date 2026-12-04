@@ -9,13 +9,13 @@ import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
 import { apiErrorModelInternalSchema, type ApiErrorModel } from "../models/api-error-model.js";
 import {
+  apiV1SuspiciousTradesResponseGetSuspiciousTradeInternalSchema,
+  type ApiV1SuspiciousTradesResponseGetSuspiciousTrade,
+} from "../models/api-v1-suspicious-trades-response-get-suspicious-trade.js";
+import {
   apiV1SuspiciousTradesResponseInternalSchema,
   type ApiV1SuspiciousTradesResponse,
 } from "../models/api-v1-suspicious-trades-response.js";
-import {
-  apiV1SuspiciousTradesResponse1InternalSchema,
-  type ApiV1SuspiciousTradesResponse1,
-} from "../models/api-v1-suspicious-trades-response1.js";
 import { Mode, modeSchema } from "../models/mode.js";
 import { severitySchema, type Severity } from "../models/severity.js";
 import { xQueryValidationSchema, type XQueryValidation } from "../models/xquery-validation.js";
@@ -56,7 +56,7 @@ export class SuspiciousTrades {
   getSuspiciousTrade(
     request: SuspiciousTrades.GetSuspiciousTradeRequest,
     options?: RequestOptions,
-  ): ApiPromise<ApiV1SuspiciousTradesResponse1, SuspiciousTrades.GetSuspiciousTradeError> {
+  ): ApiPromise<ApiV1SuspiciousTradesResponseGetSuspiciousTrade, SuspiciousTrades.GetSuspiciousTradeError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -75,7 +75,7 @@ export class SuspiciousTrades {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV1SuspiciousTradesResponse1InternalSchema },
+        success: { kind: "json", schema: apiV1SuspiciousTradesResponseGetSuspiciousTradeInternalSchema },
         errorFactory: SuspiciousTrades.GetSuspiciousTradeError,
       },
       options,

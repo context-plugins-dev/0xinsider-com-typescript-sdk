@@ -25,10 +25,10 @@ import {
   type EdgeHunterObservation,
 } from "./edge-hunter-observation.js";
 import {
-  edgeHunterSelection1InternalSchema,
-  edgeHunterSelection1Schema,
-  type EdgeHunterSelection1,
-} from "./edge-hunter-selection1.js";
+  edgeHunterSelectionVariantKmgtjuInternalSchema,
+  edgeHunterSelectionVariantKmgtjuSchema,
+  type EdgeHunterSelectionVariantKmgtju,
+} from "./edge-hunter-selection-variant-kmgtju.js";
 import { responseMetaInternalSchema, responseMetaSchema, type ResponseMeta } from "./response-meta.js";
 
 /**
@@ -84,7 +84,7 @@ export type EdgeHunterObservationsResponse = {
   /**
    * Normalized axes requested with a selector or category; omitted on an unselected default read.
    */
-  selection?: EdgeHunterSelection1;
+  selection?: EdgeHunterSelectionVariantKmgtju;
   /**
    * Echoes the opt-in admission rule a request named; omitted on a default read. When present,
    * data, funnel, coverage, degraded and degradation_reasons describe that selection, not the
@@ -130,7 +130,7 @@ const edgeHunterObservationsResponseProperties: s.Shape<EdgeHunterObservationsRe
   coverage: edgeHunterObservationCoverageInternalSchema,
   funnel: edgeHunterFunnelReportInternalSchema,
   meta: responseMetaInternalSchema,
-  selection: s.optional(s.lazy(() => edgeHunterSelection1InternalSchema)),
+  selection: s.optional(s.lazy(() => edgeHunterSelectionVariantKmgtjuInternalSchema)),
   admission: s.optional(s.lazy(() => admissionSchema)),
   departures: s.optional(s.array(s.lazy(() => edgeHunterObservationDepartureSchema))),
   signalsAsOf: s.optionalNullable(s.dateTime()),
@@ -159,7 +159,7 @@ export const edgeHunterObservationsResponseSchema: Schema<EdgeHunterObservations
       coverage: edgeHunterObservationCoverageSchema,
       funnel: edgeHunterFunnelReportSchema,
       meta: responseMetaSchema,
-      selection: s.optional(s.lazy(() => edgeHunterSelection1Schema)),
+      selection: s.optional(s.lazy(() => edgeHunterSelectionVariantKmgtjuSchema)),
       departures: s.optional(
         s.array(s.lazy(() => edgeHunterObservationDepartureSchema)).check(s.maxLength(336)),
       ),

@@ -7,7 +7,10 @@ import type { RawClient } from "../core/raw-client.js";
 import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
-import { apiErrorModelInternalSchema, type ApiErrorModel } from "../models/api-error-model.js";
+import {
+  apiError0XinsiderComMcpApiInternalSchema,
+  type ApiError0XinsiderComMcpApi,
+} from "../models/api-error0-xinsider-com-mcp-api.js";
 import { apiV1McpRequestSchema, type ApiV1McpRequest } from "../models/api-v1-mcp-request.js";
 import { apiV1McpResponseSchema, type ApiV1McpResponse } from "../models/api-v1-mcp-response.js";
 import { mcpJsonRpcErrorSchema, type McpJsonRpcError } from "../models/mcp-json-rpc-error.js";
@@ -202,20 +205,40 @@ export namespace Mcp {
   export class CreateMcpJsonRpcResponseError extends ApiError {
     declare readonly payload:
       | Declared<"mcpJsonRpcError", McpJsonRpcError>
-      | Declared<"apiErrorModel", ApiErrorModel>
-      | Declared<"apiErrorModel2", ApiErrorModel>
-      | Declared<"apiErrorModel3", ApiErrorModel>
-      | Declared<"apiErrorModel4", ApiErrorModel>
-      | Declared<"apiErrorModel5", ApiErrorModel>
+      | Declared<"apiError0XinsiderComMcpApi", ApiError0XinsiderComMcpApi>
+      | Declared<"apiError0XinsiderComMcpApi2", ApiError0XinsiderComMcpApi>
+      | Declared<"apiError0XinsiderComMcpApi3", ApiError0XinsiderComMcpApi>
+      | Declared<"apiError0XinsiderComMcpApi4", ApiError0XinsiderComMcpApi>
+      | Declared<"apiError0XinsiderComMcpApi5", ApiError0XinsiderComMcpApi>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<CreateMcpJsonRpcResponseError> = [
       { on: 400, kind: "mcpJsonRpcError", decode: { kind: "json", schema: mcpJsonRpcErrorSchema } },
-      { on: 401, kind: "apiErrorModel", decode: { kind: "json", schema: apiErrorModelInternalSchema } },
-      { on: 402, kind: "apiErrorModel2", decode: { kind: "json", schema: apiErrorModelInternalSchema } },
-      { on: 403, kind: "apiErrorModel3", decode: { kind: "json", schema: apiErrorModelInternalSchema } },
-      { on: 429, kind: "apiErrorModel4", decode: { kind: "json", schema: apiErrorModelInternalSchema } },
-      { on: 500, kind: "apiErrorModel5", decode: { kind: "json", schema: apiErrorModelInternalSchema } },
+      {
+        on: 401,
+        kind: "apiError0XinsiderComMcpApi",
+        decode: { kind: "json", schema: apiError0XinsiderComMcpApiInternalSchema },
+      },
+      {
+        on: 402,
+        kind: "apiError0XinsiderComMcpApi2",
+        decode: { kind: "json", schema: apiError0XinsiderComMcpApiInternalSchema },
+      },
+      {
+        on: 403,
+        kind: "apiError0XinsiderComMcpApi3",
+        decode: { kind: "json", schema: apiError0XinsiderComMcpApiInternalSchema },
+      },
+      {
+        on: 429,
+        kind: "apiError0XinsiderComMcpApi4",
+        decode: { kind: "json", schema: apiError0XinsiderComMcpApiInternalSchema },
+      },
+      {
+        on: 500,
+        kind: "apiError0XinsiderComMcpApi5",
+        decode: { kind: "json", schema: apiError0XinsiderComMcpApiInternalSchema },
+      },
     ];
   }
 
@@ -241,18 +264,34 @@ export namespace Mcp {
   export class OpenMcpEventStreamError extends ApiError {
     declare readonly payload:
       | Declared<"mcpJsonRpcError", McpJsonRpcError>
-      | Declared<"apiErrorModel", ApiErrorModel>
-      | Declared<"apiErrorModel2", ApiErrorModel>
-      | Declared<"apiErrorModel3", ApiErrorModel>
-      | Declared<"apiErrorModel4", ApiErrorModel>
+      | Declared<"apiError0XinsiderComMcpApi", ApiError0XinsiderComMcpApi>
+      | Declared<"apiError0XinsiderComMcpApi2", ApiError0XinsiderComMcpApi>
+      | Declared<"apiError0XinsiderComMcpApi3", ApiError0XinsiderComMcpApi>
+      | Declared<"apiError0XinsiderComMcpApi4", ApiError0XinsiderComMcpApi>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<OpenMcpEventStreamError> = [
       { on: 405, kind: "mcpJsonRpcError", decode: { kind: "json", schema: mcpJsonRpcErrorSchema } },
-      { on: 401, kind: "apiErrorModel", decode: { kind: "json", schema: apiErrorModelInternalSchema } },
-      { on: 403, kind: "apiErrorModel2", decode: { kind: "json", schema: apiErrorModelInternalSchema } },
-      { on: 429, kind: "apiErrorModel3", decode: { kind: "json", schema: apiErrorModelInternalSchema } },
-      { on: 500, kind: "apiErrorModel4", decode: { kind: "json", schema: apiErrorModelInternalSchema } },
+      {
+        on: 401,
+        kind: "apiError0XinsiderComMcpApi",
+        decode: { kind: "json", schema: apiError0XinsiderComMcpApiInternalSchema },
+      },
+      {
+        on: 403,
+        kind: "apiError0XinsiderComMcpApi2",
+        decode: { kind: "json", schema: apiError0XinsiderComMcpApiInternalSchema },
+      },
+      {
+        on: 429,
+        kind: "apiError0XinsiderComMcpApi3",
+        decode: { kind: "json", schema: apiError0XinsiderComMcpApiInternalSchema },
+      },
+      {
+        on: 500,
+        kind: "apiError0XinsiderComMcpApi4",
+        decode: { kind: "json", schema: apiError0XinsiderComMcpApiInternalSchema },
+      },
     ];
   }
 }

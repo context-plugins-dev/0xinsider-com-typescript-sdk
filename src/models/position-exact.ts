@@ -1,7 +1,11 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  exactDecimalPositionExactInternalSchema,
+  exactDecimalPositionExactSchema,
+  type ExactDecimalPositionExact,
+} from "./exact-decimal-position-exact.js";
 import { exactDecimalInternalSchema, exactDecimalSchema, type ExactDecimal } from "./exact-decimal.js";
-import { exactDecimal1InternalSchema, exactDecimal1Schema, type ExactDecimal1 } from "./exact-decimal1.js";
 
 /**
  * Lossless position atoms from `wallet_positions`. `shares` and `current_value_usd` are required
@@ -24,7 +28,7 @@ export type PositionExact = {
    */
   costBasisUsd?: ExactDecimal;
   /** Exact derived price: `wallet_positions.cost_basis_usd / wallet_positions.shares`. */
-  avgPrice?: ExactDecimal1;
+  avgPrice?: ExactDecimalPositionExact;
   /**
    * A lossless decimal atom rendered from the canonical NUMERIC or provider value. The value is a
    * decimal string and must be parsed with a decimal library; it is never a display string and must
@@ -60,7 +64,7 @@ export type PositionExact = {
 const positionExactProperties: s.Shape<PositionExact> = {
   shares: exactDecimalInternalSchema,
   costBasisUsd: s.optional(s.lazy(() => exactDecimalInternalSchema)),
-  avgPrice: s.optional(s.lazy(() => exactDecimal1InternalSchema)),
+  avgPrice: s.optional(s.lazy(() => exactDecimalPositionExactInternalSchema)),
   currentValueUsd: exactDecimalInternalSchema,
   initialValueUsd: s.optional(s.lazy(() => exactDecimalInternalSchema)),
   cashPnl: s.optional(s.lazy(() => exactDecimalInternalSchema)),
@@ -86,7 +90,7 @@ export const positionExactSchema: Schema<PositionExact> = s.lazySchema(() =>
       ...positionExactProperties,
       shares: exactDecimalSchema,
       costBasisUsd: s.optional(s.lazy(() => exactDecimalSchema)),
-      avgPrice: s.optional(s.lazy(() => exactDecimal1Schema)),
+      avgPrice: s.optional(s.lazy(() => exactDecimalPositionExactSchema)),
       currentValueUsd: exactDecimalSchema,
       initialValueUsd: s.optional(s.lazy(() => exactDecimalSchema)),
       cashPnl: s.optional(s.lazy(() => exactDecimalSchema)),

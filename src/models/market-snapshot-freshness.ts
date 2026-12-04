@@ -1,12 +1,12 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
-  status10XinsiderComMarketsApiSchema,
-  type Status10XinsiderComMarketsApi,
-} from "./status10-xinsider-com-markets-api.js";
+  statusMarketSnapshotFreshnessSchema,
+  type StatusMarketSnapshotFreshness,
+} from "./status-market-snapshot-freshness.js";
 
 export type MarketSnapshotFreshness = {
-  status: Status10XinsiderComMarketsApi;
+  status: StatusMarketSnapshotFreshness;
   source: string;
   asOf?: Date;
   /**
@@ -22,7 +22,7 @@ export type MarketSnapshotFreshness = {
 export const marketSnapshotFreshnessSchema: Schema<MarketSnapshotFreshness> =
   s.object<MarketSnapshotFreshness>(
     {
-      status: status10XinsiderComMarketsApiSchema,
+      status: statusMarketSnapshotFreshnessSchema,
       source: s.string(),
       asOf: s.optional(s.dateTime()),
       staleAfterS: s.optional(s.int()),

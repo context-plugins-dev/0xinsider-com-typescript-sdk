@@ -1,10 +1,10 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { liveScoreInternalSchema, liveScoreSchema, type LiveScore } from "./live-score.js";
-import { status12Schema, type Status12 } from "./status12.js";
+import { statusSportsSchema, type StatusSports } from "./status-sports.js";
 
 export type Sports = {
-  status: Status12;
+  status: StatusSports;
   source: string;
   liveMatchKey?: string;
   liveLeagueKey?: string;
@@ -26,7 +26,7 @@ export type Sports = {
 };
 
 const sportsProperties: s.Shape<Sports> = {
-  status: status12Schema,
+  status: statusSportsSchema,
   source: s.string(),
   liveMatchKey: s.optional(s.string()),
   liveLeagueKey: s.optional(s.string()),

@@ -8,11 +8,11 @@ Accessor: `client.suspiciousTrades` · Source: `src/resources/suspicious-trades.
 
 ### getSuspiciousTrade
 
-- **Signature**: `getSuspiciousTrade(request: SuspiciousTrades.GetSuspiciousTradeRequest, options?: RequestOptions): ApiPromise<ApiV1SuspiciousTradesResponse1, SuspiciousTrades.GetSuspiciousTradeError>`
+- **Signature**: `getSuspiciousTrade(request: SuspiciousTrades.GetSuspiciousTradeRequest, options?: RequestOptions): ApiPromise<ApiV1SuspiciousTradesResponseGetSuspiciousTrade, SuspiciousTrades.GetSuspiciousTradeError>`
 - **Wire**: `GET /api/v1/suspicious-trades/{id}`
 - **Auth**: any of `bearerAuth`, `oauth2` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ApiV1SuspiciousTradesResponse1`
+- **Returns**: `ApiV1SuspiciousTradesResponseGetSuspiciousTrade`
 - **Error**: `XinsiderCom0Error` with `kind: "api"`, an instance of `SuspiciousTrades.GetSuspiciousTradeError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error304"` [304] no body · `"apiErrorModel"` [400] `ApiErrorModel` · `"apiErrorModel2"` [401] `ApiErrorModel` · `"apiErrorModel3"` [402] `ApiErrorModel` · `"apiErrorModel4"` [403] `ApiErrorModel` · `"apiErrorModel5"` [404] `ApiErrorModel` · `"apiErrorModel6"` [408] `ApiErrorModel` · `"apiErrorModel7"` [423] `ApiErrorModel` · `"apiErrorModel8"` [429] `ApiErrorModel` · `"apiErrorModel9"` [500] `ApiErrorModel` · `"apiErrorModel10"` [503] `ApiErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -27,7 +27,7 @@ Accessor: `client.suspiciousTrades` · Source: `src/resources/suspicious-trades.
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `XQueryValidation` | `xQueryValidationSchema` | `src/models/xquery-validation.ts` |
-| `ApiV1SuspiciousTradesResponse1` | `apiV1SuspiciousTradesResponse1Schema` | `src/models/api-v1-suspicious-trades-response1.ts` |
+| `ApiV1SuspiciousTradesResponseGetSuspiciousTrade` | `apiV1SuspiciousTradesResponseGetSuspiciousTradeSchema` | `src/models/api-v1-suspicious-trades-response-get-suspicious-trade.ts` |
 | `ApiErrorModel` | `apiErrorModelSchema` | `src/models/api-error-model.ts` |
 
 ### listSuspiciousTrades

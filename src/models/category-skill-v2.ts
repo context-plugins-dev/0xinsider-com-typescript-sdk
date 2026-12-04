@@ -1,10 +1,7 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { sourceCoverageSchema, type SourceCoverage } from "./source-coverage.js";
-import {
-  status20XinsiderComMarketsApiSchema,
-  type Status20XinsiderComMarketsApi,
-} from "./status20-xinsider-com-markets-api.js";
+import { statusLiveSchema, type StatusLive } from "./status-live.js";
 
 /**
  * Forward-only category evidence from observed Polymarket taker fills. Status is category
@@ -13,7 +10,7 @@ import {
  * are not lifetime market counts.
  */
 export type CategorySkillV2 = {
-  status: Status20XinsiderComMarketsApi;
+  status: StatusLive;
   modelVersion: string;
   taxonomyVersion: string | null;
   /** @default "polymarket" */
@@ -39,7 +36,7 @@ export type CategorySkillV2 = {
 };
 
 const categorySkillV2Properties: s.Shape<CategorySkillV2> = {
-  status: status20XinsiderComMarketsApiSchema,
+  status: statusLiveSchema,
   modelVersion: s.string(),
   taxonomyVersion: s.nullable(s.string()),
   platform: s.defaulted(s.literal("polymarket"), "polymarket"),

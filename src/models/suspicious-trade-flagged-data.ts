@@ -1,6 +1,9 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { side1Schema, type Side1 } from "./side1.js";
+import {
+  sideSuspiciousTradeFlaggedDataSchema,
+  type SideSuspiciousTradeFlaggedData,
+} from "./side-suspicious-trade-flagged-data.js";
 import { trackSchema, type Track } from "./track.js";
 
 /**
@@ -25,7 +28,7 @@ export type SuspiciousTradeFlaggedData = {
   /** The scoring track that raised the flag. */
   track: Track;
   /** Outcome side the flagged fill took. */
-  side: Side1;
+  side: SideSuspiciousTradeFlaggedData;
   /** Share count of the flagged fill. */
   size: number;
   /** Fill price of the flagged trade. */
@@ -43,7 +46,7 @@ export const suspiciousTradeFlaggedDataSchema: Schema<SuspiciousTradeFlaggedData
       conditionId: s.string(),
       suspicionScore: s.float64(),
       track: trackSchema,
-      side: side1Schema,
+      side: sideSuspiciousTradeFlaggedDataSchema,
       size: s.float64(),
       price: s.float64(),
       _keysMap: {

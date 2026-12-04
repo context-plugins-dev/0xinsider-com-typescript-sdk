@@ -24,7 +24,7 @@ export type SuspiciousTrade = {
   market: Market0XinsiderComInsiderRadarApi;
   scores: Scores0XinsiderComInsiderRadarApi;
   /** Stored whale_alerts.suspicion_signals JSON from the scorer. */
-  evidence: Record<string, unknown>;
+  evidence: unknown;
   /** Stored trade timestamp. */
   createdAt: Date;
   /** Properties the service sent or accepts beyond those declared. */
@@ -38,7 +38,7 @@ const suspiciousTradeProperties: s.Shape<SuspiciousTrade> = {
   trader: trader0XinsiderComInsiderRadarApiSchema,
   market: market0XinsiderComInsiderRadarApiSchema,
   scores: scores0XinsiderComInsiderRadarApiSchema,
-  evidence: s.record(s.string(), s.unknown()),
+  evidence: s.unknown(),
   createdAt: s.dateTime(),
   _keysMap: {
     suspicionScore: "suspicion_score",

@@ -72,7 +72,7 @@ Accessor: `client.markets` · Source: `src/resources/markets.ts` · 17 operation
 | Field | Channel | Wire | Type | Req | Default |
 | --- | --- | --- | --- | --- | --- |
 | `category` | `query` | — | `string` | no | — |
-| `status` | `query` | — | `Status14` | no | `Status14.All` |
+| `status` | `query` | — | `StatusActiveAll` | no | `StatusActiveAll.All` |
 | `platform` | `query` | — | `Platform0XinsiderComMarketsApi` | no | `Platform0XinsiderComMarketsApi.Polymarket` |
 | `sort` | `query` | — | `Sort0XinsiderComMarketsApi` | no | `Sort0XinsiderComMarketsApi.Trending` |
 | `cursor` | `query` | — | `string` | no | — |
@@ -83,7 +83,7 @@ Accessor: `client.markets` · Source: `src/resources/markets.ts` · 17 operation
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Status14` | `status14Schema` | `src/models/status14.ts` |
+| `StatusActiveAll` | `statusActiveAllSchema` | `src/models/status-active-all.ts` |
 | `Platform0XinsiderComMarketsApi` | `platform0XinsiderComMarketsApiSchema` | `src/models/platform0-xinsider-com-markets-api.ts` |
 | `Sort0XinsiderComMarketsApi` | `sort0XinsiderComMarketsApiSchema` | `src/models/sort0-xinsider-com-markets-api.ts` |
 | `XQueryValidation` | `xQueryValidationSchema` | `src/models/xquery-validation.ts` |
@@ -106,13 +106,13 @@ Accessor: `client.markets` · Source: `src/resources/markets.ts` · 17 operation
 | --- | --- | --- | --- | --- | --- |
 | `view` | `query` | — | `View` | no | `View.Board` |
 | `category` | `query` | — | `string` | no | — |
-| `cohort` | `query` | — | `Cohort1` | no | — |
-| `admission` | `query` | — | `Admission1` | no | — |
-| `minGrade` | `query` | `min_grade` | `MinGrade3` | no | — |
+| `cohort` | `query` | — | `CohortGetEdgeHunter` | no | — |
+| `admission` | `query` | — | `AdmissionGetEdgeHunter` | no | — |
+| `minGrade` | `query` | `min_grade` | `MinGradeVariantEjgovv` | no | — |
 | `limit` | `query` | — | `number` | no | `20` |
 | `cursor` | `query` | — | `string` | no | — |
 | `horizonHours` | `query` | `horizon_hours` | `number` | no | — |
-| `kind` | `query` | — | `Kind1` | no | — |
+| `kind` | `query` | — | `KindSports` | no | — |
 | `sports` | `query` | — | `string[]` | no | — |
 | `leagues` | `query` | — | `string[]` | no | — |
 | `marketTypes` | `query` | `market_types` | `string[]` | no | — |
@@ -125,10 +125,10 @@ Accessor: `client.markets` · Source: `src/resources/markets.ts` · 17 operation
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `View` | `viewSchema` | `src/models/view.ts` |
-| `Cohort1` | `cohort1Schema` | `src/models/cohort1.ts` |
-| `Admission1` | `admission1Schema` | `src/models/admission1.ts` |
-| `MinGrade3` | `minGrade3Schema` | `src/models/min-grade3.ts` |
-| `Kind1` | `kind1Schema` | `src/models/kind1.ts` |
+| `CohortGetEdgeHunter` | `cohortGetEdgeHunterSchema` | `src/models/cohort-get-edge-hunter.ts` |
+| `AdmissionGetEdgeHunter` | `admissionGetEdgeHunterSchema` | `src/models/admission-get-edge-hunter.ts` |
+| `MinGradeVariantEjgovv` | `minGradeVariantEjgovvSchema` | `src/models/min-grade-variant-ejgovv.ts` |
+| `KindSports` | `kindSportsSchema` | `src/models/kind-sports.ts` |
 | `XQueryValidation` | `xQueryValidationSchema` | `src/models/xquery-validation.ts` |
 | `ApiV1EdgeHunterResponse` | `apiV1EdgeHunterResponseSchema` | `src/models/unions/api-v1-edge-hunter-response.ts` |
 | `ApiErrorModel` | `apiErrorModelSchema` | `src/models/api-error-model.ts` |
@@ -148,7 +148,7 @@ Accessor: `client.markets` · Source: `src/resources/markets.ts` · 17 operation
 | Field | Channel | Wire | Type | Req | Default |
 | --- | --- | --- | --- | --- | --- |
 | `conditionId` | `path` | `condition_id` | `string` | yes | — |
-| `resolution` | `query` | — | `Resolution1` | no | `Resolution1._1D` |
+| `resolution` | `query` | — | `ResolutionGetMarketCandles` | no | `ResolutionGetMarketCandles._1D` |
 | `from` | `query` | — | `number` | no | — |
 | `to` | `query` | — | `number` | no | — |
 | `xQueryValidation` | `header` | `X-Query-Validation` | `XQueryValidation` | no | — |
@@ -156,7 +156,7 @@ Accessor: `client.markets` · Source: `src/resources/markets.ts` · 17 operation
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Resolution1` | `resolution1Schema` | `src/models/resolution1.ts` |
+| `ResolutionGetMarketCandles` | `resolutionGetMarketCandlesSchema` | `src/models/resolution-get-market-candles.ts` |
 | `XQueryValidation` | `xQueryValidationSchema` | `src/models/xquery-validation.ts` |
 | `ApiV1MarketCandlesResponse` | `apiV1MarketCandlesResponseSchema` | `src/models/api-v1-market-candles-response.ts` |
 | `ApiErrorModel` | `apiErrorModelSchema` | `src/models/api-error-model.ts` |
@@ -224,8 +224,8 @@ Accessor: `client.markets` · Source: `src/resources/markets.ts` · 17 operation
 | Field | Channel | Wire | Type | Req | Default |
 | --- | --- | --- | --- | --- | --- |
 | `conditionId` | `path` | `condition_id` | `string` | yes | — |
-| `outcome` | `query` | — | `Outcome2` | no | `Outcome2.All` |
-| `minGrade` | `query` | `min_grade` | `MinGrade3` | no | `MinGrade3.B` |
+| `outcome` | `query` | — | `OutcomeGetMarketHolders` | no | `OutcomeGetMarketHolders.All` |
+| `minGrade` | `query` | `min_grade` | `MinGradeVariantEjgovv` | no | `MinGradeVariantEjgovv.B` |
 | `limit` | `query` | — | `number` | no | `20` |
 | `cursor` | `query` | — | `string` | no | — |
 | `xQueryValidation` | `header` | `X-Query-Validation` | `XQueryValidation` | no | — |
@@ -233,8 +233,8 @@ Accessor: `client.markets` · Source: `src/resources/markets.ts` · 17 operation
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Outcome2` | `outcome2Schema` | `src/models/outcome2.ts` |
-| `MinGrade3` | `minGrade3Schema` | `src/models/min-grade3.ts` |
+| `OutcomeGetMarketHolders` | `outcomeGetMarketHoldersSchema` | `src/models/outcome-get-market-holders.ts` |
+| `MinGradeVariantEjgovv` | `minGradeVariantEjgovvSchema` | `src/models/min-grade-variant-ejgovv.ts` |
 | `XQueryValidation` | `xQueryValidationSchema` | `src/models/xquery-validation.ts` |
 | `ApiV1MarketHoldersResponse` | `apiV1MarketHoldersResponseSchema` | `src/models/api-v1-market-holders-response.ts` |
 | `ApiErrorModel` | `apiErrorModelSchema` | `src/models/api-error-model.ts` |
@@ -282,14 +282,14 @@ Accessor: `client.markets` · Source: `src/resources/markets.ts` · 17 operation
 | --- | --- | --- | --- | --- |
 | `conditionId` | `path` | `condition_id` | `string` | yes |
 | `expand` | `query` | `expand[]` | `Expand0XinsiderComMarketsApi[]` | no |
-| `expandQuery` | `query` | `expand` | `Expand10XinsiderComMarketsApi[]` | no |
+| `expandQuery` | `query` | `expand` | `ExpandGetMarketSnapshot[]` | no |
 | `xQueryValidation` | `header` | `X-Query-Validation` | `XQueryValidation` | no |
 | `ifNoneMatch` | `header` | `If-None-Match` | `string` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `Expand0XinsiderComMarketsApi` | `expand0XinsiderComMarketsApiSchema` | `src/models/expand0-xinsider-com-markets-api.ts` |
-| `Expand10XinsiderComMarketsApi` | `expand10XinsiderComMarketsApiSchema` | `src/models/expand10-xinsider-com-markets-api.ts` |
+| `ExpandGetMarketSnapshot` | `expandGetMarketSnapshotSchema` | `src/models/expand-get-market-snapshot.ts` |
 | `XQueryValidation` | `xQueryValidationSchema` | `src/models/xquery-validation.ts` |
 | `ApiV1MarketSnapshotResponse` | `apiV1MarketSnapshotResponseSchema` | `src/models/api-v1-market-snapshot-response.ts` |
 | `ApiErrorModel` | `apiErrorModelSchema` | `src/models/api-error-model.ts` |
@@ -342,8 +342,8 @@ Accessor: `client.markets` · Source: `src/resources/markets.ts` · 17 operation
 | `limit` | `query` | — | `number` | no | `20` |
 | `cursor` | `query` | — | `string` | no | — |
 | `category` | `query` | — | `string` | no | — |
-| `platform` | `query` | — | `Platform` | no | `Platform.All` |
-| `minGrade` | `query` | `min_grade` | `MinGrade1` | no | `MinGrade1.B` |
+| `platform` | `query` | — | `PlatformAll` | no | `PlatformAll.All` |
+| `minGrade` | `query` | `min_grade` | `MinGradeC` | no | `MinGradeC.B` |
 | `direction` | `query` | — | `Direction` | no | — |
 | `xQueryValidation` | `header` | `X-Query-Validation` | `XQueryValidation` | no | — |
 | `ifNoneMatch` | `header` | `If-None-Match` | `string` | no | — |
@@ -351,8 +351,8 @@ Accessor: `client.markets` · Source: `src/resources/markets.ts` · 17 operation
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `Timeframe` | `timeframeSchema` | `src/models/timeframe.ts` |
-| `Platform` | `platformSchema` | `src/models/platform.ts` |
-| `MinGrade1` | `minGrade1Schema` | `src/models/min-grade1.ts` |
+| `PlatformAll` | `platformAllSchema` | `src/models/platform-all.ts` |
+| `MinGradeC` | `minGradeCSchema` | `src/models/min-grade-c.ts` |
 | `Direction` | `directionSchema` | `src/models/direction.ts` |
 | `XQueryValidation` | `xQueryValidationSchema` | `src/models/xquery-validation.ts` |
 | `ApiV1MarketsSharpMoneyFlowsResponse` | `apiV1MarketsSharpMoneyFlowsResponseSchema` | `src/models/api-v1-markets-sharp-money-flows-response.ts` |
@@ -377,8 +377,8 @@ Accessor: `client.markets` · Source: `src/resources/markets.ts` · 17 operation
 | `limit` | `query` | — | `number` | no | `20` |
 | `cursor` | `query` | — | `string` | no | — |
 | `category` | `query` | — | `string` | no | — |
-| `platform` | `query` | — | `Platform` | no | `Platform.All` |
-| `minGrade` | `query` | `min_grade` | `MinGrade1` | no | `MinGrade1.B` |
+| `platform` | `query` | — | `PlatformAll` | no | `PlatformAll.All` |
+| `minGrade` | `query` | `min_grade` | `MinGradeC` | no | `MinGradeC.B` |
 | `direction` | `query` | — | `Direction` | no | — |
 | `xQueryValidation` | `header` | `X-Query-Validation` | `XQueryValidation` | no | — |
 | `ifNoneMatch` | `header` | `If-None-Match` | `string` | no | — |
@@ -386,8 +386,8 @@ Accessor: `client.markets` · Source: `src/resources/markets.ts` · 17 operation
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `Timeframe` | `timeframeSchema` | `src/models/timeframe.ts` |
-| `Platform` | `platformSchema` | `src/models/platform.ts` |
-| `MinGrade1` | `minGrade1Schema` | `src/models/min-grade1.ts` |
+| `PlatformAll` | `platformAllSchema` | `src/models/platform-all.ts` |
+| `MinGradeC` | `minGradeCSchema` | `src/models/min-grade-c.ts` |
 | `Direction` | `directionSchema` | `src/models/direction.ts` |
 | `XQueryValidation` | `xQueryValidationSchema` | `src/models/xquery-validation.ts` |
 | `ApiV1MarketsSmartMoneyFlowsResponse` | `apiV1MarketsSmartMoneyFlowsResponseSchema` | `src/models/api-v1-markets-smart-money-flows-response.ts` |
@@ -440,13 +440,13 @@ Accessor: `client.markets` · Source: `src/resources/markets.ts` · 17 operation
 | `q` | `query` | — | `string` | yes | — |
 | `limit` | `query` | — | `number` | no | `20` |
 | `cursor` | `query` | — | `string` | no | — |
-| `status` | `query` | — | `Status14` | no | `Status14.All` |
+| `status` | `query` | — | `StatusActiveAll` | no | `StatusActiveAll.All` |
 | `category` | `query` | — | `string` | no | — |
 | `xQueryValidation` | `header` | `X-Query-Validation` | `XQueryValidation` | no | — |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Status14` | `status14Schema` | `src/models/status14.ts` |
+| `StatusActiveAll` | `statusActiveAllSchema` | `src/models/status-active-all.ts` |
 | `XQueryValidation` | `xQueryValidationSchema` | `src/models/xquery-validation.ts` |
 | `ApiV1MarketsSearchResponse` | `apiV1MarketsSearchResponseSchema` | `src/models/api-v1-markets-search-response.ts` |
 | `ApiErrorModel` | `apiErrorModelSchema` | `src/models/api-error-model.ts` |

@@ -9,13 +9,13 @@ import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
 import { apiErrorModelInternalSchema, type ApiErrorModel } from "../models/api-error-model.js";
 import {
+  apiV1GamesResponseGetGameInternalSchema,
+  type ApiV1GamesResponseGetGame,
+} from "../models/api-v1-games-response-get-game.js";
+import {
   apiV1GamesResponseInternalSchema,
   type ApiV1GamesResponse,
 } from "../models/api-v1-games-response.js";
-import {
-  apiV1GamesResponse1InternalSchema,
-  type ApiV1GamesResponse1,
-} from "../models/api-v1-games-response1.js";
 import {
   status0XinsiderComGamesApiSchema,
   type Status0XinsiderComGamesApi,
@@ -60,7 +60,7 @@ export class Games {
   getGame(
     request: Games.GetGameRequest,
     options?: RequestOptions,
-  ): ApiPromise<ApiV1GamesResponse1, Games.GetGameError> {
+  ): ApiPromise<ApiV1GamesResponseGetGame, Games.GetGameError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -79,7 +79,7 @@ export class Games {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV1GamesResponse1InternalSchema },
+        success: { kind: "json", schema: apiV1GamesResponseGetGameInternalSchema },
         errorFactory: Games.GetGameError,
       },
       options,

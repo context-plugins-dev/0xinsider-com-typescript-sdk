@@ -1,11 +1,17 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { admittedBy1Schema, type AdmittedBy1 } from "./admitted-by1.js";
-import { category3Schema, type Category3 } from "./category3.js";
 import {
-  edgeHunterObservationTerminalReason2Schema,
-  type EdgeHunterObservationTerminalReason2,
-} from "./edge-hunter-observation-terminal-reason2.js";
+  admittedByEdgeHunterObservationDepartureSchema,
+  type AdmittedByEdgeHunterObservationDeparture,
+} from "./admitted-by-edge-hunter-observation-departure.js";
+import {
+  categoryEdgeHunterObservationDepartureSchema,
+  type CategoryEdgeHunterObservationDeparture,
+} from "./category-edge-hunter-observation-departure.js";
+import {
+  edgeHunterObservationTerminalReasonEdgeHunterObservationDepartureSchema,
+  type EdgeHunterObservationTerminalReasonEdgeHunterObservationDeparture,
+} from "./edge-hunter-observation-terminal-reason-edge-hunter-observation-departure.js";
 
 /** A market whose wider_holder card left this selection before kickoff, with why it left. */
 export type EdgeHunterObservationDeparture = {
@@ -13,9 +19,9 @@ export type EdgeHunterObservationDeparture = {
   conditionId: string;
   eventSlug: string | null;
   /** Canonical sport bucket the departed card carried. */
-  category: Category3;
+  category: CategoryEdgeHunterObservationDeparture;
   /** The departed card's admitted_by: most_held_48h on an admission=most_held_48h response. */
-  admittedBy: AdmittedBy1;
+  admittedBy: AdmittedByEdgeHunterObservationDeparture;
   /** Kickoff the departed card carried, in UTC. The entry leaves the list once it passes. */
   gameStartTime: Date;
   /** The departed card's observed_at: when its last evaluation finished. */
@@ -35,7 +41,7 @@ export type EdgeHunterObservationDeparture = {
    * the stored market universe. Any other value means what it means in the funnel, for example
    * split_holder_pile, no_current_graded_holder or resolved.
    */
-  reason: EdgeHunterObservationTerminalReason2;
+  reason: EdgeHunterObservationTerminalReasonEdgeHunterObservationDeparture;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -45,12 +51,12 @@ export const edgeHunterObservationDepartureSchema: Schema<EdgeHunterObservationD
     {
       conditionId: s.string(),
       eventSlug: s.nullable(s.string()),
-      category: category3Schema,
-      admittedBy: admittedBy1Schema,
+      category: categoryEdgeHunterObservationDepartureSchema,
+      admittedBy: admittedByEdgeHunterObservationDepartureSchema,
       gameStartTime: s.dateTime(),
       lastObservedAt: s.dateTime(),
       departedAt: s.dateTime(),
-      reason: edgeHunterObservationTerminalReason2Schema,
+      reason: edgeHunterObservationTerminalReasonEdgeHunterObservationDepartureSchema,
       _keysMap: {
         conditionId: "condition_id",
         eventSlug: "event_slug",

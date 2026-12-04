@@ -5,7 +5,7 @@ import { entryModelSchema, type EntryModel } from "./entry-model.js";
 import { monthlySchema, type Monthly } from "./monthly.js";
 import { realizedSchema, type Realized } from "./realized.js";
 import { seriesStatusSchema, type SeriesStatus } from "./series-status.js";
-import { stats1Schema, type Stats1 } from "./stats1.js";
+import { statsTraderPnlSchema, type StatsTraderPnl } from "./stats-trader-pnl.js";
 import {
   view0XinsiderComTradersApiSchema,
   type View0XinsiderComTradersApi,
@@ -64,7 +64,7 @@ export type TraderPnl = {
    * published all/90d/30d/7d windows over the full stored history; `from`/`to` never recompute them
    * over the request's range.
    */
-  stats?: Stats1;
+  stats?: StatsTraderPnl;
   /**
    * Per-month P&L aggregation. Present unless the request's `sections` excluded it. Whole months
    * over the full stored history, never clipped to `from`/`to`, so a month is never a partial
@@ -95,7 +95,7 @@ export const traderPnlSchema: Schema<TraderPnl> = s.object<TraderPnl>(
     seriesStatus: seriesStatusSchema,
     realized: s.nullable(s.lazy(() => realizedSchema)),
     entries: s.optional(s.array(s.lazy(() => entryModelSchema))),
-    stats: s.optional(s.lazy(() => stats1Schema)),
+    stats: s.optional(s.lazy(() => statsTraderPnlSchema)),
     monthly: s.optional(s.array(s.lazy(() => monthlySchema))),
     yearTotals: s.optional(s.array(s.lazy(() => yearTotalSchema))),
     drawdown: s.optional(s.array(s.lazy(() => drawdownSchema))),

@@ -1,6 +1,10 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { exactDecimal3InternalSchema, exactDecimal3Schema, type ExactDecimal3 } from "./exact-decimal3.js";
+import {
+  exactDecimalTraderPnlExactInternalSchema,
+  exactDecimalTraderPnlExactSchema,
+  type ExactDecimalTraderPnlExact,
+} from "./exact-decimal-trader-pnl-exact.js";
 
 /**
  * Deprecated since 2026-10-27 and never sent: pnl.exact held the lossless counterpart of the
@@ -12,13 +16,13 @@ export type TraderPnlExact = {
    * Native Polymarket realized P&L plus credited maker and taker rebates, with fees included, from
    * the trusted matching `trader_trading_pnl.net_realized_pnl` snapshot.
    */
-  realized: ExactDecimal3;
+  realized: ExactDecimalTraderPnlExact;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 const traderPnlExactProperties: s.Shape<TraderPnlExact> = {
-  realized: exactDecimal3InternalSchema,
+  realized: exactDecimalTraderPnlExactInternalSchema,
 };
 
 export const traderPnlExactInternalSchema: Schema<TraderPnlExact> = s.object<TraderPnlExact>(
@@ -30,7 +34,7 @@ export const traderPnlExactSchema: Schema<TraderPnlExact> = s.lazySchema(() =>
   s.object<TraderPnlExact>(
     {
       ...traderPnlExactProperties,
-      realized: exactDecimal3Schema,
+      realized: exactDecimalTraderPnlExactSchema,
     },
     { additionalProperties: s.json() },
   ),

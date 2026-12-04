@@ -3,7 +3,7 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { comboLegInternalSchema, comboLegSchema, type ComboLeg } from "./combo-leg.js";
 import { statusSchema, type Status } from "./status.js";
 import { totalsSchema, type Totals } from "./unions/totals.js";
-import { window1Schema, type Window1 } from "./unions/window1.js";
+import { windowComboSchema, type WindowCombo } from "./unions/window-combo.js";
 
 export type Combo = {
   /**
@@ -16,7 +16,7 @@ export type Combo = {
   /** Whether the preparation event has been indexed. */
   legsKnown: boolean;
   legs: ComboLeg[];
-  window: Window1;
+  window: WindowCombo;
   totals: Totals;
   /** Result of the YES conjunction, independent of the wallet side or its P&L. */
   status: Status;
@@ -32,7 +32,7 @@ const comboProperties: s.Shape<Combo> = {
   preparedAt: s.nullable(s.dateTime()),
   legsKnown: s.boolean(),
   legs: s.array(s.lazy(() => comboLegInternalSchema)),
-  window: window1Schema,
+  window: windowComboSchema,
   totals: totalsSchema,
   status: statusSchema,
   statusReason: s.nullable(s.string()),

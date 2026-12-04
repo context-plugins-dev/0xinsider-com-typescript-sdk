@@ -8,8 +8,8 @@ export type EventReplaySource = {
   producerFamily?: "whale_trades";
   /** @default "whale_alerts" */
   owner?: "whale_alerts";
-  /** @default "False" */
-  providerFetchAtRequestTime?: "False";
+  /** @default false */
+  providerFetchAtRequestTime?: false;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -19,7 +19,7 @@ export const eventReplaySourceSchema: Schema<EventReplaySource> = s.object<Event
     kind: s.defaulted(s.literal("local_durable_replay"), "local_durable_replay"),
     producerFamily: s.defaulted(s.literal("whale_trades"), "whale_trades"),
     owner: s.defaulted(s.literal("whale_alerts"), "whale_alerts"),
-    providerFetchAtRequestTime: s.defaulted(s.literal("False"), "False"),
+    providerFetchAtRequestTime: s.defaulted(s.literal(false), false),
     _keysMap: {
       producerFamily: "producer_family",
       providerFetchAtRequestTime: "provider_fetch_at_request_time",

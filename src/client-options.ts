@@ -1,7 +1,6 @@
 import type { OAuth2AuthorizationCodeCredentials, SecretProvider } from "./core/auth/credentials.js";
 import type { OAuth2RefreshableTokenStrategy } from "./core/auth/oauth2-strategies.js";
 import type { CoreClientOptions } from "./core/client-options.js";
-import { ServerEnvironment } from "./servers.js";
 
 export type ClientOptions = SdkClientOptions & CoreClientOptions;
 
@@ -38,46 +37,31 @@ type SdkClientOptions = ServerOptions & {
   readonly oauth2Strategy?: OAuth2RefreshableTokenStrategy<OAuth2AuthorizationCodeCredentials> | undefined;
 };
 
-type ServerOptions =
-  | {
-      readonly serverEnvironment?: typeof ServerEnvironment.Production;
-      readonly serverOptions?: {
-        /**
-         * Production (live data). Authenticate with a live key (oxi_sk_live_...); requires an
-         * active Pro subscription. A sandbox key (oxi_sk_test_...) is answered with 401
-         * invalid_api_key and error.reason sandbox_api_key.
-         */
-        default?: {
-          baseUrl?: string;
-        };
-        /**
-         * Production (live data). Authenticate with a live key (oxi_sk_live_...); requires an
-         * active Pro subscription. A sandbox key (oxi_sk_test_...) is answered with 401
-         * invalid_api_key and error.reason sandbox_api_key.
-         */
-        authServer?: {
-          baseUrl?: string;
-        };
-      };
-    }
-  | {
-      readonly serverEnvironment: typeof ServerEnvironment.Environment2;
-      readonly serverOptions?: {
-        /**
-         * Production (live data). Authenticate with a live key (oxi_sk_live_...); requires an
-         * active Pro subscription. A sandbox key (oxi_sk_test_...) is answered with 401
-         * invalid_api_key and error.reason sandbox_api_key.
-         */
-        default?: {
-          baseUrl?: string;
-        };
-        /**
-         * Production (live data). Authenticate with a live key (oxi_sk_live_...); requires an
-         * active Pro subscription. A sandbox key (oxi_sk_test_...) is answered with 401
-         * invalid_api_key and error.reason sandbox_api_key.
-         */
-        authServer?: {
-          baseUrl?: string;
-        };
-      };
+type ServerOptions = {
+  readonly serverOptions?: {
+    /**
+     * Production (live data). Authenticate with a live key (oxi_sk_live_...); requires an active
+     * Pro subscription. A sandbox key (oxi_sk_test_...) is answered with 401 invalid_api_key and
+     * error.reason sandbox_api_key.
+     */
+    default?: {
+      baseUrl?: string;
     };
+    /**
+     * Production (live data). Authenticate with a live key (oxi_sk_live_...); requires an active
+     * Pro subscription. A sandbox key (oxi_sk_test_...) is answered with 401 invalid_api_key and
+     * error.reason sandbox_api_key.
+     */
+    secondary?: {
+      baseUrl?: string;
+    };
+    /**
+     * Production (live data). Authenticate with a live key (oxi_sk_live_...); requires an active
+     * Pro subscription. A sandbox key (oxi_sk_test_...) is answered with 401 invalid_api_key and
+     * error.reason sandbox_api_key.
+     */
+    authServer?: {
+      baseUrl?: string;
+    };
+  };
+};

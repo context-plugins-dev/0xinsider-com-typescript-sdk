@@ -22,13 +22,13 @@ import {
   type ApiV1WebhooksEventsResponse,
 } from "../models/api-v1-webhooks-events-response.js";
 import {
+  apiV1WebhooksResponseWithoutHasMoreInternalSchema,
+  type ApiV1WebhooksResponseWithoutHasMore,
+} from "../models/api-v1-webhooks-response-without-has-more.js";
+import {
   apiV1WebhooksResponseInternalSchema,
   type ApiV1WebhooksResponse,
 } from "../models/api-v1-webhooks-response.js";
-import {
-  apiV1WebhooksResponse1InternalSchema,
-  type ApiV1WebhooksResponse1,
-} from "../models/api-v1-webhooks-response1.js";
 import {
   apiV1WebhooksRotateSecretActivateResponseInternalSchema,
   type ApiV1WebhooksRotateSecretActivateResponse,
@@ -187,7 +187,7 @@ export class Webhooks {
   createWebhook(
     request: Webhooks.CreateWebhookRequestParams,
     options?: RequestOptions,
-  ): ApiPromise<ApiV1WebhooksResponse1, Webhooks.CreateWebhookError> {
+  ): ApiPromise<ApiV1WebhooksResponseWithoutHasMore, Webhooks.CreateWebhookError> {
     return this.#rawClient.execute(
       {
         method: "POST",
@@ -206,7 +206,7 @@ export class Webhooks {
         body: { kind: "json", value: request.body, schema: createWebhookRequestInternalSchema },
       },
       {
-        success: { kind: "json", schema: apiV1WebhooksResponse1InternalSchema },
+        success: { kind: "json", schema: apiV1WebhooksResponseWithoutHasMoreInternalSchema },
         errorFactory: Webhooks.CreateWebhookError,
       },
       options,
@@ -296,7 +296,7 @@ export class Webhooks {
   deleteWebhook(
     request: Webhooks.DeleteWebhookRequest,
     options?: RequestOptions,
-  ): ApiPromise<ApiV1WebhooksResponse1, Webhooks.DeleteWebhookError> {
+  ): ApiPromise<ApiV1WebhooksResponseWithoutHasMore, Webhooks.DeleteWebhookError> {
     return this.#rawClient.execute(
       {
         method: "DELETE",
@@ -315,7 +315,7 @@ export class Webhooks {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV1WebhooksResponse1InternalSchema },
+        success: { kind: "json", schema: apiV1WebhooksResponseWithoutHasMoreInternalSchema },
         errorFactory: Webhooks.DeleteWebhookError,
       },
       options,
@@ -340,7 +340,7 @@ export class Webhooks {
   getWebhook(
     request: Webhooks.GetWebhookRequest,
     options?: RequestOptions,
-  ): ApiPromise<ApiV1WebhooksResponse1, Webhooks.GetWebhookError> {
+  ): ApiPromise<ApiV1WebhooksResponseWithoutHasMore, Webhooks.GetWebhookError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -358,7 +358,7 @@ export class Webhooks {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV1WebhooksResponse1InternalSchema },
+        success: { kind: "json", schema: apiV1WebhooksResponseWithoutHasMoreInternalSchema },
         errorFactory: Webhooks.GetWebhookError,
       },
       options,
@@ -802,7 +802,7 @@ export class Webhooks {
   updateWebhook(
     request: Webhooks.UpdateWebhookRequestParams,
     options?: RequestOptions,
-  ): ApiPromise<ApiV1WebhooksResponse1, Webhooks.UpdateWebhookError> {
+  ): ApiPromise<ApiV1WebhooksResponseWithoutHasMore, Webhooks.UpdateWebhookError> {
     return this.#rawClient.execute(
       {
         method: "PATCH",
@@ -821,7 +821,7 @@ export class Webhooks {
         body: { kind: "json", value: request.body, schema: updateWebhookRequestInternalSchema },
       },
       {
-        success: { kind: "json", schema: apiV1WebhooksResponse1InternalSchema },
+        success: { kind: "json", schema: apiV1WebhooksResponseWithoutHasMoreInternalSchema },
         errorFactory: Webhooks.UpdateWebhookError,
       },
       options,

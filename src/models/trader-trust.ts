@@ -1,46 +1,46 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  trustMetadataTraderTrustVariantFgmfgxInternalSchema,
+  trustMetadataTraderTrustVariantFgmfgxSchema,
+  type TrustMetadataTraderTrustVariantFgmfgx,
+} from "./trust-metadata-trader-trust-variant-fgmfgx.js";
+import {
+  trustMetadataTraderTrustVariantHlytewInternalSchema,
+  trustMetadataTraderTrustVariantHlytewSchema,
+  type TrustMetadataTraderTrustVariantHlytew,
+} from "./trust-metadata-trader-trust-variant-hlytew.js";
+import {
+  trustMetadataTraderTrustVariantNmifklInternalSchema,
+  trustMetadataTraderTrustVariantNmifklSchema,
+  type TrustMetadataTraderTrustVariantNmifkl,
+} from "./trust-metadata-trader-trust-variant-nmifkl.js";
+import {
+  trustMetadataTraderTrustVariantQvrawzInternalSchema,
+  trustMetadataTraderTrustVariantQvrawzSchema,
+  type TrustMetadataTraderTrustVariantQvrawz,
+} from "./trust-metadata-trader-trust-variant-qvrawz.js";
+import {
+  trustMetadataTraderTrustVariantRetkzaInternalSchema,
+  trustMetadataTraderTrustVariantRetkzaSchema,
+  type TrustMetadataTraderTrustVariantRetkza,
+} from "./trust-metadata-trader-trust-variant-retkza.js";
+import {
+  trustMetadataTraderTrustVariantYkhbucInternalSchema,
+  trustMetadataTraderTrustVariantYkhbucSchema,
+  type TrustMetadataTraderTrustVariantYkhbuc,
+} from "./trust-metadata-trader-trust-variant-ykhbuc.js";
+import {
+  trustMetadataTraderTrustInternalSchema,
+  trustMetadataTraderTrustSchema,
+  type TrustMetadataTraderTrust,
+} from "./trust-metadata-trader-trust.js";
+import {
+  trustMetadataVariantOybernInternalSchema,
+  trustMetadataVariantOybernSchema,
+  type TrustMetadataVariantOybern,
+} from "./trust-metadata-variant-oybern.js";
 import { trustMetadataInternalSchema, trustMetadataSchema, type TrustMetadata } from "./trust-metadata.js";
-import {
-  trustMetadata1InternalSchema,
-  trustMetadata1Schema,
-  type TrustMetadata1,
-} from "./trust-metadata1.js";
-import {
-  trustMetadata2InternalSchema,
-  trustMetadata2Schema,
-  type TrustMetadata2,
-} from "./trust-metadata2.js";
-import {
-  trustMetadata3InternalSchema,
-  trustMetadata3Schema,
-  type TrustMetadata3,
-} from "./trust-metadata3.js";
-import {
-  trustMetadata5InternalSchema,
-  trustMetadata5Schema,
-  type TrustMetadata5,
-} from "./trust-metadata5.js";
-import {
-  trustMetadata6InternalSchema,
-  trustMetadata6Schema,
-  type TrustMetadata6,
-} from "./trust-metadata6.js";
-import {
-  trustMetadata7InternalSchema,
-  trustMetadata7Schema,
-  type TrustMetadata7,
-} from "./trust-metadata7.js";
-import {
-  trustMetadata8InternalSchema,
-  trustMetadata8Schema,
-  type TrustMetadata8,
-} from "./trust-metadata8.js";
-import {
-  trustMetadata9InternalSchema,
-  trustMetadata9Schema,
-  type TrustMetadata9,
-} from "./trust-metadata9.js";
 
 /**
  * Field-level trust metadata returned only when GET /api/v1/trader/{address} includes expand=trust.
@@ -50,22 +50,22 @@ export type TraderTrust = {
    * Since 2026-10-27 always not_computed: pnl.total is retired and never sent (#29830). The key
    * stays so the object keeps its shape.
    */
-  totalPnl: TrustMetadata9;
+  totalPnl: TrustMetadataTraderTrustVariantNmifkl;
   /**
    * Since 2026-10-27 always not_computed: pnl.realized and pnl.exact are retired and never sent
    * (#29830). The key stays so the object keeps its shape.
    */
-  realizedPnl: TrustMetadata1;
+  realizedPnl: TrustMetadataTraderTrust;
   /**
    * Since 2026-10-27 always not_computed: pnl.net_total is retired and never sent (#29830). The key
    * stays so the object keeps its shape.
    */
-  netTotalPnl: TrustMetadata2;
+  netTotalPnl: TrustMetadataVariantOybern;
   /**
    * Deprecated since 2026-10-27 and never sent: it was present only with pnl.correction, which is
    * retired (#29830).
    */
-  pnlCorrection?: TrustMetadata3;
+  pnlCorrection?: TrustMetadataTraderTrustVariantYkhbuc;
   /**
    * Shared source/freshness/reconciliation/completeness metadata for public API values that may be
    * cached, stale, partial, computed, or provider-unavailable. Unavailable provider values must be
@@ -79,22 +79,22 @@ export type TraderTrust = {
    * and dated by it, since 2026-10-29 (#30589, #30657; owned by traders (markets_traded) until
    * #30657).
    */
-  marketsTraded: TrustMetadata5;
+  marketsTraded: TrustMetadataTraderTrustVariantRetkza;
   /**
    * Computed, owned by trader_product_scope_records (win_rate) and dated by the record's
    * computed_at, since 2026-10-27 (#29830).
    */
-  winRate: TrustMetadata6;
+  winRate: TrustMetadataTraderTrustVariantHlytew;
   /**
    * Since 2026-10-27 always not_computed: stats.daily_win_rate is retired and never sent (#29830).
    * The key stays so the object keeps its shape.
    */
-  dailyWinRate: TrustMetadata7;
+  dailyWinRate: TrustMetadataTraderTrustVariantQvrawz;
   /**
    * Computed, owned by trader_trade_daily_rollups (in_scope_volume_total) and dated by
    * traders.last_synced, since 2026-10-27 (#29830).
    */
-  totalVolume: TrustMetadata8;
+  totalVolume: TrustMetadataTraderTrustVariantFgmfgx;
   /**
    * Shared source/freshness/reconciliation/completeness metadata for public API values that may be
    * cached, stale, partial, computed, or provider-unavailable. Unavailable provider values must be
@@ -184,15 +184,15 @@ export type TraderTrust = {
 };
 
 const traderTrustProperties: s.Shape<TraderTrust> = {
-  totalPnl: trustMetadata9InternalSchema,
-  realizedPnl: trustMetadata1InternalSchema,
-  netTotalPnl: trustMetadata2InternalSchema,
-  pnlCorrection: s.optional(s.lazy(() => trustMetadata3InternalSchema)),
+  totalPnl: trustMetadataTraderTrustVariantNmifklInternalSchema,
+  realizedPnl: trustMetadataTraderTrustInternalSchema,
+  netTotalPnl: trustMetadataVariantOybernInternalSchema,
+  pnlCorrection: s.optional(s.lazy(() => trustMetadataTraderTrustVariantYkhbucInternalSchema)),
   unrealizedPnl: trustMetadataInternalSchema,
-  marketsTraded: trustMetadata5InternalSchema,
-  winRate: trustMetadata6InternalSchema,
-  dailyWinRate: trustMetadata7InternalSchema,
-  totalVolume: trustMetadata8InternalSchema,
+  marketsTraded: trustMetadataTraderTrustVariantRetkzaInternalSchema,
+  winRate: trustMetadataTraderTrustVariantHlytewInternalSchema,
+  dailyWinRate: trustMetadataTraderTrustVariantQvrawzInternalSchema,
+  totalVolume: trustMetadataTraderTrustVariantFgmfgxInternalSchema,
   grade: trustMetadataInternalSchema,
   score: trustMetadataInternalSchema,
   forecastScore: trustMetadataInternalSchema,
@@ -238,15 +238,15 @@ export const traderTrustSchema: Schema<TraderTrust> = s.lazySchema(() =>
   s.object<TraderTrust>(
     {
       ...traderTrustProperties,
-      totalPnl: trustMetadata9Schema,
-      realizedPnl: trustMetadata1Schema,
-      netTotalPnl: trustMetadata2Schema,
-      pnlCorrection: s.optional(s.lazy(() => trustMetadata3Schema)),
+      totalPnl: trustMetadataTraderTrustVariantNmifklSchema,
+      realizedPnl: trustMetadataTraderTrustSchema,
+      netTotalPnl: trustMetadataVariantOybernSchema,
+      pnlCorrection: s.optional(s.lazy(() => trustMetadataTraderTrustVariantYkhbucSchema)),
       unrealizedPnl: trustMetadataSchema,
-      marketsTraded: trustMetadata5Schema,
-      winRate: trustMetadata6Schema,
-      dailyWinRate: trustMetadata7Schema,
-      totalVolume: trustMetadata8Schema,
+      marketsTraded: trustMetadataTraderTrustVariantRetkzaSchema,
+      winRate: trustMetadataTraderTrustVariantHlytewSchema,
+      dailyWinRate: trustMetadataTraderTrustVariantQvrawzSchema,
+      totalVolume: trustMetadataTraderTrustVariantFgmfgxSchema,
       grade: trustMetadataSchema,
       score: trustMetadataSchema,
       forecastScore: trustMetadataSchema,

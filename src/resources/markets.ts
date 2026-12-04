@@ -8,7 +8,10 @@ import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
-import { admission1Schema, type Admission1 } from "../models/admission1.js";
+import {
+  admissionGetEdgeHunterSchema,
+  type AdmissionGetEdgeHunter,
+} from "../models/admission-get-edge-hunter.js";
 import { apiErrorModelInternalSchema, type ApiErrorModel } from "../models/api-error-model.js";
 import {
   apiV1MarketCandlesResponseInternalSchema,
@@ -62,31 +65,37 @@ import {
   apiV1MarketsSmartMoneyFlowsResponseInternalSchema,
   type ApiV1MarketsSmartMoneyFlowsResponse,
 } from "../models/api-v1-markets-smart-money-flows-response.js";
-import { cohort1Schema, type Cohort1 } from "../models/cohort1.js";
+import { cohortGetEdgeHunterSchema, type CohortGetEdgeHunter } from "../models/cohort-get-edge-hunter.js";
 import { directionSchema, type Direction } from "../models/direction.js";
+import {
+  expandGetMarketSnapshotSchema,
+  type ExpandGetMarketSnapshot,
+} from "../models/expand-get-market-snapshot.js";
 import {
   expand0XinsiderComMarketsApiSchema,
   type Expand0XinsiderComMarketsApi,
 } from "../models/expand0-xinsider-com-markets-api.js";
+import { kindSportsSchema, type KindSports } from "../models/kind-sports.js";
+import { MinGradeC, minGradeCSchema } from "../models/min-grade-c.js";
+import { MinGradeVariantEjgovv, minGradeVariantEjgovvSchema } from "../models/min-grade-variant-ejgovv.js";
 import {
-  expand10XinsiderComMarketsApiSchema,
-  type Expand10XinsiderComMarketsApi,
-} from "../models/expand10-xinsider-com-markets-api.js";
-import { kind1Schema, type Kind1 } from "../models/kind1.js";
-import { MinGrade1, minGrade1Schema } from "../models/min-grade1.js";
-import { MinGrade3, minGrade3Schema } from "../models/min-grade3.js";
-import { Outcome2, outcome2Schema } from "../models/outcome2.js";
-import { Platform, platformSchema } from "../models/platform.js";
+  OutcomeGetMarketHolders,
+  outcomeGetMarketHoldersSchema,
+} from "../models/outcome-get-market-holders.js";
+import { PlatformAll, platformAllSchema } from "../models/platform-all.js";
 import {
   Platform0XinsiderComMarketsApi,
   platform0XinsiderComMarketsApiSchema,
 } from "../models/platform0-xinsider-com-markets-api.js";
-import { Resolution1, resolution1Schema } from "../models/resolution1.js";
+import {
+  ResolutionGetMarketCandles,
+  resolutionGetMarketCandlesSchema,
+} from "../models/resolution-get-market-candles.js";
 import {
   Sort0XinsiderComMarketsApi,
   sort0XinsiderComMarketsApiSchema,
 } from "../models/sort0-xinsider-com-markets-api.js";
-import { Status14, status14Schema } from "../models/status14.js";
+import { StatusActiveAll, statusActiveAllSchema } from "../models/status-active-all.js";
 import { Timeframe, timeframeSchema } from "../models/timeframe.js";
 import {
   apiV1EdgeHunterResponseInternalSchema,
@@ -244,7 +253,11 @@ export class Markets {
         pathParams: [],
         query: [
           { name: "category", value: request.category, schema: s.optional(s.string()) },
-          { name: "status", value: request.status, schema: s.defaulted(status14Schema, Status14.All) },
+          {
+            name: "status",
+            value: request.status,
+            schema: s.defaulted(statusActiveAllSchema, StatusActiveAll.All),
+          },
           {
             name: "platform",
             value: request.platform,
@@ -352,13 +365,25 @@ export class Markets {
         query: [
           { name: "view", value: request.view, schema: s.defaulted(viewSchema, View.Board) },
           { name: "category", value: request.category, schema: s.optional(s.string()) },
-          { name: "cohort", value: request.cohort, schema: s.optional(s.lazy(() => cohort1Schema)) },
-          { name: "admission", value: request.admission, schema: s.optional(s.lazy(() => admission1Schema)) },
-          { name: "min_grade", value: request.minGrade, schema: s.optional(s.lazy(() => minGrade3Schema)) },
+          {
+            name: "cohort",
+            value: request.cohort,
+            schema: s.optional(s.lazy(() => cohortGetEdgeHunterSchema)),
+          },
+          {
+            name: "admission",
+            value: request.admission,
+            schema: s.optional(s.lazy(() => admissionGetEdgeHunterSchema)),
+          },
+          {
+            name: "min_grade",
+            value: request.minGrade,
+            schema: s.optional(s.lazy(() => minGradeVariantEjgovvSchema)),
+          },
           { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 20) },
           { name: "cursor", value: request.cursor, schema: s.optional(s.string()) },
           { name: "horizon_hours", value: request.horizonHours, schema: s.optional(s.int()) },
-          { name: "kind", value: request.kind, schema: s.optional(s.lazy(() => kind1Schema)) },
+          { name: "kind", value: request.kind, schema: s.optional(s.lazy(() => kindSportsSchema)) },
           { name: "sports", value: request.sports, schema: s.optional(s.array(s.string())) },
           { name: "leagues", value: request.leagues, schema: s.optional(s.array(s.string())) },
           { name: "market_types", value: request.marketTypes, schema: s.optional(s.array(s.string())) },
@@ -420,7 +445,7 @@ export class Markets {
           {
             name: "resolution",
             value: request.resolution,
-            schema: s.defaulted(resolution1Schema, Resolution1._1D),
+            schema: s.defaulted(resolutionGetMarketCandlesSchema, ResolutionGetMarketCandles._1D),
           },
           { name: "from", value: request.from, schema: s.optional(s.int()) },
           { name: "to", value: request.to, schema: s.optional(s.int()) },
@@ -597,8 +622,16 @@ export class Markets {
         auth: anyAuth(this.#auth.bearerAuth, this.#auth.oauth2),
         pathParams: [{ name: "condition_id", value: request.conditionId, schema: s.string() }],
         query: [
-          { name: "outcome", value: request.outcome, schema: s.defaulted(outcome2Schema, Outcome2.All) },
-          { name: "min_grade", value: request.minGrade, schema: s.defaulted(minGrade3Schema, MinGrade3.B) },
+          {
+            name: "outcome",
+            value: request.outcome,
+            schema: s.defaulted(outcomeGetMarketHoldersSchema, OutcomeGetMarketHolders.All),
+          },
+          {
+            name: "min_grade",
+            value: request.minGrade,
+            schema: s.defaulted(minGradeVariantEjgovvSchema, MinGradeVariantEjgovv.B),
+          },
           { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 20) },
           { name: "cursor", value: request.cursor, schema: s.optional(s.string()) },
         ],
@@ -713,7 +746,7 @@ export class Markets {
           {
             name: "expand",
             value: request.expandQuery,
-            schema: s.optional(s.array(s.lazy(() => expand10XinsiderComMarketsApiSchema))),
+            schema: s.optional(s.array(s.lazy(() => expandGetMarketSnapshotSchema))),
           },
         ],
         headers: [
@@ -849,8 +882,12 @@ export class Markets {
           { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 20) },
           { name: "cursor", value: request.cursor, schema: s.optional(s.string()) },
           { name: "category", value: request.category, schema: s.optional(s.string()) },
-          { name: "platform", value: request.platform, schema: s.defaulted(platformSchema, Platform.All) },
-          { name: "min_grade", value: request.minGrade, schema: s.defaulted(minGrade1Schema, MinGrade1.B) },
+          {
+            name: "platform",
+            value: request.platform,
+            schema: s.defaulted(platformAllSchema, PlatformAll.All),
+          },
+          { name: "min_grade", value: request.minGrade, schema: s.defaulted(minGradeCSchema, MinGradeC.B) },
           { name: "direction", value: request.direction, schema: s.optional(s.lazy(() => directionSchema)) },
         ],
         headers: [
@@ -917,8 +954,12 @@ export class Markets {
           { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 20) },
           { name: "cursor", value: request.cursor, schema: s.optional(s.string()) },
           { name: "category", value: request.category, schema: s.optional(s.string()) },
-          { name: "platform", value: request.platform, schema: s.defaulted(platformSchema, Platform.All) },
-          { name: "min_grade", value: request.minGrade, schema: s.defaulted(minGrade1Schema, MinGrade1.B) },
+          {
+            name: "platform",
+            value: request.platform,
+            schema: s.defaulted(platformAllSchema, PlatformAll.All),
+          },
+          { name: "min_grade", value: request.minGrade, schema: s.defaulted(minGradeCSchema, MinGradeC.B) },
           { name: "direction", value: request.direction, schema: s.optional(s.lazy(() => directionSchema)) },
         ],
         headers: [
@@ -1044,7 +1085,11 @@ export class Markets {
           { name: "q", value: request.q, schema: s.string() },
           { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 20) },
           { name: "cursor", value: request.cursor, schema: s.optional(s.string()) },
-          { name: "status", value: request.status, schema: s.defaulted(status14Schema, Status14.All) },
+          {
+            name: "status",
+            value: request.status,
+            schema: s.defaulted(statusActiveAllSchema, StatusActiveAll.All),
+          },
           { name: "category", value: request.category, schema: s.optional(s.string()) },
         ],
         headers: [
@@ -1166,9 +1211,9 @@ export namespace Markets {
      * Filter by market status. A market is closed once Polymarket has closed trading or it has
      * resolved, and active otherwise; all returns both.
      *
-     * @default Status14.All
+     * @default StatusActiveAll.All
      */
-    status?: Status14;
+    status?: StatusActiveAll;
     /**
      * Filter by source platform. Explore is Polymarket-only; polymarket is the only supported value
      * and the parameter is accepted for backward-compatibility but does not change the result set.
@@ -1207,7 +1252,7 @@ export namespace Markets {
   export const exploreMarketsRequestSchema: Schema<ExploreMarketsRequest> = s.lazySchema(() =>
     s.object<ExploreMarketsRequest>({
       category: s.optional(s.string()),
-      status: s.defaulted(status14Schema, Status14.All),
+      status: s.defaulted(statusActiveAllSchema, StatusActiveAll.All),
       platform: s.defaulted(platform0XinsiderComMarketsApiSchema, Platform0XinsiderComMarketsApi.Polymarket),
       sort: s.defaulted(sort0XinsiderComMarketsApiSchema, Sort0XinsiderComMarketsApi.Trending),
       cursor: s.optional(s.string()),
@@ -1281,7 +1326,7 @@ export namespace Markets {
      * in [0.75,0.85), complete holder scans and future kickoff, not an independent population or
      * arrival history.
      */
-    cohort?: Cohort1;
+    cohort?: CohortGetEdgeHunter;
     /**
      * Opt-in admission rule for view=observations with cohort=wider_holder; rejected for every
      * other view and cohort. most_held_48h returns the most-held selection instead of the default
@@ -1296,12 +1341,12 @@ export namespace Markets {
      * up to 15 minutes old (holder_snapshot_at). Omit for the default selection. Cursors and ETags
      * bind it.
      */
-    admission?: Admission1;
+    admission?: AdmissionGetEdgeHunter;
     /**
      * Board and signals: S, A or B, default B. Requires a piled-side holder at the selected grade
      * floor or better, without removing other holders. Rejected for observations.
      */
-    minGrade?: MinGrade3;
+    minGrade?: MinGradeVariantEjgovv;
     /**
      * Board row cap defaults to 30 and clamps integer values to 1..30; total counts selected
      * admitted rows before the cap. Signals and observations page size defaults to 20 and clamps to
@@ -1328,7 +1373,7 @@ export namespace Markets {
      * Combines with other selections using AND. Selected reads echo normalized selection and
      * require frozen metadata readiness.
      */
-    kind?: Kind1;
+    kind?: KindSports;
     /**
      * Canonical sport buckets, including Esports and Table Tennis, matched case-insensitively.
      * Unknown names and league aliases such as NFL are rejected in sports; use category for legacy
@@ -1404,13 +1449,13 @@ export namespace Markets {
     s.object<GetEdgeHunterRequest>({
       view: s.defaulted(viewSchema, View.Board),
       category: s.optional(s.string()),
-      cohort: s.optional(s.lazy(() => cohort1Schema)),
-      admission: s.optional(s.lazy(() => admission1Schema)),
-      minGrade: s.optional(s.lazy(() => minGrade3Schema)),
+      cohort: s.optional(s.lazy(() => cohortGetEdgeHunterSchema)),
+      admission: s.optional(s.lazy(() => admissionGetEdgeHunterSchema)),
+      minGrade: s.optional(s.lazy(() => minGradeVariantEjgovvSchema)),
       limit: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 20),
       cursor: s.optional(s.string()),
       horizonHours: s.optional(s.int()),
-      kind: s.optional(s.lazy(() => kind1Schema)),
+      kind: s.optional(s.lazy(() => kindSportsSchema)),
       sports: s.optional(s.array(s.string().check(s.minLength(1))).check(s.minLength(1), s.maxLength(100))),
       leagues: s.optional(s.array(s.string().check(s.minLength(1))).check(s.minLength(1), s.maxLength(100))),
       marketTypes: s.optional(
@@ -1469,9 +1514,9 @@ export namespace Markets {
      * Bucketing granularity. 1d aggregates by UTC calendar day, 1w by ISO week (Monday 00:00 UTC
      * start). Defaults to 1d.
      *
-     * @default Resolution1._1D
+     * @default ResolutionGetMarketCandles._1D
      */
-    resolution?: Resolution1;
+    resolution?: ResolutionGetMarketCandles;
     /**
      * Exclusive lower bound as a URL-decoded unix timestamp in seconds; points at or before this
      * timestamp are omitted (the underlying daily snapshot read filters bucket_start > from). If to
@@ -1630,8 +1675,12 @@ export namespace Markets {
      * /api/v1/markets/search or the mkt_-prefixed market.id emitted by V1 responses.
      */
     conditionId: string;
-    /** Keep holders netting one side. `all` (default) lists both. @default Outcome2.All */
-    outcome?: Outcome2;
+    /**
+     * Keep holders netting one side. `all` (default) lists both.
+     *
+     * @default OutcomeGetMarketHolders.All
+     */
+    outcome?: OutcomeGetMarketHolders;
     /**
      * Narrow within the graded cohort: `S` keeps S, `A` keeps S and A, `B` (default) keeps S, A and
      * B. `C`, `D` and `F` are rejected with 400: the route lists the S/A/B cohort only. The cohort
@@ -1640,9 +1689,9 @@ export namespace Markets {
      * /api/v1/positions does return C and D, which is one of the three reasons the two routes'
      * counts differ for the same market.
      *
-     * @default MinGrade3.B
+     * @default MinGradeVariantEjgovv.B
      */
-    minGrade?: MinGrade3;
+    minGrade?: MinGradeVariantEjgovv;
     /** Maximum holders per page. Out-of-range values are clamped to 1..100. @default 20 */
     limit?: number;
     /**
@@ -1673,8 +1722,8 @@ export namespace Markets {
   export const getMarketHoldersRequestSchema: Schema<GetMarketHoldersRequest> = s.lazySchema(() =>
     s.object<GetMarketHoldersRequest>({
       conditionId: s.string(),
-      outcome: s.defaulted(outcome2Schema, Outcome2.All),
-      minGrade: s.defaulted(minGrade3Schema, MinGrade3.B),
+      outcome: s.defaulted(outcomeGetMarketHoldersSchema, OutcomeGetMarketHolders.All),
+      minGrade: s.defaulted(minGradeVariantEjgovvSchema, MinGradeVariantEjgovv.B),
       limit: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 20),
       cursor: s.optional(s.string()),
       xQueryValidation: s.optional(s.lazy(() => xQueryValidationSchema)),
@@ -1772,7 +1821,7 @@ export namespace Markets {
     /** Backward-compatible alias for expand. Repeatable: trust. */
     expand?: Expand0XinsiderComMarketsApi[];
     /** Include trust metadata for current_price and spread_bps. Repeatable: trust. */
-    expandQuery?: Expand10XinsiderComMarketsApi[];
+    expandQuery?: ExpandGetMarketSnapshot[];
     /**
      * Opt into strict query-name validation. The default is compatible: unknown names are ignored
      * and reported in X-Query-Ignored. With strict, an unknown name returns 400 bad_request with
@@ -1892,15 +1941,15 @@ export namespace Markets {
      * returns 400 bad_request with param category and names the accepted buckets.
      */
     category?: string;
-    /** Filter by source platform. all is a request-side no-op. @default Platform.All */
-    platform?: Platform;
+    /** Filter by source platform. all is a request-side no-op. @default PlatformAll.All */
+    platform?: PlatformAll;
     /**
      * Minimum latest trader grade included in the flow. Default B means S/A/B only; unranked
      * traders are excluded.
      *
-     * @default MinGrade1.B
+     * @default MinGradeC.B
      */
-    minGrade?: MinGrade1;
+    minGrade?: MinGradeC;
     /** Optional post-aggregate flow direction filter. */
     direction?: Direction;
     /**
@@ -1923,8 +1972,8 @@ export namespace Markets {
       limit: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 20),
       cursor: s.optional(s.string()),
       category: s.optional(s.string()),
-      platform: s.defaulted(platformSchema, Platform.All),
-      minGrade: s.defaulted(minGrade1Schema, MinGrade1.B),
+      platform: s.defaulted(platformAllSchema, PlatformAll.All),
+      minGrade: s.defaulted(minGradeCSchema, MinGradeC.B),
       direction: s.optional(s.lazy(() => directionSchema)),
       xQueryValidation: s.optional(s.lazy(() => xQueryValidationSchema)),
       ifNoneMatch: s.optional(s.string()),
@@ -1978,15 +2027,15 @@ export namespace Markets {
      * returns 400 bad_request with param category and names the accepted buckets.
      */
     category?: string;
-    /** Filter by source platform. all is a request-side no-op. @default Platform.All */
-    platform?: Platform;
+    /** Filter by source platform. all is a request-side no-op. @default PlatformAll.All */
+    platform?: PlatformAll;
     /**
      * Minimum latest trader grade included in the flow. Default B means S/A/B only; unranked
      * traders are excluded.
      *
-     * @default MinGrade1.B
+     * @default MinGradeC.B
      */
-    minGrade?: MinGrade1;
+    minGrade?: MinGradeC;
     /** Optional post-aggregate flow direction filter. */
     direction?: Direction;
     /**
@@ -2009,8 +2058,8 @@ export namespace Markets {
       limit: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 20),
       cursor: s.optional(s.string()),
       category: s.optional(s.string()),
-      platform: s.defaulted(platformSchema, Platform.All),
-      minGrade: s.defaulted(minGrade1Schema, MinGrade1.B),
+      platform: s.defaulted(platformAllSchema, PlatformAll.All),
+      minGrade: s.defaulted(minGradeCSchema, MinGradeC.B),
       direction: s.optional(s.lazy(() => directionSchema)),
       xQueryValidation: s.optional(s.lazy(() => xQueryValidationSchema)),
       ifNoneMatch: s.optional(s.string()),
@@ -2119,9 +2168,9 @@ export namespace Markets {
      * Filter by market status. A market is closed once Polymarket has closed trading or it has
      * resolved, and active otherwise; all returns both.
      *
-     * @default Status14.All
+     * @default StatusActiveAll.All
      */
-    status?: Status14;
+    status?: StatusActiveAll;
     /**
      * Filter by category. Sports and esports only (#27411): a category outside them returns 400
      * bad_request with param category and names the accepted buckets.
@@ -2141,7 +2190,7 @@ export namespace Markets {
       q: s.string().check(s.minLength(1), s.maxLength(512)),
       limit: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 20),
       cursor: s.optional(s.string()),
-      status: s.defaulted(status14Schema, Status14.All),
+      status: s.defaulted(statusActiveAllSchema, StatusActiveAll.All),
       category: s.optional(s.string()),
       xQueryValidation: s.optional(s.lazy(() => xQueryValidationSchema)),
     }),

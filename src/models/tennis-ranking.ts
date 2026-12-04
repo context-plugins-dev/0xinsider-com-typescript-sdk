@@ -1,6 +1,6 @@
 import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
-import { tour1Schema, type Tour1 } from "./tour1.js";
+import { tourTennisRankingSchema, type TourTennisRanking } from "./tour-tennis-ranking.js";
 
 /**
  * A provider-reported ATP/WTA singles rank with independent retrieval and expiry clocks. API-Tennis
@@ -11,7 +11,7 @@ export type TennisRanking = {
   /** Provider-reported singles rank. */
   rank: number;
   /** The player ranking tour. */
-  tour: Tour1;
+  tour: TourTennisRanking;
   /** The standings provider. @default "api_tennis" */
   source?: "api_tennis";
   /** Successful snapshot retrieval time in UTC, not ranking publication date. */
@@ -25,7 +25,7 @@ export type TennisRanking = {
 
 const tennisRankingProperties: s.Shape<TennisRanking> = {
   rank: s.int(),
-  tour: tour1Schema,
+  tour: tourTennisRankingSchema,
   source: s.defaulted(s.literal("api_tennis"), "api_tennis"),
   observedAt: s.dateTime(),
   expiresAt: s.dateTime(),

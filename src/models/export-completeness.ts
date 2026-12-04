@@ -1,9 +1,12 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { status10Schema, type Status10 } from "./status10.js";
+import {
+  statusExportCompletenessSchema,
+  type StatusExportCompleteness,
+} from "./status-export-completeness.js";
 
 export type ExportCompleteness = {
-  status: Status10;
+  status: StatusExportCompleteness;
   reason: string;
   syncCoverage: number;
   /** Properties the service sent or accepts beyond those declared. */
@@ -11,7 +14,7 @@ export type ExportCompleteness = {
 };
 
 const exportCompletenessProperties: s.Shape<ExportCompleteness> = {
-  status: status10Schema,
+  status: statusExportCompletenessSchema,
   reason: s.string(),
   syncCoverage: s.float64(),
   _keysMap: {

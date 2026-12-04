@@ -1,6 +1,6 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { status1Schema, type Status1 } from "./status1.js";
+import { statusDataQualityGroupSchema, type StatusDataQualityGroup } from "./status-data-quality-group.js";
 
 /** One group of response fields that share a writer and therefore share a clock. */
 export type DataQualityGroup = {
@@ -22,7 +22,7 @@ export type DataQualityGroup = {
    * treat one you do not recognize as unknown. fresh means the group is tracked and clocked, not
    * that it is inside any particular tolerance: compare as_of against your own.
    */
-  status: Status1;
+  status: StatusDataQualityGroup;
   /**
    * When this group's values were observed or computed. Omitted whenever the read cannot measure
    * it, and never filled with the serialization time, the cache time, or another group's clock.
@@ -38,7 +38,7 @@ export const dataQualityGroupSchema: Schema<DataQualityGroup> = s.object<DataQua
   {
     group: s.string(),
     owner: s.string(),
-    status: status1Schema,
+    status: statusDataQualityGroupSchema,
     asOf: s.optional(s.dateTime()),
     reason: s.optional(s.string()),
     _keysMap: {

@@ -8,11 +8,11 @@ Accessor: `client.largeTrades` · Source: `src/resources/large-trades.ts` · 10 
 
 ### getLargeTrade
 
-- **Signature**: `getLargeTrade(request: LargeTrades.GetLargeTradeRequest, options?: RequestOptions): ApiPromise<ApiV1LargeTradesResponse1, LargeTrades.GetLargeTradeError>`
+- **Signature**: `getLargeTrade(request: LargeTrades.GetLargeTradeRequest, options?: RequestOptions): ApiPromise<ApiV1LargeTradesResponseGetLargeTrade, LargeTrades.GetLargeTradeError>`
 - **Wire**: `GET /api/v1/large-trades/{id}`
 - **Auth**: any of `bearerAuth`, `oauth2` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ApiV1LargeTradesResponse1`
+- **Returns**: `ApiV1LargeTradesResponseGetLargeTrade`
 - **Error**: `XinsiderCom0Error` with `kind: "api"`, an instance of `LargeTrades.GetLargeTradeError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error304"` [304] no body · `"apiErrorModel"` [400] `ApiErrorModel` · `"apiErrorModel2"` [401] `ApiErrorModel` · `"apiErrorModel3"` [402] `ApiErrorModel` · `"apiErrorModel4"` [403] `ApiErrorModel` · `"apiErrorModel5"` [404] `ApiErrorModel` · `"apiErrorModel6"` [408] `ApiErrorModel` · `"apiErrorModel7"` [423] `ApiErrorModel` · `"apiErrorModel8"` [429] `ApiErrorModel` · `"apiErrorModel9"` [500] `ApiErrorModel` · `"apiErrorModel10"` [503] `ApiErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -27,17 +27,17 @@ Accessor: `client.largeTrades` · Source: `src/resources/large-trades.ts` · 10 
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `XQueryValidation` | `xQueryValidationSchema` | `src/models/xquery-validation.ts` |
-| `ApiV1LargeTradesResponse1` | `apiV1LargeTradesResponse1Schema` | `src/models/api-v1-large-trades-response1.ts` |
+| `ApiV1LargeTradesResponseGetLargeTrade` | `apiV1LargeTradesResponseGetLargeTradeSchema` | `src/models/api-v1-large-trades-response-get-large-trade.ts` |
 | `ApiErrorModel` | `apiErrorModelSchema` | `src/models/api-error-model.ts` |
 
 ### getWhaleTrade
 
-- **Signature**: `getWhaleTrade(request: LargeTrades.GetWhaleTradeRequest, options?: RequestOptions): ApiPromise<ApiV1WhaleTradesResponse1, LargeTrades.GetWhaleTradeError>`
+- **Signature**: `getWhaleTrade(request: LargeTrades.GetWhaleTradeRequest, options?: RequestOptions): ApiPromise<ApiV1WhaleTradesResponseGetWhaleTrade, LargeTrades.GetWhaleTradeError>`
 - **Deprecated**: the method carries `@deprecated`, so an IDE strikes the call site through; it still works
 - **Wire**: `GET /api/v1/whale-trades/{id}`
 - **Auth**: any of `bearerAuth`, `oauth2` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ApiV1WhaleTradesResponse1`
+- **Returns**: `ApiV1WhaleTradesResponseGetWhaleTrade`
 - **Error**: `XinsiderCom0Error` with `kind: "api"`, an instance of `LargeTrades.GetWhaleTradeError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error304"` [304] no body · `"apiErrorModel"` [400] `ApiErrorModel` · `"apiErrorModel2"` [401] `ApiErrorModel` · `"apiErrorModel3"` [402] `ApiErrorModel` · `"apiErrorModel4"` [403] `ApiErrorModel` · `"apiErrorModel5"` [404] `ApiErrorModel` · `"apiErrorModel6"` [408] `ApiErrorModel` · `"apiErrorModel7"` [423] `ApiErrorModel` · `"apiErrorModel8"` [429] `ApiErrorModel` · `"apiErrorModel9"` [500] `ApiErrorModel` · `"apiErrorModel10"` [503] `ApiErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -50,7 +50,7 @@ Accessor: `client.largeTrades` · Source: `src/resources/large-trades.ts` · 10 
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `ApiV1WhaleTradesResponse1` | `apiV1WhaleTradesResponse1Schema` | `src/models/api-v1-whale-trades-response1.ts` |
+| `ApiV1WhaleTradesResponseGetWhaleTrade` | `apiV1WhaleTradesResponseGetWhaleTradeSchema` | `src/models/api-v1-whale-trades-response-get-whale-trade.ts` |
 | `ApiErrorModel` | `apiErrorModelSchema` | `src/models/api-error-model.ts` |
 
 ### listLargeTradeCounterpartyExecutions

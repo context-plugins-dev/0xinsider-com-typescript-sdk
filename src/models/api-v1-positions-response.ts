@@ -1,6 +1,9 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { dataQuality1Schema, type DataQuality1 } from "./data-quality1.js";
+import {
+  dataQualityApiV1PositionsResponseSchema,
+  type DataQualityApiV1PositionsResponse,
+} from "./data-quality-api-v1-positions-response.js";
 import { positionInternalSchema, positionSchema, type Position } from "./position.js";
 import { responseMetaInternalSchema, responseMetaSchema, type ResponseMeta } from "./response-meta.js";
 import { snapshotSchema, type Snapshot } from "./snapshot.js";
@@ -13,7 +16,7 @@ export type ApiV1PositionsResponse = {
    * Writer-backed age and coverage for this page; it is part of the representation and the ETag,
    * while transport cache facts remain in meta.
    */
-  dataQuality: DataQuality1;
+  dataQuality: DataQualityApiV1PositionsResponse;
   hasMore: boolean;
   nextCursor?: string;
   /**
@@ -33,7 +36,7 @@ export type ApiV1PositionsResponse = {
 const apiV1PositionsResponseProperties: s.Shape<ApiV1PositionsResponse> = {
   object: s.defaulted(s.literal("list"), "list"),
   data: s.array(s.lazy(() => positionInternalSchema)),
-  dataQuality: dataQuality1Schema,
+  dataQuality: dataQualityApiV1PositionsResponseSchema,
   hasMore: s.boolean(),
   nextCursor: s.optional(s.string()),
   total: s.optional(s.int()),

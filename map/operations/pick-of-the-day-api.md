@@ -77,11 +77,11 @@ Accessor: `client.pickOfTheDayApi` · Source: `src/resources/pick-of-the-day-api
 
 ### getPickOfTheDayLedgerEntry
 
-- **Signature**: `getPickOfTheDayLedgerEntry(request: PickOfTheDayApi.GetPickOfTheDayLedgerEntryRequest, options?: RequestOptions): ApiPromise<ApiV1PickOfTheDayLedgerResponse1, PickOfTheDayApi.GetPickOfTheDayLedgerEntryError>`
+- **Signature**: `getPickOfTheDayLedgerEntry(request: PickOfTheDayApi.GetPickOfTheDayLedgerEntryRequest, options?: RequestOptions): ApiPromise<ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry, PickOfTheDayApi.GetPickOfTheDayLedgerEntryError>`
 - **Wire**: `GET /api/v1/pick-of-the-day/ledger/{pick_id}`
 - **Auth**: none — public; no credential is sent
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ApiV1PickOfTheDayLedgerResponse1`
+- **Returns**: `ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry`
 - **Error**: `XinsiderCom0Error` with `kind: "api"`, an instance of `PickOfTheDayApi.GetPickOfTheDayLedgerEntryError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error304"` [304] no body · `"apiErrorModel"` [408] `ApiErrorModel` · `"apiErrorModel2"` [429] `ApiErrorModel` · `"apiErrorModel3"` [500] `ApiErrorModel` · `"apiErrorModel4"` [503] `ApiErrorModel` · `"apiErrorModel5"` [400] `ApiErrorModel` · `"apiErrorModel6"` [404] `ApiErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -96,6 +96,6 @@ Accessor: `client.pickOfTheDayApi` · Source: `src/resources/pick-of-the-day-api
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `XQueryValidation` | `xQueryValidationSchema` | `src/models/xquery-validation.ts` |
-| `ApiV1PickOfTheDayLedgerResponse1` | `apiV1PickOfTheDayLedgerResponse1Schema` | `src/models/api-v1-pick-of-the-day-ledger-response1.ts` |
+| `ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry` | `apiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntrySchema` | `src/models/api-v1-pick-of-the-day-ledger-response-get-pick-of-the-day-ledger-entry.ts` |
 | `ApiErrorModel` | `apiErrorModelSchema` | `src/models/api-error-model.ts` |
 

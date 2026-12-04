@@ -1,13 +1,19 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { commitmentVersionSchema, type CommitmentVersion } from "./commitment-version.js";
-import { outcome3Schema, type Outcome3 } from "./outcome3.js";
+import {
+  outcomePickOfTheDayLedgerOpenedEntrySchema,
+  type OutcomePickOfTheDayLedgerOpenedEntry,
+} from "./outcome-pick-of-the-day-ledger-opened-entry.js";
 import {
   pickOfTheDayCommitmentPayloadInternalSchema,
   pickOfTheDayCommitmentPayloadSchema,
   type PickOfTheDayCommitmentPayload,
 } from "./unions/pick-of-the-day-commitment-payload.js";
-import { withdrawalReason1Schema, type WithdrawalReason1 } from "./withdrawal-reason1.js";
+import {
+  withdrawalReasonPickOfTheDayLedgerOpenedEntrySchema,
+  type WithdrawalReasonPickOfTheDayLedgerOpenedEntry,
+} from "./withdrawal-reason-pick-of-the-day-ledger-opened-entry.js";
 
 /**
  * A settled pick whose commitment is open: the nonce plus the exact payload the hash was taken
@@ -67,7 +73,7 @@ export type PickOfTheDayLedgerOpenedEntry = {
    */
   payload: PickOfTheDayCommitmentPayload;
   /** How the pick settled. Never pending: a pending pick is a sealed entry. */
-  outcome: Outcome3;
+  outcome: OutcomePickOfTheDayLedgerOpenedEntry;
   /**
    * Why the site withdrew this pick from its track record, or null when the pick counts.
    * provider_game_cancelled: Polymarket marked the game Cancelled while the pick was pending.
@@ -77,7 +83,7 @@ export type PickOfTheDayLedgerOpenedEntry = {
    * record leaves it out of every count and money figure. Not part of the hashed payload, so it
    * never moves commitment_hash.
    */
-  withdrawalReason: WithdrawalReason1 | null;
+  withdrawalReason: WithdrawalReasonPickOfTheDayLedgerOpenedEntry | null;
   /** Frozen matchup, for a reader. */
   matchup: string;
   /**
@@ -126,8 +132,8 @@ const pickOfTheDayLedgerOpenedEntryProperties: s.Shape<PickOfTheDayLedgerOpenedE
   resolvedAt: s.nullable(s.dateTime()),
   kickoff: s.dateTime(),
   payload: pickOfTheDayCommitmentPayloadInternalSchema,
-  outcome: outcome3Schema,
-  withdrawalReason: s.nullable(s.lazy(() => withdrawalReason1Schema)),
+  outcome: outcomePickOfTheDayLedgerOpenedEntrySchema,
+  withdrawalReason: s.nullable(s.lazy(() => withdrawalReasonPickOfTheDayLedgerOpenedEntrySchema)),
   matchup: s.string(),
   category: s.string(),
   permalink: s.string(),

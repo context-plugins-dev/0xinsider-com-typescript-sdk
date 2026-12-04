@@ -15,7 +15,7 @@ Accessor: `client.mcp` · Source: `src/resources/mcp.ts` · 2 operations · Requ
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ApiV1McpResponse`
 - **Error**: `XinsiderCom0Error` with `kind: "api"`, an instance of `Mcp.CreateMcpJsonRpcResponseError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"mcpJsonRpcError"` [400] `McpJsonRpcError` · `"apiErrorModel"` [401] `ApiErrorModel` · `"apiErrorModel2"` [402] `ApiErrorModel` · `"apiErrorModel3"` [403] `ApiErrorModel` · `"apiErrorModel4"` [429] `ApiErrorModel` · `"apiErrorModel5"` [500] `ApiErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"mcpJsonRpcError"` [400] `McpJsonRpcError` · `"apiError0XinsiderComMcpApi"` [401] `ApiError0XinsiderComMcpApi` · `"apiError0XinsiderComMcpApi2"` [402] `ApiError0XinsiderComMcpApi` · `"apiError0XinsiderComMcpApi3"` [403] `ApiError0XinsiderComMcpApi` · `"apiError0XinsiderComMcpApi4"` [429] `ApiError0XinsiderComMcpApi` · `"apiError0XinsiderComMcpApi5"` [500] `ApiError0XinsiderComMcpApi` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Mcp.CreateMcpJsonRpcResponseRequest` (4):
 
@@ -33,7 +33,7 @@ Accessor: `client.mcp` · Source: `src/resources/mcp.ts` · 2 operations · Requ
 | `ApiV1McpRequest` | `apiV1McpRequestSchema` | `src/models/api-v1-mcp-request.ts` |
 | `ApiV1McpResponse` | `apiV1McpResponseSchema` | `src/models/api-v1-mcp-response.ts` |
 | `McpJsonRpcError` | `mcpJsonRpcErrorSchema` | `src/models/mcp-json-rpc-error.ts` |
-| `ApiErrorModel` | `apiErrorModelSchema` | `src/models/api-error-model.ts` |
+| `ApiError0XinsiderComMcpApi` | `apiError0XinsiderComMcpApiSchema` | `src/models/api-error0-xinsider-com-mcp-api.ts` |
 
 ### openMcpEventStream
 
@@ -43,7 +43,7 @@ Accessor: `client.mcp` · Source: `src/resources/mcp.ts` · 2 operations · Requ
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `undefined` — the operation resolves to nothing
 - **Error**: `XinsiderCom0Error` with `kind: "api"`, an instance of `Mcp.OpenMcpEventStreamError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"mcpJsonRpcError"` [405] `McpJsonRpcError` · `"apiErrorModel"` [401] `ApiErrorModel` · `"apiErrorModel2"` [403] `ApiErrorModel` · `"apiErrorModel3"` [429] `ApiErrorModel` · `"apiErrorModel4"` [500] `ApiErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"mcpJsonRpcError"` [405] `McpJsonRpcError` · `"apiError0XinsiderComMcpApi"` [401] `ApiError0XinsiderComMcpApi` · `"apiError0XinsiderComMcpApi2"` [403] `ApiError0XinsiderComMcpApi` · `"apiError0XinsiderComMcpApi3"` [429] `ApiError0XinsiderComMcpApi` · `"apiError0XinsiderComMcpApi4"` [500] `ApiError0XinsiderComMcpApi` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Mcp.OpenMcpEventStreamRequest` (3):
 
@@ -58,5 +58,5 @@ Accessor: `client.mcp` · Source: `src/resources/mcp.ts` · 2 operations · Requ
 | `XQueryValidation` | `xQueryValidationSchema` | `src/models/xquery-validation.ts` |
 | `McpProtocolVersion` | `mcpProtocolVersionSchema` | `src/models/mcp-protocol-version.ts` |
 | `McpJsonRpcError` | `mcpJsonRpcErrorSchema` | `src/models/mcp-json-rpc-error.ts` |
-| `ApiErrorModel` | `apiErrorModelSchema` | `src/models/api-error-model.ts` |
+| `ApiError0XinsiderComMcpApi` | `apiError0XinsiderComMcpApiSchema` | `src/models/api-error0-xinsider-com-mcp-api.ts` |
 

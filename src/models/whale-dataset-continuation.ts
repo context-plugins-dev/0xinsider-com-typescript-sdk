@@ -15,8 +15,8 @@ export type WhaleDatasetContinuation = {
   /** Normalized USD threshold; pass it to the replay query. */
   minSize: string | null;
   deduplicationIdentity: string;
-  /** @default "False" */
-  timeWindowAppliesToDeltas?: "False";
+  /** @default false */
+  timeWindowAppliesToDeltas?: false;
   delivery: string;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
@@ -31,7 +31,7 @@ export const whaleDatasetContinuationSchema: Schema<WhaleDatasetContinuation> =
       conditionId: s.nullable(s.string()),
       minSize: s.nullable(s.string()),
       deduplicationIdentity: s.string(),
-      timeWindowAppliesToDeltas: s.defaulted(s.literal("False"), "False"),
+      timeWindowAppliesToDeltas: s.defaulted(s.literal(false), false),
       delivery: s.string(),
       _keysMap: {
         fromCommitXid: "from_commit_xid",

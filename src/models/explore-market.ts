@@ -2,7 +2,7 @@ import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { freshnessSchema, type Freshness } from "./freshness.js";
 import { scoreComponentsSchema, type ScoreComponents } from "./score-components.js";
-import { status3Schema, type Status3 } from "./status3.js";
+import { statusActiveSchema, type StatusActive } from "./status-active.js";
 
 export type ExploreMarket = {
   id: string;
@@ -27,7 +27,7 @@ export type ExploreMarket = {
    * same rule labels a market on markets/search, markets/explore and
    * market/{condition_id}/snapshot.
    */
-  status: Status3;
+  status: StatusActive;
   /**
    * Polymarket's traded-volume figure for the market, as last stored: cumulative taker volume in
    * shares, each counted at its $1 settlement value, not the cash that changed hands (100 shares
@@ -158,7 +158,7 @@ const exploreMarketProperties: s.Shape<ExploreMarket> = {
   icon: s.nullable(s.string()),
   category: s.nullable(s.string()),
   platform: s.defaulted(s.literal("polymarket"), "polymarket"),
-  status: status3Schema,
+  status: statusActiveSchema,
   volume: s.nullable(s.float64()),
   liquidity: s.nullable(s.float64()),
   largeTradeCount: s.nullable(s.int()),

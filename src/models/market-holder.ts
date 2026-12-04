@@ -15,7 +15,7 @@ import {
   holderCategoryEvidenceSchema,
   type HolderCategoryEvidence,
 } from "./holder-category-evidence.js";
-import { side3Schema, type Side3 } from "./side3.js";
+import { sideMarketHolderSchema, type SideMarketHolder } from "./side-market-holder.js";
 
 export type MarketHolder = {
   /**
@@ -36,7 +36,7 @@ export type MarketHolder = {
    * The outcome this wallet nets to. A wallet holding both outcomes is listed once, on its net
    * side; see `other_outcome_shares`.
    */
-  side: Side3;
+  side: SideMarketHolder;
   /**
    * Polymarket CLOB token id (ERC1155 asset id, decimal string) for `side`; null when the market
    * has no stored token id.
@@ -133,7 +133,7 @@ const marketHolderProperties: s.Shape<MarketHolder> = {
   traderId: s.string(),
   address: s.string(),
   name: s.nullable(s.string()),
-  side: side3Schema,
+  side: sideMarketHolderSchema,
   tokenId: s.nullable(s.string()),
   grade: s.nullable(s.lazy(() => grade0XinsiderComMarketsApiSchema)),
   shares: s.float64(),

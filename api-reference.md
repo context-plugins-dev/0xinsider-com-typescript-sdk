@@ -537,9 +537,9 @@ if (result.ok) {
 | <code>limit?</code> | <code>number</code> | Maximum durable public whale-trade events to return. Out-of-range values are clamped to 1..100.<br>**Default**: 50 |
 | <code>trader?</code> | <code>string</code> | Only this wallet's trades: a wallet address, trd_-prefixed trader id or username resolved against the traders table. Bound to the cursor: a cursor issued under other filters answers 400 with error.reason cursor_expired. An unknown trader matches nothing and the walk still advances. |
 | <code>conditionId?</code> | <code>string</code> | Only trades on this market: the raw provider condition_id or its mkt_-prefixed id. Bound to the cursor. |
-| <code>minGrade?</code> | <code>[MinGrade1](src/models/min-grade1.ts)</code> | Only trades by wallets at this grade or better (S best), read from the wallet's newest ranking at request time; a wallet with no grade never passes. Bound to the cursor. |
+| <code>minGrade?</code> | <code>[MinGradeGetEventReplaySince](src/models/min-grade-get-event-replay-since.ts)</code> | Only trades by wallets at this grade or better (S best), read from the wallet's newest ranking at request time; a wallet with no grade never passes. Bound to the cursor. |
 | <code>minSize?</code> | <code>[MinSize](src/models/unions/min-size.ts)</code> | Only trades of at least this USD amount. Decimal and scientific query spellings normalize exactly to cents, rounding half away from zero; maximum 1e15 USD. Pass the dataset continuation decimal string unchanged to preserve the bound. Bound to the cursor. |
-| <code>expand?</code> | <code>[Expand1](src/models/expand1.ts)[]</code> | Backward-compatible alias for expand. Repeatable: trade. |
+| <code>expand?</code> | <code>[ExpandGetEventReplaySince](src/models/expand-get-event-replay-since.ts)[]</code> | Backward-compatible alias for expand. Repeatable: trade. |
 | <code>expandQuery?</code> | <code>[Expand](src/models/expand.ts)[]</code> | Repeatable. trade adds the public trade read to every event (the object GET /api/v1/whale-trades/{id} returns for it), from one query per page, so a page of 100 events needs no per-event detail request. Not bound to the cursor: switch it on or off mid-walk. |
 | <code>xQueryValidation?</code> | <code>[XQueryValidation](src/models/xquery-validation.ts)</code> | Opt into strict query-name validation. The default is compatible: unknown names are ignored and reported in X-Query-Ignored. With strict, an unknown name returns 400 bad_request with error.reason unknown_query_parameter before the handler runs, including when its percent escape is incomplete. |
 
@@ -576,7 +576,7 @@ if (result.ok) {
 > Source: [Games](src/resources/games.ts)
 
 <details>
-<summary><code>getGame(request: Games.GetGameRequest, options?: RequestOptions): ApiPromise&lt;ApiV1GamesResponse1, Games.GetGameError&gt;</code></summary>
+<summary><code>getGame(request: Games.GetGameRequest, options?: RequestOptions): ApiPromise&lt;ApiV1GamesResponseGetGame, Games.GetGameError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -599,7 +599,7 @@ The same game object GET /api/v1/games returns, for one event_slug, including so
 ```ts
 try {
   const response = await client.games.getGame({ eventSlug: "some example string" });
-  // TODO: Handle 'response' of type ApiV1GamesResponse1
+  // TODO: Handle 'response' of type ApiV1GamesResponseGetGame
 } catch (err) {
   // TODO: Handle 'err' of type Games.GetGameError, discriminated with 'err.payload.kind'
 }
@@ -617,7 +617,7 @@ try {
 const result = await client.games.getGame({ eventSlug: "some example string" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1GamesResponse1
+  // TODO: Use 'result.value' of type ApiV1GamesResponseGetGame
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -647,12 +647,12 @@ if (result.ok) {
 
 **Direct**: `await client.games.getGame(request)`
 
-- **OnSuccess**: <code>[ApiV1GamesResponse1](src/models/api-v1-games-response1.ts)</code>
+- **OnSuccess**: <code>[ApiV1GamesResponseGetGame](src/models/api-v1-games-response-get-game.ts)</code>
 - **OnError**: throws <code>[Games.GetGameError](src/resources/games.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.games.getGame(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1GamesResponse1, Games.GetGameError&gt;</code>, with `result.value` of type <code>[ApiV1GamesResponse1](src/models/api-v1-games-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1GamesResponseGetGame, Games.GetGameError&gt;</code>, with `result.value` of type <code>[ApiV1GamesResponseGetGame](src/models/api-v1-games-response-get-game.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[XinsiderCom0Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -766,7 +766,7 @@ if (result.ok) {
 > Source: [InsiderRadar](src/resources/insider-radar.ts)
 
 <details>
-<summary><code>getInsiderRadarFlag(request: InsiderRadar.GetInsiderRadarFlagRequest, options?: RequestOptions): ApiPromise&lt;ApiV1InsiderRadarResponse1, InsiderRadar.GetInsiderRadarFlagError&gt;</code></summary>
+<summary><code>getInsiderRadarFlag(request: InsiderRadar.GetInsiderRadarFlagRequest, options?: RequestOptions): ApiPromise&lt;ApiV1InsiderRadarResponseGetInsiderRadarFlag, InsiderRadar.GetInsiderRadarFlagError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -789,7 +789,7 @@ Deprecated alias of GET /api/v1/suspicious-trades/{id} (2026-09-23), kept live u
 ```ts
 try {
   const response = await client.insiderRadar.getInsiderRadarFlag({ id: "some example string" });
-  // TODO: Handle 'response' of type ApiV1InsiderRadarResponse1
+  // TODO: Handle 'response' of type ApiV1InsiderRadarResponseGetInsiderRadarFlag
 } catch (err) {
   // TODO: Handle 'err' of type InsiderRadar.GetInsiderRadarFlagError, discriminated with 'err.payload.kind'
 }
@@ -807,7 +807,7 @@ try {
 const result = await client.insiderRadar.getInsiderRadarFlag({ id: "some example string" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1InsiderRadarResponse1
+  // TODO: Use 'result.value' of type ApiV1InsiderRadarResponseGetInsiderRadarFlag
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -837,12 +837,12 @@ if (result.ok) {
 
 **Direct**: `await client.insiderRadar.getInsiderRadarFlag(request)`
 
-- **OnSuccess**: <code>[ApiV1InsiderRadarResponse1](src/models/api-v1-insider-radar-response1.ts)</code>
+- **OnSuccess**: <code>[ApiV1InsiderRadarResponseGetInsiderRadarFlag](src/models/api-v1-insider-radar-response-get-insider-radar-flag.ts)</code>
 - **OnError**: throws <code>[InsiderRadar.GetInsiderRadarFlagError](src/resources/insider-radar.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.insiderRadar.getInsiderRadarFlag(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1InsiderRadarResponse1, InsiderRadar.GetInsiderRadarFlagError&gt;</code>, with `result.value` of type <code>[ApiV1InsiderRadarResponse1](src/models/api-v1-insider-radar-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1InsiderRadarResponseGetInsiderRadarFlag, InsiderRadar.GetInsiderRadarFlagError&gt;</code>, with `result.value` of type <code>[ApiV1InsiderRadarResponseGetInsiderRadarFlag](src/models/api-v1-insider-radar-response-get-insider-radar-flag.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[XinsiderCom0Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -1052,7 +1052,7 @@ if (result.ok) {
 > Source: [LargeTrades](src/resources/large-trades.ts)
 
 <details>
-<summary><code>getLargeTrade(request: LargeTrades.GetLargeTradeRequest, options?: RequestOptions): ApiPromise&lt;ApiV1LargeTradesResponse1, LargeTrades.GetLargeTradeError&gt;</code></summary>
+<summary><code>getLargeTrade(request: LargeTrades.GetLargeTradeRequest, options?: RequestOptions): ApiPromise&lt;ApiV1LargeTradesResponseGetLargeTrade, LargeTrades.GetLargeTradeError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1075,7 +1075,7 @@ Returns one large trade by raw whale_alerts.id or the wt_-prefixed id emitted by
 ```ts
 try {
   const response = await client.largeTrades.getLargeTrade({ id: "some example string" });
-  // TODO: Handle 'response' of type ApiV1LargeTradesResponse1
+  // TODO: Handle 'response' of type ApiV1LargeTradesResponseGetLargeTrade
 } catch (err) {
   // TODO: Handle 'err' of type LargeTrades.GetLargeTradeError, discriminated with 'err.payload.kind'
 }
@@ -1093,7 +1093,7 @@ try {
 const result = await client.largeTrades.getLargeTrade({ id: "some example string" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1LargeTradesResponse1
+  // TODO: Use 'result.value' of type ApiV1LargeTradesResponseGetLargeTrade
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -1123,12 +1123,12 @@ if (result.ok) {
 
 **Direct**: `await client.largeTrades.getLargeTrade(request)`
 
-- **OnSuccess**: <code>[ApiV1LargeTradesResponse1](src/models/api-v1-large-trades-response1.ts)</code>
+- **OnSuccess**: <code>[ApiV1LargeTradesResponseGetLargeTrade](src/models/api-v1-large-trades-response-get-large-trade.ts)</code>
 - **OnError**: throws <code>[LargeTrades.GetLargeTradeError](src/resources/large-trades.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.largeTrades.getLargeTrade(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1LargeTradesResponse1, LargeTrades.GetLargeTradeError&gt;</code>, with `result.value` of type <code>[ApiV1LargeTradesResponse1](src/models/api-v1-large-trades-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1LargeTradesResponseGetLargeTrade, LargeTrades.GetLargeTradeError&gt;</code>, with `result.value` of type <code>[ApiV1LargeTradesResponseGetLargeTrade](src/models/api-v1-large-trades-response-get-large-trade.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[XinsiderCom0Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -1142,7 +1142,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>getWhaleTrade(request: LargeTrades.GetWhaleTradeRequest, options?: RequestOptions): ApiPromise&lt;ApiV1WhaleTradesResponse1, LargeTrades.GetWhaleTradeError&gt;</code></summary>
+<summary><code>getWhaleTrade(request: LargeTrades.GetWhaleTradeRequest, options?: RequestOptions): ApiPromise&lt;ApiV1WhaleTradesResponseGetWhaleTrade, LargeTrades.GetWhaleTradeError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1165,7 +1165,7 @@ Returns one whale trade by raw whale_alerts.id or the wt_-prefixed id emitted by
 ```ts
 try {
   const response = await client.largeTrades.getWhaleTrade({ id: "some example string" });
-  // TODO: Handle 'response' of type ApiV1WhaleTradesResponse1
+  // TODO: Handle 'response' of type ApiV1WhaleTradesResponseGetWhaleTrade
 } catch (err) {
   // TODO: Handle 'err' of type LargeTrades.GetWhaleTradeError, discriminated with 'err.payload.kind'
 }
@@ -1183,7 +1183,7 @@ try {
 const result = await client.largeTrades.getWhaleTrade({ id: "some example string" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1WhaleTradesResponse1
+  // TODO: Use 'result.value' of type ApiV1WhaleTradesResponseGetWhaleTrade
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -1212,12 +1212,12 @@ if (result.ok) {
 
 **Direct**: `await client.largeTrades.getWhaleTrade(request)`
 
-- **OnSuccess**: <code>[ApiV1WhaleTradesResponse1](src/models/api-v1-whale-trades-response1.ts)</code>
+- **OnSuccess**: <code>[ApiV1WhaleTradesResponseGetWhaleTrade](src/models/api-v1-whale-trades-response-get-whale-trade.ts)</code>
 - **OnError**: throws <code>[LargeTrades.GetWhaleTradeError](src/resources/large-trades.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.largeTrades.getWhaleTrade(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1WhaleTradesResponse1, LargeTrades.GetWhaleTradeError&gt;</code>, with `result.value` of type <code>[ApiV1WhaleTradesResponse1](src/models/api-v1-whale-trades-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1WhaleTradesResponseGetWhaleTrade, LargeTrades.GetWhaleTradeError&gt;</code>, with `result.value` of type <code>[ApiV1WhaleTradesResponseGetWhaleTrade](src/models/api-v1-whale-trades-response-get-whale-trade.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[XinsiderCom0Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -2242,7 +2242,7 @@ Returns each market's flow and top positions for 1-25 raw provider condition_id 
 ```ts
 try {
   const response = await client.markets.batchGetMarketFlow({
-    body: { conditionIds: ["0x1234567890abcdef"], timeframe: Timeframe4._24H },
+    body: { conditionIds: ["0x1234567890abcdef"], timeframe: TimeframeVariantByfwzh._24H },
   });
   // TODO: Handle 'response' of type ApiV1MarketsFlowBatchResponse
 } catch (err) {
@@ -2260,7 +2260,9 @@ try {
 
 ```ts
 const result = await client.markets
-  .batchGetMarketFlow({ body: { conditionIds: ["0x1234567890abcdef"], timeframe: Timeframe4._24H } })
+  .batchGetMarketFlow({
+    body: { conditionIds: ["0x1234567890abcdef"], timeframe: TimeframeVariantByfwzh._24H },
+  })
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
@@ -2335,7 +2337,7 @@ Deprecated since #16312: use POST /api/v1/markets/flow/batch, which returns the 
 ```ts
 try {
   const response = await client.markets.batchGetMarketIntel({
-    body: { conditionIds: ["0x1234567890abcdef"], timeframe: Timeframe4._24H },
+    body: { conditionIds: ["0x1234567890abcdef"], timeframe: TimeframeVariantByfwzh._24H },
   });
   // TODO: Handle 'response' of type ApiV1MarketsIntelBatchResponse
 } catch (err) {
@@ -2353,7 +2355,9 @@ try {
 
 ```ts
 const result = await client.markets
-  .batchGetMarketIntel({ body: { conditionIds: ["0x1234567890abcdef"], timeframe: Timeframe4._24H } })
+  .batchGetMarketIntel({
+    body: { conditionIds: ["0x1234567890abcdef"], timeframe: TimeframeVariantByfwzh._24H },
+  })
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
@@ -2463,7 +2467,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>category?</code> | <code>string</code> | Filter by market category (case-insensitive). A canonical bucket name (e.g. Basketball) matches every provider member that folds into it (NBA, WNBA, NCAAB); a raw provider value also resolves to its bucket. Facet values are returned as the canonical bucket. Sports and esports only (#27411): a category outside them returns 400 bad_request with param category and names the accepted buckets. |
-| <code>status?</code> | <code>[Status14](src/models/status14.ts)</code> | Filter by market status. A market is closed once Polymarket has closed trading or it has resolved, and active otherwise; all returns both.<br>**Default**: "all" |
+| <code>status?</code> | <code>[StatusActiveAll](src/models/status-active-all.ts)</code> | Filter by market status. A market is closed once Polymarket has closed trading or it has resolved, and active otherwise; all returns both.<br>**Default**: "all" |
 | <code>platform?</code> | <code>[Platform0XinsiderComMarketsApi](src/models/platform0-xinsider-com-markets-api.ts)</code> | Filter by source platform. Explore is Polymarket-only; polymarket is the only supported value and the parameter is accepted for backward-compatibility but does not change the result set.<br>**Default**: "polymarket" |
 | <code>sort?</code> | <code>[Sort0XinsiderComMarketsApi](src/models/sort0-xinsider-com-markets-api.ts)</code> | Sort order for the discovery feed. `large_trades` ranks by large-trade activity; `whales` is its deprecated spelling and selects the same order until its sunset on 2027-02-01 (#29352); from then it answers 400 bad_request.<br>**Default**: "trending" |
 | <code>cursor?</code> | <code>string</code> | Opaque pagination cursor from the previous response. |
@@ -2560,13 +2564,13 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>view?</code> | <code>[View](src/models/view.ts)</code> | Response mode. board preserves the full quoted board; signals exposes ranked records and category evidence; observations exposes cohort measurements and accountable funnel evidence. Defaults to board.<br>**Default**: "board" |
 | <code>category?</code> | <code>string</code> | Legacy canonical bucket alias, now accepted in every view. Provider aliases canonicalize: NFL reaches Football and EPL reaches Soccer. Use leagues for a league-specific selection. An unmappable non-sport category returns an empty result and echoes category non_sport. Combines with other selection axes using AND. |
-| <code>cohort?</code> | <code>[Cohort1](src/models/cohort1.ts)</code> | Required for view=observations; wider_holder, in_play or emerging_pile. Rejected for board and signals. wider_holder covers pregame markets that view=signals does not list at its widest selection (horizon_hours=48, min_grade=B, no selector), so until kickoff a market is read in one view or the other. A market view=signals lists leaves wider_holder as primary_slate_candidate, and is a wider_holder candidate again in the first refresh after view=signals stops listing it; signals_as_of names the view=signals snapshot each refresh read. Each refresh evaluates at most 8 markets per sport and cohort, wider_holder by soonest kickoff (most graded holders first among equal kickoffs) and in_play by most graded holders, so a market among a sport's 8 soonest stays evaluated until its game starts. wider_holder also evaluates up to 8 more markets per sport that kick off within 24 hours, most graded holders first, so the most-held markets appear up to a day before kickoff. Each of these keeps its place in later refreshes until its game starts while its holder page still shows a card or could not be read, so a more-held market waits for a free place instead of displacing it. Each row's admitted_by names its place, most_held or soonest_kickoff. The rest count in coverage.capacity_limited_markets. Emerging pile is a wider-holder projection with sharp_pct in [0.75,0.85), complete holder scans and future kickoff, not an independent population or arrival history. |
-| <code>admission?</code> | <code>[Admission1](src/models/admission1.ts)</code> | Opt-in admission rule for view=observations with cohort=wider_holder; rejected for every other view and cohort. most_held_48h returns the most-held selection instead of the default one: per sport, up to 8 wider_holder markets kicking off within 48 hours, most graded holders first, then most volume, then soonest kickoff, at most 4 per event. It is recomputed every refresh and keeps no place, so a more-held market displaces a less-held one; markets view=signals lists stay excluded. Every row carries admitted_by most_held_48h, including a market the default selection also evaluates, and the response echoes admission. funnel, coverage, degraded and degradation_reasons describe this selection: a wider_holder candidate it did not take counts as capacity_limited. Its markets that no default place covers are read after every default market, at most once per 10 minutes, so a row can rest on a holder page up to 15 minutes old (holder_snapshot_at). Omit for the default selection. Cursors and ETags bind it. |
-| <code>minGrade?</code> | <code>[MinGrade3](src/models/min-grade3.ts)</code> | Board and signals: S, A or B, default B. Requires a piled-side holder at the selected grade floor or better, without removing other holders. Rejected for observations. |
+| <code>cohort?</code> | <code>[CohortGetEdgeHunter](src/models/cohort-get-edge-hunter.ts)</code> | Required for view=observations; wider_holder, in_play or emerging_pile. Rejected for board and signals. wider_holder covers pregame markets that view=signals does not list at its widest selection (horizon_hours=48, min_grade=B, no selector), so until kickoff a market is read in one view or the other. A market view=signals lists leaves wider_holder as primary_slate_candidate, and is a wider_holder candidate again in the first refresh after view=signals stops listing it; signals_as_of names the view=signals snapshot each refresh read. Each refresh evaluates at most 8 markets per sport and cohort, wider_holder by soonest kickoff (most graded holders first among equal kickoffs) and in_play by most graded holders, so a market among a sport's 8 soonest stays evaluated until its game starts. wider_holder also evaluates up to 8 more markets per sport that kick off within 24 hours, most graded holders first, so the most-held markets appear up to a day before kickoff. Each of these keeps its place in later refreshes until its game starts while its holder page still shows a card or could not be read, so a more-held market waits for a free place instead of displacing it. Each row's admitted_by names its place, most_held or soonest_kickoff. The rest count in coverage.capacity_limited_markets. Emerging pile is a wider-holder projection with sharp_pct in [0.75,0.85), complete holder scans and future kickoff, not an independent population or arrival history. |
+| <code>admission?</code> | <code>[AdmissionGetEdgeHunter](src/models/admission-get-edge-hunter.ts)</code> | Opt-in admission rule for view=observations with cohort=wider_holder; rejected for every other view and cohort. most_held_48h returns the most-held selection instead of the default one: per sport, up to 8 wider_holder markets kicking off within 48 hours, most graded holders first, then most volume, then soonest kickoff, at most 4 per event. It is recomputed every refresh and keeps no place, so a more-held market displaces a less-held one; markets view=signals lists stay excluded. Every row carries admitted_by most_held_48h, including a market the default selection also evaluates, and the response echoes admission. funnel, coverage, degraded and degradation_reasons describe this selection: a wider_holder candidate it did not take counts as capacity_limited. Its markets that no default place covers are read after every default market, at most once per 10 minutes, so a row can rest on a holder page up to 15 minutes old (holder_snapshot_at). Omit for the default selection. Cursors and ETags bind it. |
+| <code>minGrade?</code> | <code>[MinGradeVariantEjgovv](src/models/min-grade-variant-ejgovv.ts)</code> | Board and signals: S, A or B, default B. Requires a piled-side holder at the selected grade floor or better, without removing other holders. Rejected for observations. |
 | <code>limit?</code> | <code>number</code> | Board row cap defaults to 30 and clamps integer values to 1..30; total counts selected admitted rows before the cap. Signals and observations page size defaults to 20 and clamps to 1..100.<br>**Default**: 20 |
 | <code>cursor?</code> | <code>string</code> | Opaque canonical Edge Hunter cursor from next_cursor. Bound to view, every normalized selection axis, grade/horizon where applicable, source snapshot and ordering; observations also bind cohort, admission and emerging cutoff. Changed selections or replaced snapshots return cursor_expired. Rejected in board. |
 | <code>horizonHours?</code> | <code>number</code> | Kickoff window for board (default 48) or signals (default 12). Integer values clamp to 1..48. Rejected for observations, whose pre-game universe is fixed at 48 hours with a 12-hour in-play kickoff lookback. |
-| <code>kind?</code> | <code>[Kind1](src/models/kind1.ts)</code> | All views: sports excludes the Esports bucket; esports selects only Esports. Omit for both. Combines with other selections using AND. Selected reads echo normalized selection and require frozen metadata readiness. |
+| <code>kind?</code> | <code>[KindSports](src/models/kind-sports.ts)</code> | All views: sports excludes the Esports bucket; esports selects only Esports. Omit for both. Combines with other selections using AND. Selected reads echo normalized selection and require frozen metadata readiness. |
 | <code>sports?</code> | <code>string[]</code> | Canonical sport buckets, including Esports and Table Tennis, matched case-insensitively. Unknown names and league aliases such as NFL are rejected in sports; use category for legacy bucket aliases or leagues for exact league selection. Omission covers every sport admitted by the selected view. All views. Repeat this query key or put comma-separated values inside a value. Values normalize, sort and deduplicate; at most 100 supplied values before deduplication. Values within this axis match OR; different selected axes match AND. An empty selection is invalid. Filtering precedes the board cap or advanced pagination and is bound to advanced cursors and ETags. |
 | <code>leagues?</code> | <code>string[]</code> | Normalized machine/provider league identities, such as nfl, cfb, nba, epl, cs2, lol, dota2 or valorant. Known wire/tag aliases normalize; other provider keys match exact lowercase identity. This is separate from category: category=NFL selects Football, while leagues=nfl selects NFL only. Read market_context.league for authoritative values. All views. Repeat this query key or put comma-separated values inside a value. Values normalize, sort and deduplicate; at most 100 supplied values before deduplication. Values within this axis match OR; different selected axes match AND. An empty selection is invalid. Filtering precedes the board cap or advanced pagination and is bound to advanced cursors and ETags. |
 | <code>marketTypes?</code> | <code>string[]</code> | Exact provider sports_market_type values. This is an open provider taxonomy, distinct from exact market IDs. Read market_context.market_type; missing selected metadata excludes the row. All views. Repeat this query key or put comma-separated values inside a value. Values normalize, sort and deduplicate; at most 100 supplied values before deduplication. Values within this axis match OR; different selected axes match AND. An empty selection is invalid. Filtering precedes the board cap or advanced pagination and is bound to advanced cursors and ETags. |
@@ -2663,7 +2667,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>conditionId</code> | <code>string</code> | Market condition ID. Accepts the raw provider-backed condition_id returned by /api/v1/markets/search or /api/v1/markets/explore, or the mkt_-prefixed market.id emitted by V1 responses. |
-| <code>resolution?</code> | <code>[Resolution1](src/models/resolution1.ts)</code> | Bucketing granularity. 1d aggregates by UTC calendar day, 1w by ISO week (Monday 00:00 UTC start). Defaults to 1d.<br>**Default**: "1d" |
+| <code>resolution?</code> | <code>[ResolutionGetMarketCandles](src/models/resolution-get-market-candles.ts)</code> | Bucketing granularity. 1d aggregates by UTC calendar day, 1w by ISO week (Monday 00:00 UTC start). Defaults to 1d.<br>**Default**: "1d" |
 | <code>from?</code> | <code>number</code> | Exclusive lower bound as a URL-decoded unix timestamp in seconds; points at or before this timestamp are omitted (the underlying daily snapshot read filters bucket_start > from). If to is also present, from must be less than or equal to to. Note: for resolution=1w a surviving mid-week point can yield a weekly candle whose t (Monday 00:00 UTC) precedes from. |
 | <code>to?</code> | <code>number</code> | Inclusive upper bound as a URL-decoded unix timestamp in seconds; points after this timestamp are omitted. If from is also present, from must be less than or equal to to. |
 | <code>xQueryValidation?</code> | <code>[XQueryValidation](src/models/xquery-validation.ts)</code> | Opt into strict query-name validation. The default is compatible: unknown names are ignored and reported in X-Query-Ignored. With strict, an unknown name returns 400 bad_request with error.reason unknown_query_parameter before the handler runs, including when its percent escape is incomplete. |
@@ -2938,8 +2942,8 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>conditionId</code> | <code>string</code> | Market condition ID. Accepts the raw provider-backed condition_id returned by /api/v1/markets/search or the mkt_-prefixed market.id emitted by V1 responses. |
-| <code>outcome?</code> | <code>[Outcome2](src/models/outcome2.ts)</code> | Keep holders netting one side. `all` (default) lists both.<br>**Default**: "all" |
-| <code>minGrade?</code> | <code>[MinGrade3](src/models/min-grade3.ts)</code> | Narrow within the graded cohort: `S` keeps S, `A` keeps S and A, `B` (default) keeps S, A and B. `C`, `D` and `F` are rejected with 400: the route lists the S/A/B cohort only. The cohort is the wallet's current grade (`traders.latest_grade`), so no value here reaches a C, D, F or ungraded holder; those are counted only in `scan.wallet_count`. `min_grade=D` on GET /api/v1/positions does return C and D, which is one of the three reasons the two routes' counts differ for the same market.<br>**Default**: "B" |
+| <code>outcome?</code> | <code>[OutcomeGetMarketHolders](src/models/outcome-get-market-holders.ts)</code> | Keep holders netting one side. `all` (default) lists both.<br>**Default**: "all" |
+| <code>minGrade?</code> | <code>[MinGradeVariantEjgovv](src/models/min-grade-variant-ejgovv.ts)</code> | Narrow within the graded cohort: `S` keeps S, `A` keeps S and A, `B` (default) keeps S, A and B. `C`, `D` and `F` are rejected with 400: the route lists the S/A/B cohort only. The cohort is the wallet's current grade (`traders.latest_grade`), so no value here reaches a C, D, F or ungraded holder; those are counted only in `scan.wallet_count`. `min_grade=D` on GET /api/v1/positions does return C and D, which is one of the three reasons the two routes' counts differ for the same market.<br>**Default**: "B" |
 | <code>limit?</code> | <code>number</code> | Maximum holders per page. Out-of-range values are clamped to 1..100.<br>**Default**: 20 |
 | <code>cursor?</code> | <code>string</code> | Opaque pagination cursor from the previous response's next_cursor. New cursors carry an absolute next offset bound to normalized condition_id, outcome and effective min_grade, so limit can change without skipping or repeating rows on the same roster. Different market/filter bindings return 400 bad_request with param=cursor; omitted filters match all/B and mkt_-prefixed IDs match their raw condition_id. Page-only cursors from before 2026-10-02 are no longer accepted and return 400 bad_request with param=cursor; restart without a cursor. A cursor remains valid across roster refreshes, which can still repeat or skip holders as the live roster changes. |
 | <code>xQueryValidation?</code> | <code>[XQueryValidation](src/models/xquery-validation.ts)</code> | Opt into strict query-name validation. The default is compatible: unknown names are ignored and reported in X-Query-Ignored. With strict, an unknown name returns 400 bad_request with error.reason unknown_query_parameter before the handler runs, including when its percent escape is incomplete. |
@@ -3124,7 +3128,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>conditionId</code> | <code>string</code> | Market condition ID. Accepts the raw provider-backed condition_id returned by /api/v1/markets/search or /api/v1/markets/explore, or the mkt_-prefixed market.id emitted by V1 responses. |
 | <code>expand?</code> | <code>[Expand0XinsiderComMarketsApi](src/models/expand0-xinsider-com-markets-api.ts)[]</code> | Backward-compatible alias for expand. Repeatable: trust. |
-| <code>expandQuery?</code> | <code>[Expand10XinsiderComMarketsApi](src/models/expand10-xinsider-com-markets-api.ts)[]</code> | Include trust metadata for current_price and spread_bps. Repeatable: trust. |
+| <code>expandQuery?</code> | <code>[ExpandGetMarketSnapshot](src/models/expand-get-market-snapshot.ts)[]</code> | Include trust metadata for current_price and spread_bps. Repeatable: trust. |
 | <code>xQueryValidation?</code> | <code>[XQueryValidation](src/models/xquery-validation.ts)</code> | Opt into strict query-name validation. The default is compatible: unknown names are ignored and reported in X-Query-Ignored. With strict, an unknown name returns 400 bad_request with error.reason unknown_query_parameter before the handler runs, including when its percent escape is incomplete. |
 | <code>ifNoneMatch?</code> | <code>string</code> | Conditional GET validator from a previous ETag. Matching values return 304 Not Modified with an empty body. |
 
@@ -3368,8 +3372,8 @@ if (result.ok) {
 | <code>limit?</code> | <code>number</code> | Page size. Out-of-range values are clamped to 1..100.<br>**Default**: 20 |
 | <code>cursor?</code> | <code>string</code> | Opaque cursor from previous response's next_cursor. Encodes the first-page as_of timestamp, normalized effective filters, ranking and aggregate collection revisions, plus the last row's absolute net flow and condition_id. A changed filter or collection returns cursor_expired; request the first page again. |
 | <code>category?</code> | <code>string</code> | Filter by market category (case-insensitive). A canonical bucket name (e.g. Basketball) matches every provider member that folds into it (NBA, WNBA, NCAAB); a raw provider value also resolves to its bucket. Sports and esports only (#27306): a category outside them returns 400 bad_request with param category and names the accepted buckets. |
-| <code>platform?</code> | <code>[Platform](src/models/platform.ts)</code> | Filter by source platform. all is a request-side no-op.<br>**Default**: "all" |
-| <code>minGrade?</code> | <code>[MinGrade1](src/models/min-grade1.ts)</code> | Minimum latest trader grade included in the flow. Default B means S/A/B only; unranked traders are excluded.<br>**Default**: "B" |
+| <code>platform?</code> | <code>[PlatformAll](src/models/platform-all.ts)</code> | Filter by source platform. all is a request-side no-op.<br>**Default**: "all" |
+| <code>minGrade?</code> | <code>[MinGradeC](src/models/min-grade-c.ts)</code> | Minimum latest trader grade included in the flow. Default B means S/A/B only; unranked traders are excluded.<br>**Default**: "B" |
 | <code>direction?</code> | <code>[Direction](src/models/direction.ts)</code> | Optional post-aggregate flow direction filter. |
 | <code>xQueryValidation?</code> | <code>[XQueryValidation](src/models/xquery-validation.ts)</code> | Opt into strict query-name validation. The default is compatible: unknown names are ignored and reported in X-Query-Ignored. With strict, an unknown name returns 400 bad_request with error.reason unknown_query_parameter before the handler runs, including when its percent escape is incomplete. |
 | <code>ifNoneMatch?</code> | <code>string</code> | Conditional GET validator from a previous ETag. Matching values return 304 Not Modified with an empty body. |
@@ -3464,8 +3468,8 @@ if (result.ok) {
 | <code>limit?</code> | <code>number</code> | Page size. Out-of-range values are clamped to 1..100.<br>**Default**: 20 |
 | <code>cursor?</code> | <code>string</code> | Opaque cursor from previous response's next_cursor. Encodes the first-page as_of timestamp, normalized effective filters, ranking and aggregate collection revisions, plus the last row's absolute net flow and condition_id. A changed filter or collection returns cursor_expired; request the first page again. |
 | <code>category?</code> | <code>string</code> | Filter by market category (case-insensitive). A canonical bucket name (e.g. Basketball) matches every provider member that folds into it (NBA, WNBA, NCAAB); a raw provider value also resolves to its bucket. Sports and esports only (#27306): a category outside them returns 400 bad_request with param category and names the accepted buckets. |
-| <code>platform?</code> | <code>[Platform](src/models/platform.ts)</code> | Filter by source platform. all is a request-side no-op.<br>**Default**: "all" |
-| <code>minGrade?</code> | <code>[MinGrade1](src/models/min-grade1.ts)</code> | Minimum latest trader grade included in the flow. Default B means S/A/B only; unranked traders are excluded.<br>**Default**: "B" |
+| <code>platform?</code> | <code>[PlatformAll](src/models/platform-all.ts)</code> | Filter by source platform. all is a request-side no-op.<br>**Default**: "all" |
+| <code>minGrade?</code> | <code>[MinGradeC](src/models/min-grade-c.ts)</code> | Minimum latest trader grade included in the flow. Default B means S/A/B only; unranked traders are excluded.<br>**Default**: "B" |
 | <code>direction?</code> | <code>[Direction](src/models/direction.ts)</code> | Optional post-aggregate flow direction filter. |
 | <code>xQueryValidation?</code> | <code>[XQueryValidation](src/models/xquery-validation.ts)</code> | Opt into strict query-name validation. The default is compatible: unknown names are ignored and reported in X-Query-Ignored. With strict, an unknown name returns 400 bad_request with error.reason unknown_query_parameter before the handler runs, including when its percent escape is incomplete. |
 | <code>ifNoneMatch?</code> | <code>string</code> | Conditional GET validator from a previous ETag. Matching values return 304 Not Modified with an empty body. |
@@ -3709,7 +3713,7 @@ if (result.ok) {
 | <code>q</code> | <code>string</code> | Search query. Must be 1-512 characters before whitespace trimming and non-empty after trimming. |
 | <code>limit?</code> | <code>number</code> | Maximum number of matching markets to return. Out-of-range values are clamped to 1..100.<br>**Default**: 20 |
 | <code>cursor?</code> | <code>string</code> | Pagination cursor from previous response's next_cursor. |
-| <code>status?</code> | <code>[Status14](src/models/status14.ts)</code> | Filter by market status. A market is closed once Polymarket has closed trading or it has resolved, and active otherwise; all returns both.<br>**Default**: "all" |
+| <code>status?</code> | <code>[StatusActiveAll](src/models/status-active-all.ts)</code> | Filter by market status. A market is closed once Polymarket has closed trading or it has resolved, and active otherwise; all returns both.<br>**Default**: "all" |
 | <code>category?</code> | <code>string</code> | Filter by category. Sports and esports only (#27411): a category outside them returns 400 bad_request with param category and names the accepted buckets. |
 | <code>xQueryValidation?</code> | <code>[XQueryValidation](src/models/xquery-validation.ts)</code> | Opt into strict query-name validation. The default is compatible: unknown names are ignored and reported in X-Query-Ignored. With strict, an unknown name returns 400 bad_request with error.reason unknown_query_parameter before the handler runs, including when its percent escape is incomplete. |
 
@@ -4317,7 +4321,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>getPickOfTheDayLedgerEntry(request: PickOfTheDayApi.GetPickOfTheDayLedgerEntryRequest, options?: RequestOptions): ApiPromise&lt;ApiV1PickOfTheDayLedgerResponse1, PickOfTheDayApi.GetPickOfTheDayLedgerEntryError&gt;</code></summary>
+<summary><code>getPickOfTheDayLedgerEntry(request: PickOfTheDayApi.GetPickOfTheDayLedgerEntryRequest, options?: RequestOptions): ApiPromise&lt;ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry, PickOfTheDayApi.GetPickOfTheDayLedgerEntryError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -4340,7 +4344,7 @@ Public read of one published pick by its stable decimal-string pick_id. Same pro
 ```ts
 try {
   const response = await client.pickOfTheDayApi.getPickOfTheDayLedgerEntry({ pickId: "some example string" });
-  // TODO: Handle 'response' of type ApiV1PickOfTheDayLedgerResponse1
+  // TODO: Handle 'response' of type ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry
 } catch (err) {
   // TODO: Handle 'err' of type PickOfTheDayApi.GetPickOfTheDayLedgerEntryError, discriminated with 'err.payload.kind'
 }
@@ -4360,7 +4364,7 @@ const result = await client.pickOfTheDayApi
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1PickOfTheDayLedgerResponse1
+  // TODO: Use 'result.value' of type ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -4390,12 +4394,12 @@ if (result.ok) {
 
 **Direct**: `await client.pickOfTheDayApi.getPickOfTheDayLedgerEntry(request)`
 
-- **OnSuccess**: <code>[ApiV1PickOfTheDayLedgerResponse1](src/models/api-v1-pick-of-the-day-ledger-response1.ts)</code>
+- **OnSuccess**: <code>[ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry](src/models/api-v1-pick-of-the-day-ledger-response-get-pick-of-the-day-ledger-entry.ts)</code>
 - **OnError**: throws <code>[PickOfTheDayApi.GetPickOfTheDayLedgerEntryError](src/resources/pick-of-the-day-api.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.pickOfTheDayApi.getPickOfTheDayLedgerEntry(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1PickOfTheDayLedgerResponse1, PickOfTheDayApi.GetPickOfTheDayLedgerEntryError&gt;</code>, with `result.value` of type <code>[ApiV1PickOfTheDayLedgerResponse1](src/models/api-v1-pick-of-the-day-ledger-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry, PickOfTheDayApi.GetPickOfTheDayLedgerEntryError&gt;</code>, with `result.value` of type <code>[ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry](src/models/api-v1-pick-of-the-day-ledger-response-get-pick-of-the-day-ledger-entry.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[XinsiderCom0Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -4479,7 +4483,7 @@ if (result.ok) {
 | <code>wallet?</code> | <code>string[]</code> | Scope to one wallet or a book of wallets (repeatable, up to 25 per request; comma-separated values inside one occurrence also work). Each value is a wallet address, a known username, or a trd_-prefixed trader id, resolved like /api/v1/trader/{address}. The response keeps the board's order and cursor, so pages of a book interleave wallets by current_value_usd. An address this API has never tracked returns its mirror rows or an empty list; a username or trader id that resolves to nothing is a 404 naming wallet; more than 25 values is a 400. min_size defaults to 0 when wallet is present. |
 | <code>walletQuery?</code> | <code>string[]</code> | Backward-compatible bracket alias for wallet. Repeatable; same values and limits. |
 | <code>minGrade?</code> | <code>[MinGrade](src/models/min-grade.ts)</code> | Minimum trader grade allowlist. `A` matches S and A; `B` matches S, A, B; etc. |
-| <code>side?</code> | <code>[Side2](src/models/side2.ts)</code> | Filter by the binary outcome side. `yes` maps to outcome_index=0, `no` to outcome_index=1. |
+| <code>side?</code> | <code>[SideListPositions](src/models/side-list-positions.ts)</code> | Filter by the binary outcome side. `yes` maps to outcome_index=0, `no` to outcome_index=1. |
 | <code>xQueryValidation?</code> | <code>[XQueryValidation](src/models/xquery-validation.ts)</code> | Opt into strict query-name validation. The default is compatible: unknown names are ignored and reported in X-Query-Ignored. With strict, an unknown name returns 400 bad_request with error.reason unknown_query_parameter before the handler runs, including when its percent escape is incomplete. |
 | <code>ifNoneMatch?</code> | <code>string</code> | Conditional GET validator from a previous ETag. Matching values return 304 Not Modified with an empty body. |
 
@@ -4987,7 +4991,7 @@ if (result.ok) {
 > Source: [SuspiciousTrades](src/resources/suspicious-trades.ts)
 
 <details>
-<summary><code>getSuspiciousTrade(request: SuspiciousTrades.GetSuspiciousTradeRequest, options?: RequestOptions): ApiPromise&lt;ApiV1SuspiciousTradesResponse1, SuspiciousTrades.GetSuspiciousTradeError&gt;</code></summary>
+<summary><code>getSuspiciousTrade(request: SuspiciousTrades.GetSuspiciousTradeRequest, options?: RequestOptions): ApiPromise&lt;ApiV1SuspiciousTradesResponseGetSuspiciousTrade, SuspiciousTrades.GetSuspiciousTradeError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -5010,7 +5014,7 @@ Returns one suspicious trade by raw whale_alerts.id or the rf_-prefixed id emitt
 ```ts
 try {
   const response = await client.suspiciousTrades.getSuspiciousTrade({ id: "some example string" });
-  // TODO: Handle 'response' of type ApiV1SuspiciousTradesResponse1
+  // TODO: Handle 'response' of type ApiV1SuspiciousTradesResponseGetSuspiciousTrade
 } catch (err) {
   // TODO: Handle 'err' of type SuspiciousTrades.GetSuspiciousTradeError, discriminated with 'err.payload.kind'
 }
@@ -5028,7 +5032,7 @@ try {
 const result = await client.suspiciousTrades.getSuspiciousTrade({ id: "some example string" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1SuspiciousTradesResponse1
+  // TODO: Use 'result.value' of type ApiV1SuspiciousTradesResponseGetSuspiciousTrade
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -5058,12 +5062,12 @@ if (result.ok) {
 
 **Direct**: `await client.suspiciousTrades.getSuspiciousTrade(request)`
 
-- **OnSuccess**: <code>[ApiV1SuspiciousTradesResponse1](src/models/api-v1-suspicious-trades-response1.ts)</code>
+- **OnSuccess**: <code>[ApiV1SuspiciousTradesResponseGetSuspiciousTrade](src/models/api-v1-suspicious-trades-response-get-suspicious-trade.ts)</code>
 - **OnError**: throws <code>[SuspiciousTrades.GetSuspiciousTradeError](src/resources/suspicious-trades.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.suspiciousTrades.getSuspiciousTrade(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1SuspiciousTradesResponse1, SuspiciousTrades.GetSuspiciousTradeError&gt;</code>, with `result.value` of type <code>[ApiV1SuspiciousTradesResponse1](src/models/api-v1-suspicious-trades-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1SuspiciousTradesResponseGetSuspiciousTrade, SuspiciousTrades.GetSuspiciousTradeError&gt;</code>, with `result.value` of type <code>[ApiV1SuspiciousTradesResponseGetSuspiciousTrade](src/models/api-v1-suspicious-trades-response-get-suspicious-trade.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[XinsiderCom0Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -5644,7 +5648,7 @@ try {
   const response = await client.traders.batchGetTraders({
     body: {
       traders: ["swisstony", "0x0000000000000000000000000000000000000000"],
-      expand: [Expand10XinsiderComTradersApi.Strategy],
+      expand: [ExpandVariantKiupkc.Strategy],
     },
   });
   // TODO: Handle 'response' of type ApiV1TradersBatchResponse
@@ -5666,7 +5670,7 @@ const result = await client.traders
   .batchGetTraders({
     body: {
       traders: ["swisstony", "0x0000000000000000000000000000000000000000"],
-      expand: [Expand10XinsiderComTradersApi.Strategy],
+      expand: [ExpandVariantKiupkc.Strategy],
     },
   })
   .asApiResult();
@@ -6333,7 +6337,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>address</code> | <code>string</code> | Ethereum wallet address (0x...), known trader username, or trd_-prefixed trader ID emitted by this API. |
 | <code>expand?</code> | <code>[Expand0XinsiderComTradersApi](src/models/expand0-xinsider-com-traders-api.ts)[]</code> | Backward-compatible alias for expand. Repeatable: strategy, categories, trust. quant_metrics is accepted and returns nothing since 2026-10-27. |
-| <code>expandQuery?</code> | <code>[Expand10XinsiderComTradersApi](src/models/expand10-xinsider-com-traders-api.ts)[]</code> | Include heavy fields and trust metadata. Repeatable: strategy, categories, trust. quant_metrics is accepted and returns nothing since 2026-10-27. |
+| <code>expandQuery?</code> | <code>[ExpandVariantKiupkc](src/models/expand-variant-kiupkc.ts)[]</code> | Include heavy fields and trust metadata. Repeatable: strategy, categories, trust. quant_metrics is accepted and returns nothing since 2026-10-27. |
 | <code>maxAgeS?</code> | <code>number</code> | Opt into a whole-response freshness ceiling in seconds. The server returns 200 only when data_quality.status is fresh and data_quality.as_of is no older than this value; otherwise it returns 409 with error.reason=freshness_ceiling_unsatisfied. No refresh or alternate read is attempted. |
 | <code>xQueryValidation?</code> | <code>[XQueryValidation](src/models/xquery-validation.ts)</code> | Opt into strict query-name validation. The default is compatible: unknown names are ignored and reported in X-Query-Ignored. With strict, an unknown name returns 400 bad_request with error.reason unknown_query_parameter before the handler runs, including when its percent escape is incomplete. |
 | <code>ifNoneMatch?</code> | <code>string</code> | Conditional GET validator from a previous ETag. Matching values return 304 Not Modified with an empty body. |
@@ -7474,7 +7478,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>createWebhook(request: Webhooks.CreateWebhookRequestParams, options?: RequestOptions): ApiPromise&lt;ApiV1WebhooksResponse1, Webhooks.CreateWebhookError&gt;</code></summary>
+<summary><code>createWebhook(request: Webhooks.CreateWebhookRequestParams, options?: RequestOptions): ApiPromise&lt;ApiV1WebhooksResponseWithoutHasMore, Webhooks.CreateWebhookError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -7504,7 +7508,7 @@ try {
       eventTypes: [WebhookEventType.WhaleTradesInserted],
     },
   });
-  // TODO: Handle 'response' of type ApiV1WebhooksResponse1
+  // TODO: Handle 'response' of type ApiV1WebhooksResponseWithoutHasMore
 } catch (err) {
   // TODO: Handle 'err' of type Webhooks.CreateWebhookError, discriminated with 'err.payload.kind'
 }
@@ -7531,7 +7535,7 @@ const result = await client.webhooks
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1WebhooksResponse1
+  // TODO: Use 'result.value' of type ApiV1WebhooksResponseWithoutHasMore
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -7561,12 +7565,12 @@ if (result.ok) {
 
 **Direct**: `await client.webhooks.createWebhook(request)`
 
-- **OnSuccess**: <code>[ApiV1WebhooksResponse1](src/models/api-v1-webhooks-response1.ts)</code>
+- **OnSuccess**: <code>[ApiV1WebhooksResponseWithoutHasMore](src/models/api-v1-webhooks-response-without-has-more.ts)</code>
 - **OnError**: throws <code>[Webhooks.CreateWebhookError](src/resources/webhooks.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.webhooks.createWebhook(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1WebhooksResponse1, Webhooks.CreateWebhookError&gt;</code>, with `result.value` of type <code>[ApiV1WebhooksResponse1](src/models/api-v1-webhooks-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1WebhooksResponseWithoutHasMore, Webhooks.CreateWebhookError&gt;</code>, with `result.value` of type <code>[ApiV1WebhooksResponseWithoutHasMore](src/models/api-v1-webhooks-response-without-has-more.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[XinsiderCom0Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -7681,7 +7685,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>deleteWebhook(request: Webhooks.DeleteWebhookRequest, options?: RequestOptions): ApiPromise&lt;ApiV1WebhooksResponse1, Webhooks.DeleteWebhookError&gt;</code></summary>
+<summary><code>deleteWebhook(request: Webhooks.DeleteWebhookRequest, options?: RequestOptions): ApiPromise&lt;ApiV1WebhooksResponseWithoutHasMore, Webhooks.DeleteWebhookError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -7707,7 +7711,7 @@ try {
     id: 1,
     idempotencyKey: "wh_idem_01HX7Y9ZQ4K7Z0Q2E4N6A8C1BF",
   });
-  // TODO: Handle 'response' of type ApiV1WebhooksResponse1
+  // TODO: Handle 'response' of type ApiV1WebhooksResponseWithoutHasMore
 } catch (err) {
   // TODO: Handle 'err' of type Webhooks.DeleteWebhookError, discriminated with 'err.payload.kind'
 }
@@ -7727,7 +7731,7 @@ const result = await client.webhooks
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1WebhooksResponse1
+  // TODO: Use 'result.value' of type ApiV1WebhooksResponseWithoutHasMore
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -7757,12 +7761,12 @@ if (result.ok) {
 
 **Direct**: `await client.webhooks.deleteWebhook(request)`
 
-- **OnSuccess**: <code>[ApiV1WebhooksResponse1](src/models/api-v1-webhooks-response1.ts)</code>
+- **OnSuccess**: <code>[ApiV1WebhooksResponseWithoutHasMore](src/models/api-v1-webhooks-response-without-has-more.ts)</code>
 - **OnError**: throws <code>[Webhooks.DeleteWebhookError](src/resources/webhooks.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.webhooks.deleteWebhook(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1WebhooksResponse1, Webhooks.DeleteWebhookError&gt;</code>, with `result.value` of type <code>[ApiV1WebhooksResponse1](src/models/api-v1-webhooks-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1WebhooksResponseWithoutHasMore, Webhooks.DeleteWebhookError&gt;</code>, with `result.value` of type <code>[ApiV1WebhooksResponseWithoutHasMore](src/models/api-v1-webhooks-response-without-has-more.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[XinsiderCom0Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -7776,7 +7780,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>getWebhook(request: Webhooks.GetWebhookRequest, options?: RequestOptions): ApiPromise&lt;ApiV1WebhooksResponse1, Webhooks.GetWebhookError&gt;</code></summary>
+<summary><code>getWebhook(request: Webhooks.GetWebhookRequest, options?: RequestOptions): ApiPromise&lt;ApiV1WebhooksResponseWithoutHasMore, Webhooks.GetWebhookError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -7799,7 +7803,7 @@ Returns one webhook destination owned by the authenticated API key user.
 ```ts
 try {
   const response = await client.webhooks.getWebhook({ id: 1 });
-  // TODO: Handle 'response' of type ApiV1WebhooksResponse1
+  // TODO: Handle 'response' of type ApiV1WebhooksResponseWithoutHasMore
 } catch (err) {
   // TODO: Handle 'err' of type Webhooks.GetWebhookError, discriminated with 'err.payload.kind'
 }
@@ -7817,7 +7821,7 @@ try {
 const result = await client.webhooks.getWebhook({ id: 1 }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1WebhooksResponse1
+  // TODO: Use 'result.value' of type ApiV1WebhooksResponseWithoutHasMore
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -7846,12 +7850,12 @@ if (result.ok) {
 
 **Direct**: `await client.webhooks.getWebhook(request)`
 
-- **OnSuccess**: <code>[ApiV1WebhooksResponse1](src/models/api-v1-webhooks-response1.ts)</code>
+- **OnSuccess**: <code>[ApiV1WebhooksResponseWithoutHasMore](src/models/api-v1-webhooks-response-without-has-more.ts)</code>
 - **OnError**: throws <code>[Webhooks.GetWebhookError](src/resources/webhooks.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.webhooks.getWebhook(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1WebhooksResponse1, Webhooks.GetWebhookError&gt;</code>, with `result.value` of type <code>[ApiV1WebhooksResponse1](src/models/api-v1-webhooks-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1WebhooksResponseWithoutHasMore, Webhooks.GetWebhookError&gt;</code>, with `result.value` of type <code>[ApiV1WebhooksResponseWithoutHasMore](src/models/api-v1-webhooks-response-without-has-more.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[XinsiderCom0Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -8607,7 +8611,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>updateWebhook(request: Webhooks.UpdateWebhookRequestParams, options?: RequestOptions): ApiPromise&lt;ApiV1WebhooksResponse1, Webhooks.UpdateWebhookError&gt;</code></summary>
+<summary><code>updateWebhook(request: Webhooks.UpdateWebhookRequestParams, options?: RequestOptions): ApiPromise&lt;ApiV1WebhooksResponseWithoutHasMore, Webhooks.UpdateWebhookError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -8634,7 +8638,7 @@ try {
     idempotencyKey: "wh_idem_01HX7Y9ZQ4K7Z0Q2E4N6A8C1BF",
     body: { name: "Updated webhook", enabled: true },
   });
-  // TODO: Handle 'response' of type ApiV1WebhooksResponse1
+  // TODO: Handle 'response' of type ApiV1WebhooksResponseWithoutHasMore
 } catch (err) {
   // TODO: Handle 'err' of type Webhooks.UpdateWebhookError, discriminated with 'err.payload.kind'
 }
@@ -8658,7 +8662,7 @@ const result = await client.webhooks
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1WebhooksResponse1
+  // TODO: Use 'result.value' of type ApiV1WebhooksResponseWithoutHasMore
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -8689,12 +8693,12 @@ if (result.ok) {
 
 **Direct**: `await client.webhooks.updateWebhook(request)`
 
-- **OnSuccess**: <code>[ApiV1WebhooksResponse1](src/models/api-v1-webhooks-response1.ts)</code>
+- **OnSuccess**: <code>[ApiV1WebhooksResponseWithoutHasMore](src/models/api-v1-webhooks-response-without-has-more.ts)</code>
 - **OnError**: throws <code>[Webhooks.UpdateWebhookError](src/resources/webhooks.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.webhooks.updateWebhook(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1WebhooksResponse1, Webhooks.UpdateWebhookError&gt;</code>, with `result.value` of type <code>[ApiV1WebhooksResponse1](src/models/api-v1-webhooks-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1WebhooksResponseWithoutHasMore, Webhooks.UpdateWebhookError&gt;</code>, with `result.value` of type <code>[ApiV1WebhooksResponseWithoutHasMore](src/models/api-v1-webhooks-response-without-has-more.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[XinsiderCom0Error](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw

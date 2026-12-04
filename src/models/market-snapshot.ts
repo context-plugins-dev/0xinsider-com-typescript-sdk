@@ -1,37 +1,41 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { freshness1Schema, type Freshness1 } from "./freshness1.js";
+import { freshnessMarketSnapshotSchema, type FreshnessMarketSnapshot } from "./freshness-market-snapshot.js";
 import { liquiditySchema, type Liquidity } from "./liquidity.js";
+import { marketMarketSnapshotSchema, type MarketMarketSnapshot } from "./market-market-snapshot.js";
 import {
-  marketSnapshotTrust1InternalSchema,
-  marketSnapshotTrust1Schema,
-  type MarketSnapshotTrust1,
-} from "./market-snapshot-trust1.js";
-import { market1Schema, type Market1 } from "./market1.js";
-import { outcome1InternalSchema, outcome1Schema, type Outcome1 } from "./outcome1.js";
+  marketSnapshotTrustMarketSnapshotInternalSchema,
+  marketSnapshotTrustMarketSnapshotSchema,
+  type MarketSnapshotTrustMarketSnapshot,
+} from "./market-snapshot-trust-market-snapshot.js";
+import {
+  outcomeMarketSnapshotInternalSchema,
+  outcomeMarketSnapshotSchema,
+  type OutcomeMarketSnapshot,
+} from "./outcome-market-snapshot.js";
 import { sportsInternalSchema, sportsSchema, type Sports } from "./sports.js";
 
 export type MarketSnapshot = {
-  market: Market1;
-  outcomes: Outcome1[];
+  market: MarketMarketSnapshot;
+  outcomes: OutcomeMarketSnapshot[];
   liquidity: Liquidity;
   sports: Sports;
-  freshness: Freshness1;
+  freshness: FreshnessMarketSnapshot;
   /**
    * Price and spread trust metadata. Present only when expand=trust or expand[]=trust is requested.
    */
-  trust?: MarketSnapshotTrust1;
+  trust?: MarketSnapshotTrustMarketSnapshot;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 const marketSnapshotProperties: s.Shape<MarketSnapshot> = {
-  market: market1Schema,
-  outcomes: s.array(s.lazy(() => outcome1InternalSchema)),
+  market: marketMarketSnapshotSchema,
+  outcomes: s.array(s.lazy(() => outcomeMarketSnapshotInternalSchema)),
   liquidity: liquiditySchema,
   sports: sportsInternalSchema,
-  freshness: freshness1Schema,
-  trust: s.optional(s.lazy(() => marketSnapshotTrust1InternalSchema)),
+  freshness: freshnessMarketSnapshotSchema,
+  trust: s.optional(s.lazy(() => marketSnapshotTrustMarketSnapshotInternalSchema)),
 };
 
 export const marketSnapshotInternalSchema: Schema<MarketSnapshot> = s.object<MarketSnapshot>(
@@ -43,9 +47,9 @@ export const marketSnapshotSchema: Schema<MarketSnapshot> = s.lazySchema(() =>
   s.object<MarketSnapshot>(
     {
       ...marketSnapshotProperties,
-      outcomes: s.array(s.lazy(() => outcome1Schema)),
+      outcomes: s.array(s.lazy(() => outcomeMarketSnapshotSchema)),
       sports: sportsSchema,
-      trust: s.optional(s.lazy(() => marketSnapshotTrust1Schema)),
+      trust: s.optional(s.lazy(() => marketSnapshotTrustMarketSnapshotSchema)),
     },
     { additionalProperties: s.json() },
   ),

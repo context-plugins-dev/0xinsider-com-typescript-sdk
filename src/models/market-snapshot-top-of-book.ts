@@ -1,9 +1,12 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { status11Schema, type Status11 } from "./status11.js";
+import {
+  statusMarketSnapshotTopOfBookSchema,
+  type StatusMarketSnapshotTopOfBook,
+} from "./status-market-snapshot-top-of-book.js";
 
 export type MarketSnapshotTopOfBook = {
-  status: Status11;
+  status: StatusMarketSnapshotTopOfBook;
   source: string;
   bestBid?: number;
   bestAsk?: number;
@@ -18,7 +21,7 @@ export type MarketSnapshotTopOfBook = {
 export const marketSnapshotTopOfBookSchema: Schema<MarketSnapshotTopOfBook> =
   s.object<MarketSnapshotTopOfBook>(
     {
-      status: status11Schema,
+      status: statusMarketSnapshotTopOfBookSchema,
       source: s.string(),
       bestBid: s.optional(s.float64()),
       bestAsk: s.optional(s.float64()),

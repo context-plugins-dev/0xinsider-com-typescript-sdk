@@ -21,13 +21,13 @@ import {
   type ApiV1LargeTradesHistoryResponse,
 } from "../models/api-v1-large-trades-history-response.js";
 import {
+  apiV1LargeTradesResponseGetLargeTradeInternalSchema,
+  type ApiV1LargeTradesResponseGetLargeTrade,
+} from "../models/api-v1-large-trades-response-get-large-trade.js";
+import {
   apiV1LargeTradesResponseInternalSchema,
   type ApiV1LargeTradesResponse,
 } from "../models/api-v1-large-trades-response.js";
-import {
-  apiV1LargeTradesResponse1InternalSchema,
-  type ApiV1LargeTradesResponse1,
-} from "../models/api-v1-large-trades-response1.js";
 import {
   apiV1WhaleTradesCounterpartiesExecutionsMakersResponseInternalSchema,
   type ApiV1WhaleTradesCounterpartiesExecutionsMakersResponse,
@@ -41,13 +41,13 @@ import {
   type ApiV1WhaleTradesHistoryResponse,
 } from "../models/api-v1-whale-trades-history-response.js";
 import {
+  apiV1WhaleTradesResponseGetWhaleTradeInternalSchema,
+  type ApiV1WhaleTradesResponseGetWhaleTrade,
+} from "../models/api-v1-whale-trades-response-get-whale-trade.js";
+import {
   apiV1WhaleTradesResponseInternalSchema,
   type ApiV1WhaleTradesResponse,
 } from "../models/api-v1-whale-trades-response.js";
-import {
-  apiV1WhaleTradesResponse1InternalSchema,
-  type ApiV1WhaleTradesResponse1,
-} from "../models/api-v1-whale-trades-response1.js";
 import { minGradeSchema, type MinGrade } from "../models/min-grade.js";
 import { platformSchema, type Platform } from "../models/platform.js";
 import {
@@ -90,7 +90,7 @@ export class LargeTrades {
   getLargeTrade(
     request: LargeTrades.GetLargeTradeRequest,
     options?: RequestOptions,
-  ): ApiPromise<ApiV1LargeTradesResponse1, LargeTrades.GetLargeTradeError> {
+  ): ApiPromise<ApiV1LargeTradesResponseGetLargeTrade, LargeTrades.GetLargeTradeError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -109,7 +109,7 @@ export class LargeTrades {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV1LargeTradesResponse1InternalSchema },
+        success: { kind: "json", schema: apiV1LargeTradesResponseGetLargeTradeInternalSchema },
         errorFactory: LargeTrades.GetLargeTradeError,
       },
       options,
@@ -141,7 +141,7 @@ export class LargeTrades {
   getWhaleTrade(
     request: LargeTrades.GetWhaleTradeRequest,
     options?: RequestOptions,
-  ): ApiPromise<ApiV1WhaleTradesResponse1, LargeTrades.GetWhaleTradeError> {
+  ): ApiPromise<ApiV1WhaleTradesResponseGetWhaleTrade, LargeTrades.GetWhaleTradeError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -153,7 +153,7 @@ export class LargeTrades {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV1WhaleTradesResponse1InternalSchema },
+        success: { kind: "json", schema: apiV1WhaleTradesResponseGetWhaleTradeInternalSchema },
         errorFactory: LargeTrades.GetWhaleTradeError,
       },
       options,

@@ -1,6 +1,9 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { status8Schema, type Status8 } from "./status8.js";
+import {
+  statusMarketHoldersMarketSchema,
+  type StatusMarketHoldersMarket,
+} from "./status-market-holders-market.js";
 
 export type MarketHoldersMarket = {
   /** `mkt_`-prefixed market id. */
@@ -20,7 +23,7 @@ export type MarketHoldersMarket = {
    * A settled market's roster is whatever the provider still lists as open; it empties as holders
    * redeem.
    */
-  status: Status8;
+  status: StatusMarketHoldersMarket;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -38,7 +41,7 @@ export const marketHoldersMarketSchema: Schema<MarketHoldersMarket> = s.object<M
     tokenIdYes: s.nullable(s.string()),
     tokenIdNo: s.nullable(s.string()),
     endDate: s.optional(s.dateTime()),
-    status: status8Schema,
+    status: statusMarketHoldersMarketSchema,
     _keysMap: {
       conditionId: "condition_id",
       eventSlug: "event_slug",

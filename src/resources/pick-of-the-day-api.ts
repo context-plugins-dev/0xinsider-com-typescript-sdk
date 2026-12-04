@@ -13,13 +13,13 @@ import {
   type ApiV1PickOfTheDayArchiveResponse,
 } from "../models/api-v1-pick-of-the-day-archive-response.js";
 import {
+  apiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntryInternalSchema,
+  type ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry,
+} from "../models/api-v1-pick-of-the-day-ledger-response-get-pick-of-the-day-ledger-entry.js";
+import {
   apiV1PickOfTheDayLedgerResponseInternalSchema,
   type ApiV1PickOfTheDayLedgerResponse,
 } from "../models/api-v1-pick-of-the-day-ledger-response.js";
-import {
-  apiV1PickOfTheDayLedgerResponse1InternalSchema,
-  type ApiV1PickOfTheDayLedgerResponse1,
-} from "../models/api-v1-pick-of-the-day-ledger-response1.js";
 import {
   apiV1PickOfTheDayResponseInternalSchema,
   type ApiV1PickOfTheDayResponse,
@@ -272,7 +272,10 @@ export class PickOfTheDayApi {
   getPickOfTheDayLedgerEntry(
     request: PickOfTheDayApi.GetPickOfTheDayLedgerEntryRequest,
     options?: RequestOptions,
-  ): ApiPromise<ApiV1PickOfTheDayLedgerResponse1, PickOfTheDayApi.GetPickOfTheDayLedgerEntryError> {
+  ): ApiPromise<
+    ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry,
+    PickOfTheDayApi.GetPickOfTheDayLedgerEntryError
+  > {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -291,7 +294,10 @@ export class PickOfTheDayApi {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV1PickOfTheDayLedgerResponse1InternalSchema },
+        success: {
+          kind: "json",
+          schema: apiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntryInternalSchema,
+        },
         errorFactory: PickOfTheDayApi.GetPickOfTheDayLedgerEntryError,
       },
       options,

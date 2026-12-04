@@ -1,6 +1,6 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { category1Schema, type Category1 } from "./category1.js";
+import { categoryEdgeHunterRowSchema, type CategoryEdgeHunterRow } from "./category-edge-hunter-row.js";
 import { edgeHunterMarketContextSchema, type EdgeHunterMarketContext } from "./edge-hunter-market-context.js";
 import { edgeHunterOutcomeSchema, type EdgeHunterOutcome } from "./edge-hunter-outcome.js";
 import { edgeHunterParticipantSchema, type EdgeHunterParticipant } from "./edge-hunter-participant.js";
@@ -18,12 +18,12 @@ export type EdgeHunterRow = {
   rank: number;
   /** @default "full" */
   state?: "full";
-  /** @default "False" */
-  free?: "False";
+  /** @default false */
+  free?: false;
   conditionId: string;
   eventSlug: string | null;
   title: string | null;
-  category: Category1 | null;
+  category: CategoryEdgeHunterRow | null;
   rawCategory: string | null;
   gameStartTime: Date | null;
   /** Cumulative provider taker volume in shares, not cash in USD. Null when unavailable. */
@@ -44,11 +44,11 @@ export type EdgeHunterRow = {
 const edgeHunterRowProperties: s.Shape<EdgeHunterRow> = {
   rank: s.int(),
   state: s.defaulted(s.literal("full"), "full"),
-  free: s.defaulted(s.literal("False"), "False"),
+  free: s.defaulted(s.literal(false), false),
   conditionId: s.string(),
   eventSlug: s.nullable(s.string()),
   title: s.nullable(s.string()),
-  category: s.nullable(s.lazy(() => category1Schema)),
+  category: s.nullable(s.lazy(() => categoryEdgeHunterRowSchema)),
   rawCategory: s.nullable(s.string()),
   gameStartTime: s.nullable(s.dateTime()),
   volume: s.nullable(s.float64()),

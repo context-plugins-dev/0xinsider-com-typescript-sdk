@@ -1,6 +1,9 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { status5Schema, type Status5 } from "./status5.js";
+import {
+  statusTraderEsportsGameRecordSchema,
+  type StatusTraderEsportsGameRecord,
+} from "./status-trader-esports-game-record.js";
 
 export type TraderEsportsGameRecord = {
   /**
@@ -29,7 +32,7 @@ export type TraderEsportsGameRecord = {
    * not_enough_data when the counts are real but the sample is under the floor. A chip on a market
    * in this game shows this row's rate when it is measured and the Esports bucket's otherwise.
    */
-  status: Status5;
+  status: StatusTraderEsportsGameRecord;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -42,7 +45,7 @@ export const traderEsportsGameRecordSchema: Schema<TraderEsportsGameRecord> =
       wins: s.int(),
       decided: s.int(),
       winRate: s.nullable(s.float64()),
-      status: status5Schema,
+      status: statusTraderEsportsGameRecordSchema,
       _keysMap: {
         seriesSlug: "series_slug",
         winRate: "win_rate",

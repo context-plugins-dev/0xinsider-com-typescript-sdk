@@ -1,6 +1,6 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { status3Schema, type Status3 } from "./status3.js";
+import { statusActiveSchema, type StatusActive } from "./status-active.js";
 
 export type MarketSearchResult = {
   id: string;
@@ -19,7 +19,7 @@ export type MarketSearchResult = {
    * same rule labels a market on markets/search, markets/explore and
    * market/{condition_id}/snapshot.
    */
-  status: Status3;
+  status: StatusActive;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -32,7 +32,7 @@ export const marketSearchResultSchema: Schema<MarketSearchResult> = s.object<Mar
     slug: s.nullable(s.string()),
     category: s.nullable(s.string()),
     platform: s.defaulted(s.literal("polymarket"), "polymarket"),
-    status: status3Schema,
+    status: statusActiveSchema,
     _keysMap: {
       conditionId: "condition_id",
     },

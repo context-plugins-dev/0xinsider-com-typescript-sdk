@@ -30,11 +30,11 @@ Accessor: `client.webhooks` · Source: `src/resources/webhooks.ts` · 15 operati
 
 ### createWebhook
 
-- **Signature**: `createWebhook(request: Webhooks.CreateWebhookRequestParams, options?: RequestOptions): ApiPromise<ApiV1WebhooksResponse1, Webhooks.CreateWebhookError>`
+- **Signature**: `createWebhook(request: Webhooks.CreateWebhookRequestParams, options?: RequestOptions): ApiPromise<ApiV1WebhooksResponseWithoutHasMore, Webhooks.CreateWebhookError>`
 - **Wire**: `POST /api/v1/webhooks`
 - **Auth**: any of `bearerAuth`, `oauth2` — the first one configured is sent
 - **Request body**: `application/json` — the `body` field
-- **Returns**: `ApiV1WebhooksResponse1`
+- **Returns**: `ApiV1WebhooksResponseWithoutHasMore`
 - **Error**: `XinsiderCom0Error` with `kind: "api"`, an instance of `Webhooks.CreateWebhookError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"apiErrorModel"` [400] `ApiErrorModel` · `"apiErrorModel2"` [401] `ApiErrorModel` · `"apiErrorModel3"` [402] `ApiErrorModel` · `"apiErrorModel4"` [403] `ApiErrorModel` · `"apiErrorModel5"` [408] `ApiErrorModel` · `"apiErrorModel6"` [413] `ApiErrorModel` · `"apiErrorModel7"` [415] `ApiErrorModel` · `"apiErrorModel8"` [409] `ApiErrorModel` · `"apiErrorModel9"` [422] `ApiErrorModel` · `"apiErrorModel10"` [423] `ApiErrorModel` · `"apiErrorModel11"` [429] `ApiErrorModel` · `"apiErrorModel12"` [500] `ApiErrorModel` · `"apiErrorModel13"` [503] `ApiErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -50,7 +50,7 @@ Accessor: `client.webhooks` · Source: `src/resources/webhooks.ts` · 15 operati
 | --- | --- | --- |
 | `XQueryValidation` | `xQueryValidationSchema` | `src/models/xquery-validation.ts` |
 | `CreateWebhookRequest` | `createWebhookRequestSchema` | `src/models/create-webhook-request.ts` |
-| `ApiV1WebhooksResponse1` | `apiV1WebhooksResponse1Schema` | `src/models/api-v1-webhooks-response1.ts` |
+| `ApiV1WebhooksResponseWithoutHasMore` | `apiV1WebhooksResponseWithoutHasMoreSchema` | `src/models/api-v1-webhooks-response-without-has-more.ts` |
 | `ApiErrorModel` | `apiErrorModelSchema` | `src/models/api-error-model.ts` |
 
 ### createWebhookVerificationAttempt
@@ -81,11 +81,11 @@ Accessor: `client.webhooks` · Source: `src/resources/webhooks.ts` · 15 operati
 
 ### deleteWebhook
 
-- **Signature**: `deleteWebhook(request: Webhooks.DeleteWebhookRequest, options?: RequestOptions): ApiPromise<ApiV1WebhooksResponse1, Webhooks.DeleteWebhookError>`
+- **Signature**: `deleteWebhook(request: Webhooks.DeleteWebhookRequest, options?: RequestOptions): ApiPromise<ApiV1WebhooksResponseWithoutHasMore, Webhooks.DeleteWebhookError>`
 - **Wire**: `DELETE /api/v1/webhooks/{id}`
 - **Auth**: any of `bearerAuth`, `oauth2` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ApiV1WebhooksResponse1`
+- **Returns**: `ApiV1WebhooksResponseWithoutHasMore`
 - **Error**: `XinsiderCom0Error` with `kind: "api"`, an instance of `Webhooks.DeleteWebhookError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"apiErrorModel"` [401] `ApiErrorModel` · `"apiErrorModel2"` [402] `ApiErrorModel` · `"apiErrorModel3"` [403] `ApiErrorModel` · `"apiErrorModel4"` [404] `ApiErrorModel` · `"apiErrorModel5"` [408] `ApiErrorModel` · `"apiErrorModel6"` [409] `ApiErrorModel` · `"apiErrorModel7"` [422] `ApiErrorModel` · `"apiErrorModel8"` [423] `ApiErrorModel` · `"apiErrorModel9"` [429] `ApiErrorModel` · `"apiErrorModel10"` [500] `ApiErrorModel` · `"apiErrorModel11"` [503] `ApiErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -100,16 +100,16 @@ Accessor: `client.webhooks` · Source: `src/resources/webhooks.ts` · 15 operati
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `XQueryValidation` | `xQueryValidationSchema` | `src/models/xquery-validation.ts` |
-| `ApiV1WebhooksResponse1` | `apiV1WebhooksResponse1Schema` | `src/models/api-v1-webhooks-response1.ts` |
+| `ApiV1WebhooksResponseWithoutHasMore` | `apiV1WebhooksResponseWithoutHasMoreSchema` | `src/models/api-v1-webhooks-response-without-has-more.ts` |
 | `ApiErrorModel` | `apiErrorModelSchema` | `src/models/api-error-model.ts` |
 
 ### getWebhook
 
-- **Signature**: `getWebhook(request: Webhooks.GetWebhookRequest, options?: RequestOptions): ApiPromise<ApiV1WebhooksResponse1, Webhooks.GetWebhookError>`
+- **Signature**: `getWebhook(request: Webhooks.GetWebhookRequest, options?: RequestOptions): ApiPromise<ApiV1WebhooksResponseWithoutHasMore, Webhooks.GetWebhookError>`
 - **Wire**: `GET /api/v1/webhooks/{id}`
 - **Auth**: any of `bearerAuth`, `oauth2` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ApiV1WebhooksResponse1`
+- **Returns**: `ApiV1WebhooksResponseWithoutHasMore`
 - **Error**: `XinsiderCom0Error` with `kind: "api"`, an instance of `Webhooks.GetWebhookError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"apiErrorModel"` [401] `ApiErrorModel` · `"apiErrorModel2"` [402] `ApiErrorModel` · `"apiErrorModel3"` [403] `ApiErrorModel` · `"apiErrorModel4"` [404] `ApiErrorModel` · `"apiErrorModel5"` [408] `ApiErrorModel` · `"apiErrorModel6"` [423] `ApiErrorModel` · `"apiErrorModel7"` [429] `ApiErrorModel` · `"apiErrorModel8"` [500] `ApiErrorModel` · `"apiErrorModel9"` [503] `ApiErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -123,7 +123,7 @@ Accessor: `client.webhooks` · Source: `src/resources/webhooks.ts` · 15 operati
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `XQueryValidation` | `xQueryValidationSchema` | `src/models/xquery-validation.ts` |
-| `ApiV1WebhooksResponse1` | `apiV1WebhooksResponse1Schema` | `src/models/api-v1-webhooks-response1.ts` |
+| `ApiV1WebhooksResponseWithoutHasMore` | `apiV1WebhooksResponseWithoutHasMoreSchema` | `src/models/api-v1-webhooks-response-without-has-more.ts` |
 | `ApiErrorModel` | `apiErrorModelSchema` | `src/models/api-error-model.ts` |
 
 ### getWebhookVerificationAttempt
@@ -314,11 +314,11 @@ Accessor: `client.webhooks` · Source: `src/resources/webhooks.ts` · 15 operati
 
 ### updateWebhook
 
-- **Signature**: `updateWebhook(request: Webhooks.UpdateWebhookRequestParams, options?: RequestOptions): ApiPromise<ApiV1WebhooksResponse1, Webhooks.UpdateWebhookError>`
+- **Signature**: `updateWebhook(request: Webhooks.UpdateWebhookRequestParams, options?: RequestOptions): ApiPromise<ApiV1WebhooksResponseWithoutHasMore, Webhooks.UpdateWebhookError>`
 - **Wire**: `PATCH /api/v1/webhooks/{id}`
 - **Auth**: any of `bearerAuth`, `oauth2` — the first one configured is sent
 - **Request body**: `application/json` — the `body` field
-- **Returns**: `ApiV1WebhooksResponse1`
+- **Returns**: `ApiV1WebhooksResponseWithoutHasMore`
 - **Error**: `XinsiderCom0Error` with `kind: "api"`, an instance of `Webhooks.UpdateWebhookError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"apiErrorModel"` [400] `ApiErrorModel` · `"apiErrorModel2"` [401] `ApiErrorModel` · `"apiErrorModel3"` [402] `ApiErrorModel` · `"apiErrorModel4"` [403] `ApiErrorModel` · `"apiErrorModel5"` [404] `ApiErrorModel` · `"apiErrorModel6"` [408] `ApiErrorModel` · `"apiErrorModel7"` [413] `ApiErrorModel` · `"apiErrorModel8"` [415] `ApiErrorModel` · `"apiErrorModel9"` [409] `ApiErrorModel` · `"apiErrorModel10"` [422] `ApiErrorModel` · `"apiErrorModel11"` [423] `ApiErrorModel` · `"apiErrorModel12"` [429] `ApiErrorModel` · `"apiErrorModel13"` [500] `ApiErrorModel` · `"apiErrorModel14"` [503] `ApiErrorModel` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -335,7 +335,7 @@ Accessor: `client.webhooks` · Source: `src/resources/webhooks.ts` · 15 operati
 | --- | --- | --- |
 | `XQueryValidation` | `xQueryValidationSchema` | `src/models/xquery-validation.ts` |
 | `UpdateWebhookRequest` | `updateWebhookRequestSchema` | `src/models/update-webhook-request.ts` |
-| `ApiV1WebhooksResponse1` | `apiV1WebhooksResponse1Schema` | `src/models/api-v1-webhooks-response1.ts` |
+| `ApiV1WebhooksResponseWithoutHasMore` | `apiV1WebhooksResponseWithoutHasMoreSchema` | `src/models/api-v1-webhooks-response-without-has-more.ts` |
 | `ApiErrorModel` | `apiErrorModelSchema` | `src/models/api-error-model.ts` |
 
 ### verifyWebhook

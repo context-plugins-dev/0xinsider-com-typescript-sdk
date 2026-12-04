@@ -5,17 +5,14 @@ import {
   categorySkillV2Schema,
   type CategorySkillV2,
 } from "./category-skill-v2.js";
-import {
-  status20XinsiderComMarketsApiSchema,
-  type Status20XinsiderComMarketsApi,
-} from "./status20-xinsider-com-markets-api.js";
+import { statusLiveSchema, type StatusLive } from "./status-live.js";
 
 /**
  * Current category evidence, independent of the global grade. Pick of the Day stamps only the
  * served display roster; frozen entry snapshots remain unchanged.
  */
 export type HolderCategoryEvidence = {
-  status: Status20XinsiderComMarketsApi;
+  status: StatusLive;
   canonicalCategory?: string;
   /**
    * Forward-only category evidence from observed Polymarket taker fills. Status is category
@@ -29,7 +26,7 @@ export type HolderCategoryEvidence = {
 };
 
 const holderCategoryEvidenceProperties: s.Shape<HolderCategoryEvidence> = {
-  status: status20XinsiderComMarketsApiSchema,
+  status: statusLiveSchema,
   canonicalCategory: s.optional(s.string()),
   skill: s.optional(s.lazy(() => categorySkillV2InternalSchema)),
   _keysMap: {

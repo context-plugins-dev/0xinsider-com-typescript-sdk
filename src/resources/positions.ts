@@ -14,7 +14,7 @@ import {
 } from "../models/api-v1-positions-response.js";
 import { Consistency, consistencySchema } from "../models/consistency.js";
 import { minGradeSchema, type MinGrade } from "../models/min-grade.js";
-import { side2Schema, type Side2 } from "../models/side2.js";
+import { sideListPositionsSchema, type SideListPositions } from "../models/side-list-positions.js";
 import { xQueryValidationSchema, type XQueryValidation } from "../models/xquery-validation.js";
 import type { Servers } from "../servers.js";
 
@@ -93,7 +93,7 @@ export class Positions {
           { name: "wallet", value: request.wallet, schema: s.optional(s.array(s.string())) },
           { name: "wallet[]", value: request.walletQuery, schema: s.optional(s.array(s.string())) },
           { name: "min_grade", value: request.minGrade, schema: s.optional(s.lazy(() => minGradeSchema)) },
-          { name: "side", value: request.side, schema: s.optional(s.lazy(() => side2Schema)) },
+          { name: "side", value: request.side, schema: s.optional(s.lazy(() => sideListPositionsSchema)) },
         ],
         headers: [
           {
@@ -171,7 +171,7 @@ export namespace Positions {
     /**
      * Filter by the binary outcome side. `yes` maps to outcome_index=0, `no` to outcome_index=1.
      */
-    side?: Side2;
+    side?: SideListPositions;
     /**
      * Opt into strict query-name validation. The default is compatible: unknown names are ignored
      * and reported in X-Query-Ignored. With strict, an unknown name returns 400 bad_request with
@@ -197,7 +197,7 @@ export namespace Positions {
       wallet: s.optional(s.array(s.string()).check(s.maxLength(25))),
       walletQuery: s.optional(s.array(s.string()).check(s.maxLength(25))),
       minGrade: s.optional(s.lazy(() => minGradeSchema)),
-      side: s.optional(s.lazy(() => side2Schema)),
+      side: s.optional(s.lazy(() => sideListPositionsSchema)),
       xQueryValidation: s.optional(s.lazy(() => xQueryValidationSchema)),
       ifNoneMatch: s.optional(s.string()),
     }),

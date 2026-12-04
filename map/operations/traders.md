@@ -191,7 +191,7 @@ Accessor: `client.traders` · Source: `src/resources/traders.ts` · 18 operation
 | --- | --- | --- | --- | --- |
 | `address` | `path` | — | `string` | yes |
 | `expand` | `query` | `expand[]` | `Expand0XinsiderComTradersApi[]` | no |
-| `expandQuery` | `query` | `expand` | `Expand10XinsiderComTradersApi[]` | no |
+| `expandQuery` | `query` | `expand` | `ExpandVariantKiupkc[]` | no |
 | `maxAgeS` | `query` | `max_age_s` | `number` | no |
 | `xQueryValidation` | `header` | `X-Query-Validation` | `XQueryValidation` | no |
 | `ifNoneMatch` | `header` | `If-None-Match` | `string` | no |
@@ -199,7 +199,7 @@ Accessor: `client.traders` · Source: `src/resources/traders.ts` · 18 operation
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `Expand0XinsiderComTradersApi` | `expand0XinsiderComTradersApiSchema` | `src/models/expand0-xinsider-com-traders-api.ts` |
-| `Expand10XinsiderComTradersApi` | `expand10XinsiderComTradersApiSchema` | `src/models/expand10-xinsider-com-traders-api.ts` |
+| `ExpandVariantKiupkc` | `expandVariantKiupkcSchema` | `src/models/expand-variant-kiupkc.ts` |
 | `XQueryValidation` | `xQueryValidationSchema` | `src/models/xquery-validation.ts` |
 | `ApiV1TraderResponse` | `apiV1TraderResponseSchema` | `src/models/api-v1-trader-response.ts` |
 | `ApiErrorModel` | `apiErrorModelSchema` | `src/models/api-error-model.ts` |

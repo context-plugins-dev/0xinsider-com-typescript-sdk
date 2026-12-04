@@ -1,22 +1,19 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import {
-  expand10XinsiderComTradersApiSchema,
-  type Expand10XinsiderComTradersApi,
-} from "./expand10-xinsider-com-traders-api.js";
+import { expandVariantKiupkcSchema, type ExpandVariantKiupkc } from "./expand-variant-kiupkc.js";
 
 export type ApiV1TradersBatchRequest = {
   /** Trader identities to resolve in input order. */
   traders: string[];
   /** Shared expand flags applied to every trader item. */
-  expand?: Expand10XinsiderComTradersApi[];
+  expand?: ExpandVariantKiupkc[];
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 const apiV1TradersBatchRequestProperties: s.Shape<ApiV1TradersBatchRequest> = {
   traders: s.array(s.string()),
-  expand: s.optional(s.array(s.lazy(() => expand10XinsiderComTradersApiSchema))),
+  expand: s.optional(s.array(s.lazy(() => expandVariantKiupkcSchema))),
 };
 
 export const apiV1TradersBatchRequestInternalSchema: Schema<ApiV1TradersBatchRequest> =

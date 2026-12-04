@@ -1,6 +1,9 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { dataQuality1Schema, type DataQuality1 } from "./data-quality1.js";
+import {
+  dataQualityVariantZujkpsSchema,
+  type DataQualityVariantZujkps,
+} from "./data-quality-variant-zujkps.js";
 import { largeTradeHistoryMetaSchema, type LargeTradeHistoryMeta } from "./large-trade-history-meta.js";
 import { largeTradeInternalSchema, largeTradeSchema, type LargeTrade } from "./large-trade.js";
 
@@ -12,7 +15,7 @@ export type ApiV1WhaleTradesHistoryResponse = {
    * Writer-backed age and coverage for this page; it is part of the representation and the ETag,
    * while transport cache facts remain in meta.
    */
-  dataQuality: DataQuality1;
+  dataQuality: DataQualityVariantZujkps;
   hasMore: boolean;
   nextCursor?: string;
   /** Total matching rows when the read model exposes a count; absent (or null) when it does not. */
@@ -25,7 +28,7 @@ export type ApiV1WhaleTradesHistoryResponse = {
 const apiV1WhaleTradesHistoryResponseProperties: s.Shape<ApiV1WhaleTradesHistoryResponse> = {
   object: s.defaulted(s.literal("list"), "list"),
   data: s.array(s.lazy(() => largeTradeInternalSchema)),
-  dataQuality: dataQuality1Schema,
+  dataQuality: dataQualityVariantZujkpsSchema,
   hasMore: s.boolean(),
   nextCursor: s.optional(s.string()),
   total: s.optional(s.int()),

@@ -17,25 +17,25 @@ import {
 } from "../edge-hunter-signals-response.js";
 
 export type ApiV1EdgeHunterResponse =
-  | EdgeHunterBoardResponse
+  | EdgeHunterObservationsResponse
   | EdgeHunterSignalsResponse
-  | EdgeHunterObservationsResponse;
+  | EdgeHunterBoardResponse;
 
 export const apiV1EdgeHunterResponseInternalSchema: Schema<ApiV1EdgeHunterResponse> =
   s.of<ApiV1EdgeHunterResponse>(
     s.union([
-      s.lazy(() => edgeHunterBoardResponseInternalSchema),
-      s.lazy(() => edgeHunterSignalsResponseInternalSchema),
       s.lazy(() => edgeHunterObservationsResponseInternalSchema),
+      s.lazy(() => edgeHunterSignalsResponseInternalSchema),
+      s.lazy(() => edgeHunterBoardResponseInternalSchema),
     ]),
   );
 
 export const apiV1EdgeHunterResponseSchema: Schema<ApiV1EdgeHunterResponse> = s.lazySchema(() =>
   s.of<ApiV1EdgeHunterResponse>(
     s.union([
-      s.lazy(() => edgeHunterBoardResponseSchema),
-      s.lazy(() => edgeHunterSignalsResponseSchema),
       s.lazy(() => edgeHunterObservationsResponseSchema),
+      s.lazy(() => edgeHunterSignalsResponseSchema),
+      s.lazy(() => edgeHunterBoardResponseSchema),
     ]),
   ),
 );

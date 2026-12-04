@@ -1,23 +1,32 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { market2Schema, type Market2 } from "./market2.js";
-import { sharpMoney1Schema, type SharpMoney1 } from "./sharp-money1.js";
-import { smartMoney1Schema, type SmartMoney1 } from "./smart-money1.js";
+import {
+  marketSmartMoneyFlowMarketSchema,
+  type MarketSmartMoneyFlowMarket,
+} from "./market-smart-money-flow-market.js";
+import {
+  sharpMoneySmartMoneyFlowMarketSchema,
+  type SharpMoneySmartMoneyFlowMarket,
+} from "./sharp-money-smart-money-flow-market.js";
+import {
+  smartMoneySmartMoneyFlowMarketSchema,
+  type SmartMoneySmartMoneyFlowMarket,
+} from "./smart-money-smart-money-flow-market.js";
 
 export type SmartMoneyFlowMarket = {
-  market: Market2;
+  market: MarketSmartMoneyFlowMarket;
   /**
    * Sharp-money flow aggregate for the market (canonical; smart_money is a deprecated
    * byte-identical alias).
    */
-  sharpMoney: SharpMoney1;
+  sharpMoney: SharpMoneySmartMoneyFlowMarket;
   /**
    * Deprecated alias of sharp_money; byte-identical. Sunset 2027-02-01 (#29352): removed from V1 on
    * that date; read sharp_money.
    *
    * @deprecated
    */
-  smartMoney: SmartMoney1;
+  smartMoney: SmartMoneySmartMoneyFlowMarket;
   timeframe: string;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
@@ -25,9 +34,9 @@ export type SmartMoneyFlowMarket = {
 
 export const smartMoneyFlowMarketSchema: Schema<SmartMoneyFlowMarket> = s.object<SmartMoneyFlowMarket>(
   {
-    market: market2Schema,
-    sharpMoney: sharpMoney1Schema,
-    smartMoney: smartMoney1Schema,
+    market: marketSmartMoneyFlowMarketSchema,
+    sharpMoney: sharpMoneySmartMoneyFlowMarketSchema,
+    smartMoney: smartMoneySmartMoneyFlowMarketSchema,
     timeframe: s.string(),
     _keysMap: {
       sharpMoney: "sharp_money",

@@ -1,18 +1,12 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { pnlCorrectionPnlSchema, type PnlCorrectionPnl } from "./pnl-correction-pnl.js";
 import {
-  pnlCorrection20XinsiderComTradersApiSchema,
-  type PnlCorrection20XinsiderComTradersApi,
-} from "./pnl-correction20-xinsider-com-traders-api.js";
-import {
-  traderPnlExact1InternalSchema,
-  traderPnlExact1Schema,
-  type TraderPnlExact1,
-} from "./trader-pnl-exact1.js";
-import {
-  traderPnlInScope10XinsiderComTradersApiSchema,
-  type TraderPnlInScope10XinsiderComTradersApi,
-} from "./trader-pnl-in-scope10-xinsider-com-traders-api.js";
+  traderPnlExactPnlInternalSchema,
+  traderPnlExactPnlSchema,
+  type TraderPnlExactPnl,
+} from "./trader-pnl-exact-pnl.js";
+import { traderPnlInScopePnlSchema, type TraderPnlInScopePnl } from "./trader-pnl-in-scope-pnl.js";
 
 export type Pnl = {
   /**
@@ -36,7 +30,7 @@ export type Pnl = {
    * wallet-wide pnl.net_total and pnl.realized (#29830). Its sports and esports part is inside
    * pnl.in_scope.realized_pnl.
    */
-  correction?: PnlCorrection20XinsiderComTradersApi;
+  correction?: PnlCorrectionPnl;
   /**
    * true while 0xinsider is still checking some of the wallet's converted neg-risk markets with a
    * sports or esports event (not yet measured, measured and not yet checked for transfers, or its
@@ -67,7 +61,7 @@ export type Pnl = {
    *
    * @deprecated
    */
-  exact?: TraderPnlExact1;
+  exact?: TraderPnlExactPnl;
   /**
    * Additive (#27311): the wallet's sports and esports record, the figure the 0xinsider profile
    * headlines, dated by the sports_record data_quality group. Omitted until 0xinsider has computed
@@ -80,7 +74,7 @@ export type Pnl = {
    * traders.last_synced (since 2026-10-29, #30637). Since 2026-10-27 it is the wallet's only P&L
    * figure besides pnl.unrealized (#29830).
    */
-  inScope?: TraderPnlInScope10XinsiderComTradersApi;
+  inScope?: TraderPnlInScopePnl;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -88,12 +82,12 @@ export type Pnl = {
 const pnlProperties: s.Shape<Pnl> = {
   total: s.optional(s.float64()),
   netTotal: s.optional(s.float64()),
-  correction: s.optional(s.lazy(() => pnlCorrection20XinsiderComTradersApiSchema)),
+  correction: s.optional(s.lazy(() => pnlCorrectionPnlSchema)),
   correctionPending: s.optional(s.boolean()),
   realized: s.optional(s.float64()),
   unrealized: s.optional(s.float64()),
-  exact: s.optional(s.lazy(() => traderPnlExact1InternalSchema)),
-  inScope: s.optional(s.lazy(() => traderPnlInScope10XinsiderComTradersApiSchema)),
+  exact: s.optional(s.lazy(() => traderPnlExactPnlInternalSchema)),
+  inScope: s.optional(s.lazy(() => traderPnlInScopePnlSchema)),
   _keysMap: {
     netTotal: "net_total",
     correctionPending: "correction_pending",
@@ -109,7 +103,7 @@ export const pnlSchema: Schema<Pnl> = s.lazySchema(() =>
   s.object<Pnl>(
     {
       ...pnlProperties,
-      exact: s.optional(s.lazy(() => traderPnlExact1Schema)),
+      exact: s.optional(s.lazy(() => traderPnlExactPnlSchema)),
     },
     { additionalProperties: s.json() },
   ),

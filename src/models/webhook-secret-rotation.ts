@@ -1,16 +1,16 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
-  status10XinsiderComWebhooksApiSchema,
-  type Status10XinsiderComWebhooksApi,
-} from "./status10-xinsider-com-webhooks-api.js";
+  statusWebhookSecretRotationSchema,
+  type StatusWebhookSecretRotation,
+} from "./status-webhook-secret-rotation.js";
 
 export type WebhookSecretRotation = {
   /**
    * idle when no staged rotation exists, pending after prepare, and overlap after activate while
    * both signing secrets are accepted.
    */
-  status: Status10XinsiderComWebhooksApi;
+  status: StatusWebhookSecretRotation;
   /**
    * When the previous signing secret stops being emitted and accepted. null outside the overlap
    * phase.
@@ -22,7 +22,7 @@ export type WebhookSecretRotation = {
 
 export const webhookSecretRotationSchema: Schema<WebhookSecretRotation> = s.object<WebhookSecretRotation>(
   {
-    status: status10XinsiderComWebhooksApiSchema,
+    status: statusWebhookSecretRotationSchema,
     overlapExpiresAt: s.nullable(s.dateTime()),
     _keysMap: {
       overlapExpiresAt: "overlap_expires_at",

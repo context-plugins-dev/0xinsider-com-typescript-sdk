@@ -6,7 +6,10 @@ import {
   grade0XinsiderComLeaderboardApiSchema,
   type Grade0XinsiderComLeaderboardApi,
 } from "./grade0-xinsider-com-leaderboard-api.js";
-import { pnlCorrection3Schema, type PnlCorrection3 } from "./pnl-correction3.js";
+import {
+  pnlCorrectionTrendingWalletSchema,
+  type PnlCorrectionTrendingWallet,
+} from "./pnl-correction-trending-wallet.js";
 import { streakTierSchema, type StreakTier } from "./streak-tier.js";
 
 export type TrendingWallet = {
@@ -79,7 +82,7 @@ export type TrendingWallet = {
    * wallet-wide all_time_pnl_usd (#29971). Its sports and esports part is inside
    * in_scope_realized_pnl.
    */
-  pnlCorrection?: PnlCorrection3;
+  pnlCorrection?: PnlCorrectionTrendingWallet;
   allTimeScore?: number;
   lastSynced?: Date;
   /**
@@ -118,7 +121,7 @@ export const trendingWalletSchema: Schema<TrendingWallet> = s.object<TrendingWal
     streakTier: s.optional(s.lazy(() => streakTierSchema)),
     inScopeRealizedPnl: s.optional(s.float64()),
     allTimePnlUsd: s.optional(s.float64()),
-    pnlCorrection: s.optional(s.lazy(() => pnlCorrection3Schema)),
+    pnlCorrection: s.optional(s.lazy(() => pnlCorrectionTrendingWalletSchema)),
     allTimeScore: s.optional(s.float64()),
     lastSynced: s.optional(s.dateTime()),
     dailyPnlSeries: s.array(s.lazy(() => dailyPnlSeriesSchema)),

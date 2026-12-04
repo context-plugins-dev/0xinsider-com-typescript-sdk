@@ -1,10 +1,13 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { counterpartyExecutionSchema, type CounterpartyExecution } from "./counterparty-execution.js";
-import { status2Schema, type Status2 } from "./status2.js";
+import {
+  statusCounterpartyAnalysisSchema,
+  type StatusCounterpartyAnalysis,
+} from "./status-counterparty-analysis.js";
 
 export type CounterpartyAnalysis = {
-  status: Status2;
+  status: StatusCounterpartyAnalysis;
   unavailableReason?: string;
   /** Deterministic immutable membership snapshot for this detail response. */
   snapshotId?: string;
@@ -22,7 +25,7 @@ export type CounterpartyAnalysis = {
 
 export const counterpartyAnalysisSchema: Schema<CounterpartyAnalysis> = s.object<CounterpartyAnalysis>(
   {
-    status: status2Schema,
+    status: statusCounterpartyAnalysisSchema,
     unavailableReason: s.optional(s.string()),
     snapshotId: s.optional(s.string()),
     analysisId: s.optional(s.string()),

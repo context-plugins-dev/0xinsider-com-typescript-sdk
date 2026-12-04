@@ -6,10 +6,7 @@ import {
   freshnessFailureSchema,
   type FreshnessFailure,
 } from "./freshness-failure.js";
-import {
-  reason10XinsiderComMarketsApiSchema,
-  type Reason10XinsiderComMarketsApi,
-} from "./reason10-xinsider-com-markets-api.js";
+import { reasonCursorExpiredSchema, type ReasonCursorExpired } from "./reason-cursor-expired.js";
 
 export type Error0XinsiderComMarketsApi = {
   /**
@@ -88,7 +85,7 @@ export type Error0XinsiderComMarketsApi = {
    * endpoint_retired (410): this legacy sports endpoint no longer serves data. Migrate to GET
    * /api/v1/edge-hunter; retrying the retired path cannot succeed.
    */
-  reason?: Reason10XinsiderComMarketsApi;
+  reason?: ReasonCursorExpired;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -100,7 +97,7 @@ const error0XinsiderComMarketsApiProperties: s.Shape<Error0XinsiderComMarketsApi
   param: s.optional(s.string()),
   retryAt: s.optional(s.dateTime()),
   freshness: s.optional(s.lazy(() => freshnessFailureInternalSchema)),
-  reason: s.optional(s.lazy(() => reason10XinsiderComMarketsApiSchema)),
+  reason: s.optional(s.lazy(() => reasonCursorExpiredSchema)),
   _keysMap: {
     docUrl: "doc_url",
     retryAt: "retry_at",

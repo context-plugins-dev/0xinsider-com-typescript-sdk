@@ -1,10 +1,10 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { comboCoverageCursorSchema, type ComboCoverageCursor } from "./combo-coverage-cursor.js";
-import { state1Schema, type State1 } from "./state1.js";
+import { stateComboCoverageSchema, type StateComboCoverage } from "./state-combo-coverage.js";
 
 export type ComboCoverage = {
-  state: State1;
+  state: StateComboCoverage;
   ingestEnabled: boolean;
   cursors: ComboCoverageCursor[];
   maxLagBlocks: number | null;
@@ -19,7 +19,7 @@ export type ComboCoverage = {
 
 export const comboCoverageSchema: Schema<ComboCoverage> = s.object<ComboCoverage>(
   {
-    state: state1Schema,
+    state: stateComboCoverageSchema,
     ingestEnabled: s.boolean(),
     cursors: s.array(s.lazy(() => comboCoverageCursorSchema)),
     maxLagBlocks: s.nullable(s.int()),

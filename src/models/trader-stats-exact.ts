@@ -1,10 +1,10 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
-  exactDecimal10XinsiderComTradersApiInternalSchema,
-  exactDecimal10XinsiderComTradersApiSchema,
-  type ExactDecimal10XinsiderComTradersApi,
-} from "./exact-decimal10-xinsider-com-traders-api.js";
+  exactDecimalTraderStatsExactInternalSchema,
+  exactDecimalTraderStatsExactSchema,
+  type ExactDecimalTraderStatsExact,
+} from "./exact-decimal-trader-stats-exact.js";
 
 /**
  * Lossless counterparts for trader statistics. The object is present exactly when
@@ -16,13 +16,13 @@ export type TraderStatsExact = {
    * stored trade day's `trader_trade_daily_rollups.in_scope_volume_total` (#29830). Polymarket's
    * full-history wallet-wide user volume before 2026-10-27.
    */
-  totalVolume: ExactDecimal10XinsiderComTradersApi;
+  totalVolume: ExactDecimalTraderStatsExact;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 const traderStatsExactProperties: s.Shape<TraderStatsExact> = {
-  totalVolume: exactDecimal10XinsiderComTradersApiInternalSchema,
+  totalVolume: exactDecimalTraderStatsExactInternalSchema,
   _keysMap: {
     totalVolume: "total_volume",
   },
@@ -37,7 +37,7 @@ export const traderStatsExactSchema: Schema<TraderStatsExact> = s.lazySchema(() 
   s.object<TraderStatsExact>(
     {
       ...traderStatsExactProperties,
-      totalVolume: exactDecimal10XinsiderComTradersApiSchema,
+      totalVolume: exactDecimalTraderStatsExactSchema,
     },
     { additionalProperties: s.json() },
   ),

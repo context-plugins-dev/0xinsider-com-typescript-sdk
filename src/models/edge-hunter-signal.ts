@@ -1,12 +1,15 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
-  edgeHunterCategorySkill2InternalSchema,
-  edgeHunterCategorySkill2Schema,
-  type EdgeHunterCategorySkill2,
-} from "./edge-hunter-category-skill2.js";
+  edgeHunterCategorySkillEdgeHunterSignalInternalSchema,
+  edgeHunterCategorySkillEdgeHunterSignalSchema,
+  type EdgeHunterCategorySkillEdgeHunterSignal,
+} from "./edge-hunter-category-skill-edge-hunter-signal.js";
 import { edgeHunterPriceSchema, type EdgeHunterPrice } from "./edge-hunter-price.js";
-import { piledOutcomeIndex1Schema, type PiledOutcomeIndex1 } from "./piled-outcome-index1.js";
+import {
+  piledOutcomeIndexEdgeHunterSignalSchema,
+  type PiledOutcomeIndexEdgeHunterSignal,
+} from "./piled-outcome-index-edge-hunter-signal.js";
 import { topGradeSchema, type TopGrade } from "./top-grade.js";
 
 /**
@@ -16,7 +19,7 @@ import { topGradeSchema, type TopGrade } from "./top-grade.js";
  */
 export type EdgeHunterSignal = {
   piledSide: string | null;
-  piledOutcomeIndex: PiledOutcomeIndex1;
+  piledOutcomeIndex: PiledOutcomeIndexEdgeHunterSignal;
   /** Fraction of graded money on the backed side, not a percentage from 0 to 100. */
   sharpPct: number | null;
   backedSharpUsd: number;
@@ -48,14 +51,14 @@ export type EdgeHunterSignal = {
    * Existing aggregate category evidence copied from the same ranked snapshot. Read its status,
    * coverage and own clocks; it never changes admission or ordering and is not a predicted return.
    */
-  categorySkill: EdgeHunterCategorySkill2;
+  categorySkill: EdgeHunterCategorySkillEdgeHunterSignal;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 const edgeHunterSignalProperties: s.Shape<EdgeHunterSignal> = {
   piledSide: s.nullable(s.string()),
-  piledOutcomeIndex: piledOutcomeIndex1Schema,
+  piledOutcomeIndex: piledOutcomeIndexEdgeHunterSignalSchema,
   sharpPct: s.nullable(s.float64()),
   backedSharpUsd: s.float64(),
   sCount: s.int(),
@@ -74,7 +77,7 @@ const edgeHunterSignalProperties: s.Shape<EdgeHunterSignal> = {
   currentPrice: s.nullable(s.lazy(() => edgeHunterPriceSchema)),
   tokenId: s.nullable(s.string()),
   rankedAt: s.dateTime(),
-  categorySkill: edgeHunterCategorySkill2InternalSchema,
+  categorySkill: edgeHunterCategorySkillEdgeHunterSignalInternalSchema,
   _keysMap: {
     piledSide: "piled_side",
     piledOutcomeIndex: "piled_outcome_index",
@@ -110,7 +113,7 @@ export const edgeHunterSignalSchema: Schema<EdgeHunterSignal> = s.lazySchema(() 
     {
       ...edgeHunterSignalProperties,
       sharpPct: s.nullable(s.float64().check(s.gte(0), s.lte(1))),
-      categorySkill: edgeHunterCategorySkill2Schema,
+      categorySkill: edgeHunterCategorySkillEdgeHunterSignalSchema,
     },
     { additionalProperties: s.json() },
   ),

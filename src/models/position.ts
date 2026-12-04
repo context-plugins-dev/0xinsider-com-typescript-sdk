@@ -9,10 +9,10 @@ import {
   type Market0XinsiderComPositionsApi,
 } from "./market0-xinsider-com-positions-api.js";
 import {
-  positionExact2InternalSchema,
-  positionExact2Schema,
-  type PositionExact2,
-} from "./position-exact2.js";
+  positionExactPositionInternalSchema,
+  positionExactPositionSchema,
+  type PositionExactPosition,
+} from "./position-exact-position.js";
 import {
   side0XinsiderComPositionsApiSchema,
   type Side0XinsiderComPositionsApi,
@@ -53,7 +53,7 @@ export type Position = {
    * Additive lossless source atoms for the display-safe position fields. Parse every `value` with
    * decimal-safe arithmetic; never recover exact values from the numeric twins.
    */
-  exact?: PositionExact2;
+  exact?: PositionExactPosition;
   /** Max updated_at across mirror legs for this pair. */
   lastReconciledAt?: Date;
   /** Backend-computed staleness bucket derived from last_reconciled_at. */
@@ -76,7 +76,7 @@ const positionProperties: s.Shape<Position> = {
   initialValueUsd: s.optional(s.float64()),
   cashPnl: s.optional(s.float64()),
   realizedPnl: s.optional(s.float64()),
-  exact: s.optional(s.lazy(() => positionExact2InternalSchema)),
+  exact: s.optional(s.lazy(() => positionExactPositionInternalSchema)),
   lastReconciledAt: s.optional(s.dateTime()),
   freshness: freshness0XinsiderComPositionsApiSchema,
   trader: trader0XinsiderComPositionsApiSchema,
@@ -100,7 +100,7 @@ export const positionSchema: Schema<Position> = s.lazySchema(() =>
   s.object<Position>(
     {
       ...positionProperties,
-      exact: s.optional(s.lazy(() => positionExact2Schema)),
+      exact: s.optional(s.lazy(() => positionExactPositionSchema)),
     },
     { additionalProperties: s.json() },
   ),

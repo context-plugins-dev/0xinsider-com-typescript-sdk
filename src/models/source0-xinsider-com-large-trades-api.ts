@@ -6,8 +6,8 @@ export type Source0XinsiderComLargeTradesApi = {
   kind?: "local_replay";
   /** @default "whale_alerts" */
   table?: "whale_alerts";
-  /** @default "False" */
-  providerFetchAtRequestTime?: "False";
+  /** @default false */
+  providerFetchAtRequestTime?: false;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -17,7 +17,7 @@ export const source0XinsiderComLargeTradesApiSchema: Schema<Source0XinsiderComLa
     {
       kind: s.defaulted(s.literal("local_replay"), "local_replay"),
       table: s.defaulted(s.literal("whale_alerts"), "whale_alerts"),
-      providerFetchAtRequestTime: s.defaulted(s.literal("False"), "False"),
+      providerFetchAtRequestTime: s.defaulted(s.literal(false), false),
       _keysMap: {
         providerFetchAtRequestTime: "provider_fetch_at_request_time",
       },

@@ -1,6 +1,9 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { status4Schema, type Status4 } from "./status4.js";
+import {
+  statusTraderCategoryRecordSchema,
+  type StatusTraderCategoryRecord,
+} from "./status-trader-category-record.js";
 import { traderEsportsGameRecordSchema, type TraderEsportsGameRecord } from "./trader-esports-game-record.js";
 
 export type TraderCategoryRecord = {
@@ -23,7 +26,7 @@ export type TraderCategoryRecord = {
    * not_enough_data: the counts are real but the sample is under the floor, so no percent is
    * published. A failed read is an error response, never a status value.
    */
-  status: Status4;
+  status: StatusTraderCategoryRecord;
   /**
    * The wallet's record per esports title, busiest first. Present only on the Esports record, and
    * only when the wallet has a settled market in at least one title; absent on every other category
@@ -43,7 +46,7 @@ export const traderCategoryRecordSchema: Schema<TraderCategoryRecord> = s.object
     wins: s.int(),
     decided: s.int(),
     winRate: s.nullable(s.float64()),
-    status: status4Schema,
+    status: statusTraderCategoryRecordSchema,
     games: s.optional(s.array(s.lazy(() => traderEsportsGameRecordSchema))),
     _keysMap: {
       winRate: "win_rate",

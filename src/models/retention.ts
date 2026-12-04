@@ -5,8 +5,8 @@ export type Retention = {
   /** @default "durable_database" */
   status?: "durable_database";
   retainedEvents: number;
-  /** @default "False" */
-  cursorExpired?: "False";
+  /** @default false */
+  cursorExpired?: false;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -14,7 +14,7 @@ export type Retention = {
 const retentionProperties: s.Shape<Retention> = {
   status: s.defaulted(s.literal("durable_database"), "durable_database"),
   retainedEvents: s.int(),
-  cursorExpired: s.defaulted(s.literal("False"), "False"),
+  cursorExpired: s.defaulted(s.literal(false), false),
   _keysMap: {
     retainedEvents: "retained_events",
     cursorExpired: "cursor_expired",

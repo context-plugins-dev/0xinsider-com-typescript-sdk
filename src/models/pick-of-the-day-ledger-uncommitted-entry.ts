@@ -1,9 +1,9 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
-  outcome20XinsiderComPickOfTheDayApiSchema,
-  type Outcome20XinsiderComPickOfTheDayApi,
-} from "./outcome20-xinsider-com-pick-of-the-day-api.js";
+  outcomePickOfTheDayLedgerUncommittedEntrySchema,
+  type OutcomePickOfTheDayLedgerUncommittedEntry,
+} from "./outcome-pick-of-the-day-ledger-uncommitted-entry.js";
 import {
   pickOfTheDayUncommittedPayloadSchema,
   type PickOfTheDayUncommittedPayload,
@@ -27,10 +27,10 @@ export type PickOfTheDayLedgerUncommittedEntry = {
    * @deprecated
    */
   pickRank: number;
-  /** Always true: this pick has no commitment and never will. @default "True" */
-  preCommitment?: "True";
+  /** Always true: this pick has no commitment and never will. @default true */
+  preCommitment?: true;
   /** How the pick settled, or pending. */
-  outcome: Outcome20XinsiderComPickOfTheDayApi;
+  outcome: OutcomePickOfTheDayLedgerUncommittedEntry;
   /**
    * Omitted while the pick is pending; once it settles, why the site withdrew it from its track
    * record, or null when the pick counts. provider_game_cancelled: Polymarket marked the game
@@ -85,8 +85,8 @@ const pickOfTheDayLedgerUncommittedEntryProperties: s.Shape<PickOfTheDayLedgerUn
   state: s.defaulted(s.literal("uncommitted"), "uncommitted"),
   pickDate: s.dateOnly(),
   pickRank: s.int(),
-  preCommitment: s.defaulted(s.literal("True"), "True"),
-  outcome: outcome20XinsiderComPickOfTheDayApiSchema,
+  preCommitment: s.defaulted(s.literal(true), true),
+  outcome: outcomePickOfTheDayLedgerUncommittedEntrySchema,
   withdrawalReason: s.optionalNullable(s.lazy(() => withdrawalReasonSchema)),
   matchup: s.optional(s.string()),
   category: s.optional(s.string()),

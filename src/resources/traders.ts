@@ -53,14 +53,11 @@ import {
   apiV1TradersPositionTimelineResponseInternalSchema,
   type ApiV1TradersPositionTimelineResponse,
 } from "../models/api-v1-traders-position-timeline-response.js";
+import { expandVariantKiupkcSchema, type ExpandVariantKiupkc } from "../models/expand-variant-kiupkc.js";
 import {
   expand0XinsiderComTradersApiSchema,
   type Expand0XinsiderComTradersApi,
 } from "../models/expand0-xinsider-com-traders-api.js";
-import {
-  expand10XinsiderComTradersApiSchema,
-  type Expand10XinsiderComTradersApi,
-} from "../models/expand10-xinsider-com-traders-api.js";
 import { Format, formatSchema } from "../models/format.js";
 import { sectionSchema, type Section } from "../models/section.js";
 import { sectionsSchema, type Sections } from "../models/sections.js";
@@ -486,7 +483,7 @@ export class Traders {
           {
             name: "expand",
             value: request.expandQuery,
-            schema: s.optional(s.array(s.lazy(() => expand10XinsiderComTradersApiSchema))),
+            schema: s.optional(s.array(s.lazy(() => expandVariantKiupkcSchema))),
           },
           { name: "max_age_s", value: request.maxAgeS, schema: s.optional(s.int()) },
         ],
@@ -1457,7 +1454,7 @@ export namespace Traders {
      * Include heavy fields and trust metadata. Repeatable: strategy, categories, trust.
      * quant_metrics is accepted and returns nothing since 2026-10-27.
      */
-    expandQuery?: Expand10XinsiderComTradersApi[];
+    expandQuery?: ExpandVariantKiupkc[];
     /**
      * Opt into a whole-response freshness ceiling in seconds. The server returns 200 only when
      * data_quality.status is fresh and data_quality.as_of is no older than this value; otherwise it
@@ -1483,7 +1480,7 @@ export namespace Traders {
     s.object<GetTraderRequest>({
       address: s.string(),
       expand: s.optional(s.array(s.lazy(() => expand0XinsiderComTradersApiSchema))),
-      expandQuery: s.optional(s.array(s.lazy(() => expand10XinsiderComTradersApiSchema))),
+      expandQuery: s.optional(s.array(s.lazy(() => expandVariantKiupkcSchema))),
       maxAgeS: s.optional(s.int().check(s.gte(0))),
       xQueryValidation: s.optional(s.lazy(() => xQueryValidationSchema)),
       ifNoneMatch: s.optional(s.string()),

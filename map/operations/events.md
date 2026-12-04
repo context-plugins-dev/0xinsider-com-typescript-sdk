@@ -24,17 +24,17 @@ Accessor: `client.events` · Source: `src/resources/events.ts` · 1 operation ·
 | `limit` | `query` | — | `number` | no | `50` |
 | `trader` | `query` | — | `string` | no | — |
 | `conditionId` | `query` | `condition_id` | `string` | no | — |
-| `minGrade` | `query` | `min_grade` | `MinGrade1` | no | — |
+| `minGrade` | `query` | `min_grade` | `MinGradeGetEventReplaySince` | no | — |
 | `minSize` | `query` | `min_size` | `MinSize` | no | — |
-| `expand` | `query` | `expand[]` | `Expand1[]` | no | — |
+| `expand` | `query` | `expand[]` | `ExpandGetEventReplaySince[]` | no | — |
 | `expandQuery` | `query` | `expand` | `Expand[]` | no | — |
 | `xQueryValidation` | `header` | `X-Query-Validation` | `XQueryValidation` | no | — |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `MinGrade1` | `minGrade1Schema` | `src/models/min-grade1.ts` |
+| `MinGradeGetEventReplaySince` | `minGradeGetEventReplaySinceSchema` | `src/models/min-grade-get-event-replay-since.ts` |
 | `MinSize` | `minSizeSchema` | `src/models/unions/min-size.ts` |
-| `Expand1` | `expand1Schema` | `src/models/expand1.ts` |
+| `ExpandGetEventReplaySince` | `expandGetEventReplaySinceSchema` | `src/models/expand-get-event-replay-since.ts` |
 | `Expand` | `expandSchema` | `src/models/expand.ts` |
 | `XQueryValidation` | `xQueryValidationSchema` | `src/models/xquery-validation.ts` |
 | `ApiV1EventsFeedSinceResponse` | `apiV1EventsFeedSinceResponseSchema` | `src/models/api-v1-events-feed-since-response.ts` |

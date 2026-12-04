@@ -1,10 +1,10 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import {
-  traderStatsExact2InternalSchema,
-  traderStatsExact2Schema,
-  type TraderStatsExact2,
-} from "./trader-stats-exact2.js";
+  traderStatsExactStatsInternalSchema,
+  traderStatsExactStatsSchema,
+  type TraderStatsExactStats,
+} from "./trader-stats-exact-stats.js";
 
 /**
  * Sports and esports markets only since 2026-10-27 (#29830): markets_traded and win_rate come from
@@ -52,7 +52,7 @@ export type Stats = {
    */
   totalVolume?: number;
   /** Additive lossless counterpart to `total_volume`, present exactly when it is. */
-  exact?: TraderStatsExact2;
+  exact?: TraderStatsExactStats;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -62,7 +62,7 @@ const statsProperties: s.Shape<Stats> = {
   winRate: s.optional(s.float64()),
   dailyWinRate: s.optional(s.float64()),
   totalVolume: s.optional(s.float64()),
-  exact: s.optional(s.lazy(() => traderStatsExact2InternalSchema)),
+  exact: s.optional(s.lazy(() => traderStatsExactStatsInternalSchema)),
   _keysMap: {
     marketsTraded: "markets_traded",
     winRate: "win_rate",
@@ -79,7 +79,7 @@ export const statsSchema: Schema<Stats> = s.lazySchema(() =>
   s.object<Stats>(
     {
       ...statsProperties,
-      exact: s.optional(s.lazy(() => traderStatsExact2Schema)),
+      exact: s.optional(s.lazy(() => traderStatsExactStatsSchema)),
     },
     { additionalProperties: s.json() },
   ),

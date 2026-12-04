@@ -26,10 +26,9 @@ npm install <path-to-sdk>
 Create one client and reuse it. Configure its behaviour through [ClientOptions](src/client-options.ts).
 
 ```ts
-import { PkceMethod, ServerEnvironment, XinsiderCom0Client } from "0xinsider-com";
+import { PkceMethod, XinsiderCom0Client } from "0xinsider-com";
 
 const client = new XinsiderCom0Client({
-  serverEnvironment: ServerEnvironment.Production,
   bearerAuth: "YOUR_BEARER_TOKEN",
   oauth2: {
     clientId: "YOUR_CLIENT_ID",
@@ -40,7 +39,7 @@ const client = new XinsiderCom0Client({
 });
 ```
 
-Nothing in `ClientOptions` is required — `new XinsiderCom0Client()` compiles — and each option left out falls back to its default. `serverEnvironment` is spelled out above so the environment a call reaches is visible where the client is built rather than inherited silently.
+Nothing in `ClientOptions` is required — `new XinsiderCom0Client()` compiles — and each option left out falls back to its default. This API declares one environment, so there is no environment to select and no host to state at the construction site.
 
 ### From CommonJS
 
@@ -50,7 +49,6 @@ The package ships both dialects from a single entry, so `require` works with ful
 import sdk = require("0xinsider-com");
 
 const client = new sdk.XinsiderCom0Client({
-  serverEnvironment: sdk.ServerEnvironment.Production,
   bearerAuth: "YOUR_BEARER_TOKEN",
   oauth2: {
     clientId: "YOUR_CLIENT_ID",

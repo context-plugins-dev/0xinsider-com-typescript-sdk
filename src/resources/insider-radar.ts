@@ -9,13 +9,13 @@ import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
 import { apiErrorModelInternalSchema, type ApiErrorModel } from "../models/api-error-model.js";
 import {
+  apiV1InsiderRadarResponseGetInsiderRadarFlagInternalSchema,
+  type ApiV1InsiderRadarResponseGetInsiderRadarFlag,
+} from "../models/api-v1-insider-radar-response-get-insider-radar-flag.js";
+import {
   apiV1InsiderRadarResponseInternalSchema,
   type ApiV1InsiderRadarResponse,
 } from "../models/api-v1-insider-radar-response.js";
-import {
-  apiV1InsiderRadarResponse1InternalSchema,
-  type ApiV1InsiderRadarResponse1,
-} from "../models/api-v1-insider-radar-response1.js";
 import { Mode, modeSchema } from "../models/mode.js";
 import { severitySchema, type Severity } from "../models/severity.js";
 import { xQueryValidationSchema, type XQueryValidation } from "../models/xquery-validation.js";
@@ -62,7 +62,7 @@ export class InsiderRadar {
   getInsiderRadarFlag(
     request: InsiderRadar.GetInsiderRadarFlagRequest,
     options?: RequestOptions,
-  ): ApiPromise<ApiV1InsiderRadarResponse1, InsiderRadar.GetInsiderRadarFlagError> {
+  ): ApiPromise<ApiV1InsiderRadarResponseGetInsiderRadarFlag, InsiderRadar.GetInsiderRadarFlagError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -81,7 +81,7 @@ export class InsiderRadar {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV1InsiderRadarResponse1InternalSchema },
+        success: { kind: "json", schema: apiV1InsiderRadarResponseGetInsiderRadarFlagInternalSchema },
         errorFactory: InsiderRadar.GetInsiderRadarFlagError,
       },
       options,

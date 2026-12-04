@@ -1,13 +1,13 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { kind1Schema, type Kind1 } from "./kind1.js";
+import { kindSportsSchema, type KindSports } from "./kind-sports.js";
 
 /**
  * Normalized requested selection axes. Only requested axes appear; omitted for unselected defaults.
  * Arrays are nonempty, sorted and deduplicated. OR within an axis, AND across axes.
  */
 export type EdgeHunterSelection = {
-  kind?: Kind1;
+  kind?: KindSports;
   /** Resolved legacy canonical bucket or non_sport for an unmappable category. */
   category?: string;
   /**
@@ -49,7 +49,7 @@ export type EdgeHunterSelection = {
 };
 
 const edgeHunterSelectionProperties: s.Shape<EdgeHunterSelection> = {
-  kind: s.optional(s.lazy(() => kind1Schema)),
+  kind: s.optional(s.lazy(() => kindSportsSchema)),
   category: s.optional(s.string()),
   sports: s.optional(s.array(s.string())),
   leagues: s.optional(s.array(s.string())),

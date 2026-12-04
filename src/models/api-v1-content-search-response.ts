@@ -7,8 +7,8 @@ export type ApiV1ContentSearchResponse = {
   /** @default "list" */
   object?: "list";
   data: ContentSearchResult[];
-  /** @default "False" */
-  hasMore?: "False";
+  /** @default false */
+  hasMore?: false;
   /** Omitted because content search is a bounded one-page result. */
   nextCursor?: string;
   /** Absent because content search is a bounded relevance result and does not run a count query. */
@@ -21,7 +21,7 @@ export type ApiV1ContentSearchResponse = {
 const apiV1ContentSearchResponseProperties: s.Shape<ApiV1ContentSearchResponse> = {
   object: s.defaulted(s.literal("list"), "list"),
   data: s.array(s.lazy(() => contentSearchResultSchema)),
-  hasMore: s.defaulted(s.literal("False"), "False"),
+  hasMore: s.defaulted(s.literal(false), false),
   nextCursor: s.optional(s.string()),
   total: s.optional(s.int()),
   meta: responseMetaInternalSchema,

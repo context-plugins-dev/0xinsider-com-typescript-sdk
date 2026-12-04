@@ -1,12 +1,18 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { directionalSource1Schema, type DirectionalSource1 } from "./directional-source1.js";
+import {
+  directionalSourceEdgeHunterBoardSchema,
+  type DirectionalSourceEdgeHunterBoard,
+} from "./directional-source-edge-hunter-board.js";
 import { edgeHunterRowInternalSchema, edgeHunterRowSchema, type EdgeHunterRow } from "./edge-hunter-row.js";
 import {
   MinGrade0XinsiderComMarketsApi,
   minGrade0XinsiderComMarketsApiSchema,
 } from "./min-grade0-xinsider-com-markets-api.js";
-import { rankingSource1Schema, type RankingSource1 } from "./ranking-source1.js";
+import {
+  rankingSourceEdgeHunterBoardSchema,
+  type RankingSourceEdgeHunterBoard,
+} from "./ranking-source-edge-hunter-board.js";
 
 /**
  * The full Max-only Edge Hunter board. Defaults cover all sports and esports with B grade floor,
@@ -25,9 +31,9 @@ export type EdgeHunterBoard = {
    */
   minGrade?: MinGrade0XinsiderComMarketsApi;
   /** live uses the current graded holder pile; db_only is a weaker stored-data fallback. */
-  rankingSource: RankingSource1;
+  rankingSource: RankingSourceEdgeHunterBoard;
   /** degraded means directional enrichment was unavailable. */
-  directionalSource: DirectionalSource1;
+  directionalSource: DirectionalSourceEdgeHunterBoard;
   cachedAgeSeconds: number | null;
   /** @default "max" */
   viewer?: "max";
@@ -47,8 +53,8 @@ const edgeHunterBoardProperties: s.Shape<EdgeHunterBoard> = {
   asOf: s.dateTime(),
   horizonHours: s.int(),
   minGrade: s.defaulted(minGrade0XinsiderComMarketsApiSchema, MinGrade0XinsiderComMarketsApi.B),
-  rankingSource: rankingSource1Schema,
-  directionalSource: directionalSource1Schema,
+  rankingSource: rankingSourceEdgeHunterBoardSchema,
+  directionalSource: directionalSourceEdgeHunterBoardSchema,
   cachedAgeSeconds: s.nullable(s.int()),
   viewer: s.defaulted(s.literal("max"), "max"),
   freeRank: s.nullable(s.int()),

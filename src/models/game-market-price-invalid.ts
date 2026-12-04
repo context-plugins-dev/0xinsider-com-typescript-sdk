@@ -4,13 +4,16 @@ import {
   gameMarketPriceBindingProvenanceSchema,
   type GameMarketPriceBindingProvenance,
 } from "./game-market-price-binding-provenance.js";
-import { reason1Schema, type Reason1 } from "./reason1.js";
+import {
+  reasonGameMarketPriceInvalidSchema,
+  type ReasonGameMarketPriceInvalid,
+} from "./reason-game-market-price-invalid.js";
 
 /** The provider moneyline pair is invalid; no numeric pair is invented. */
 export type GameMarketPriceInvalid = {
   /** @default "invalid" */
   state?: "invalid";
-  reason: Reason1;
+  reason: ReasonGameMarketPriceInvalid;
   /** Whether competitor A is the provider YES leg. */
   competitorAIsYes?: boolean;
   /** The provider competitor id when identity is available. */
@@ -26,7 +29,7 @@ export type GameMarketPriceInvalid = {
 export const gameMarketPriceInvalidSchema: Schema<GameMarketPriceInvalid> = s.object<GameMarketPriceInvalid>(
   {
     state: s.defaulted(s.literal("invalid"), "invalid"),
-    reason: reason1Schema,
+    reason: reasonGameMarketPriceInvalidSchema,
     competitorAIsYes: s.optional(s.boolean()),
     competitorAProviderId: s.optional(s.int()),
     competitorBProviderId: s.optional(s.int()),
